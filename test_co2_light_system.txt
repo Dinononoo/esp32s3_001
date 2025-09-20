@@ -1,0 +1,233 @@
+# 🧪 คำสั่งทดสอบระบบ CO2 ที่ใช้ช่วงเวลาเดียวกับ Light
+
+## การทดสอบพื้นฐาน
+
+### 1. ทดสอบการตั้งค่า CO2 แยก
+```json
+{
+  "command": "co2_control",
+  "value": {
+    "on": 6,
+    "off": 18,
+    "co2_on": 400,
+    "pulse_duration": 5000,
+    "pulse_interval": 300000
+  }
+}
+```
+
+### 2. ทดสอบการตั้งค่า Light + CO2 รวมกัน
+```json
+{
+  "command": "light_co2",
+  "value": {
+    "on": 6,
+    "off": 18,
+    "co2_on": 400,
+    "pulse_duration": 5000,
+    "pulse_interval": 300000
+  }
+}
+```
+
+## การทดสอบระบบ Pulse Control
+
+### 3. ทดสอบ Pulse Duration สั้น (3 วินาที)
+```json
+{
+  "command": "co2_control",
+  "value": {
+    "on": 6,
+    "off": 18,
+    "co2_on": 400,
+    "pulse_duration": 3000,
+    "pulse_interval": 300000
+  }
+}
+```
+
+### 4. ทดสอบ Pulse Interval สั้น (2 นาที)
+```json
+{
+  "command": "co2_control",
+  "value": {
+    "on": 6,
+    "off": 18,
+    "co2_on": 400,
+    "pulse_duration": 5000,
+    "pulse_interval": 120000
+  }
+}
+```
+
+### 5. ทดสอบ Pulse Interval ยาว (10 นาที)
+```json
+{
+  "command": "co2_control",
+  "value": {
+    "on": 6,
+    "off": 18,
+    "co2_on": 400,
+    "pulse_duration": 5000,
+    "pulse_interval": 600000
+  }
+}
+```
+
+## การทดสอบความไวของ CO2
+
+### 6. ทดสอบความไวสูง (300 ppm)
+```json
+{
+  "command": "co2_control",
+  "value": {
+    "on": 6,
+    "off": 18,
+    "co2_on": 300,
+    "pulse_duration": 5000,
+    "pulse_interval": 300000
+  }
+}
+```
+
+### 7. ทดสอบความไวต่ำ (500 ppm)
+```json
+{
+  "command": "co2_control",
+  "value": {
+    "on": 6,
+    "off": 18,
+    "co2_on": 500,
+    "pulse_duration": 5000,
+    "pulse_interval": 300000
+  }
+}
+```
+
+## การทดสอบช่วงเวลา
+
+### 8. ทดสอบช่วงเวลาสั้น (8:00-16:00)
+```json
+{
+  "command": "co2_control",
+  "value": {
+    "on": 8,
+    "off": 16,
+    "co2_on": 400,
+    "pulse_duration": 5000,
+    "pulse_interval": 300000
+  }
+}
+```
+
+### 9. ทดสอบช่วงเวลายาว (5:00-19:00)
+```json
+{
+  "command": "co2_control",
+  "value": {
+    "on": 5,
+    "off": 19,
+    "co2_on": 400,
+    "pulse_duration": 5000,
+    "pulse_interval": 300000
+  }
+}
+```
+
+## การทดสอบสถานการณ์จริง
+
+### 10. จำลองการทำงานตอนกลางวัน
+```json
+{
+  "command": "light_co2",
+  "value": {
+    "on": 6,
+    "off": 18,
+    "co2_on": 400,
+    "pulse_duration": 5000,
+    "pulse_interval": 300000
+  }
+}
+```
+
+### 11. จำลองการทำงานตอนกลางคืน
+```json
+{
+  "command": "light_co2",
+  "value": {
+    "on": 18,
+    "off": 6,
+    "co2_on": 400,
+    "pulse_duration": 5000,
+    "pulse_interval": 300000
+  }
+}
+```
+
+## การทดสอบ Error Handling
+
+### 12. ทดสอบค่าที่ไม่ถูกต้อง
+```json
+{
+  "command": "co2_control",
+  "value": {
+    "on": 25,          // ชั่วโมงเกินขอบเขต
+    "off": 30,         // ชั่วโมงเกินขอบเขต
+    "co2_on": -100,    // ค่า CO2 เป็นลบ
+    "pulse_duration": 0,       // เวลาเป็น 0
+    "pulse_interval": 0        // ช่วงห่างเป็น 0
+  }
+}
+```
+
+### 13. ทดสอบข้อมูลไม่ครบ
+```json
+{
+  "command": "co2_control",
+  "value": {
+    "on": 6
+    // ขาดข้อมูลอื่นๆ
+  }
+}
+```
+
+## วิธีการทดสอบ
+
+1. **เปิด Serial Monitor** ที่ 115200 baud
+2. **ส่งคำสั่ง MQTT** ทีละคำสั่ง
+3. **สังเกตการตอบสนอง** ใน Serial Monitor
+4. **ตรวจสอบการทำงาน** ของระบบ CO2
+5. **ยืนยันการส่งคำสั่ง** ไปยัง Arduino Mega
+
+## ผลลัพธ์ที่คาดหวัง
+
+### การตอบกลับปกติ
+```
+✅ Updated CO2 Settings - ON: 6h, OFF: 18h
+   - Pulse Duration: 5000 ms
+   - Pulse Interval: 300000 ms
+```
+
+### การทำงานของระบบ
+```
+🌱 CO2 ON - Time: 6h, CO2: 350 ppm
+🌱 CO2 Pulse Started: 5000 ms
+🌱 CO2 Pulse Status:
+   - Pulse Duration: 5000 ms
+   - Pulse Interval: 300000 ms
+   - Time Since Last Pulse: 0 ms
+   - Next Pulse In: 300000 ms
+```
+
+### การส่งคำสั่งไป Arduino Mega
+```
+CO2_PULSE:5000
+```
+
+## หมายเหตุ
+
+- ทดสอบทีละขั้นตอนเพื่อความปลอดภัย
+- ตรวจสอบการเชื่อมต่อ MQTT ก่อนทดสอบ
+- บันทึกผลการทดสอบเพื่อการแก้ไขปัญหา
+- ระบบจะทำงานเฉพาะช่วงเวลาที่กำหนด
+- CO2 จะปิดอัตโนมัติเมื่อค่า CO2 เพียงพอ

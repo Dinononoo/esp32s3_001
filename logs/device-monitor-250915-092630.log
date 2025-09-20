@@ -1,0 +1,338 @@
+09:26:30.768 > ESP-ROM:esp32s3-20210327
+09:26:30.777 > Build:Mar 27 2021
+09:26:30.777 > rst:0x1 (POWERON),boot:0x2b (SPI_FAST_FLASH_BOOT)
+09:26:30.783 > SPIWP:0xee
+09:26:30.783 > mode:DIO, clock div:1
+09:26:30.783 > load:0x3fce3808,len:0x44c
+09:26:30.788 > load:0x403c9700,len:0xbe4
+09:26:30.788 > load:0x403cc700,len:0x2a68
+09:26:30.788 > entry 0x403c98d4
+09:26:32.043 > 
+09:26:32.044 > 
+09:26:32.044 > =================================
+09:26:32.044 > ESP32-S3-DevKitC-1 Hydroponics System
+09:26:32.049 > with BeeNeXT Display Integration
+09:26:32.049 > Power Recovery & Persistent Storage
+09:26:32.054 > =================================
+09:26:32.054 > 
+09:26:32.054 > 🔄 === POWER RECOVERY SYSTEM ===
+09:26:32.060 > [  1283][E][Preferences.cpp:50] begin(): nvs_open failed: KEY_TOO_LONG
+09:26:32.066 > ⚠️ No control settings found in NVS, using defaults
+09:26:32.071 > [  1297][E][Preferences.cpp:50] begin(): nvs_open failed: KEY_TOO_LONG
+09:26:32.077 > ⚠️ No device states found in NVS, using defaults
+09:26:32.083 > [  1308][E][Preferences.cpp:50] begin(): nvs_open failed: KEY_TOO_LONG
+09:26:32.088 > ✅ Normal startup - no recovery needed
+09:26:32.094 > ℹ️ No saved settings - waiting for MQTT commands
+09:26:32.099 > ================================
+09:26:32.099 > 
+09:26:32.099 > [LCD] inited.
+09:26:32.221 > [WiFi] connected.IP : 10.1.72.75
+09:26:32.321 > [MQTT] connecting... (1)
+09:26:32.731 > [MQTT] connected
+09:26:32.731 > [MQTT] subscribe...
+09:26:32.731 > .
+09:26:32.731 > ✅ WiFi Connected!
+09:26:32.731 > IP Address: 10.1.72.75
+09:26:38.746 > Connecting to MQTT...
+09:26:49.412 > ✅ Connected to MQTT!
+09:26:49.412 > 📡 Subscribed to control topic: cabinets/cab_tok_001/control
+09:26:49.416 > 📡 Subscribed to: timesync2
+09:26:49.416 > 📺 Subscribed to BeeNeXT data topic: cabinets/cab_tok_001/data
+09:26:49.423 > 📺 BeeNeXT: Ready to send data after MQTT connection
+09:26:49.428 > 
+09:26:49.428 > 🚀 System Ready - Monitoring MQTT Control Commands
+09:26:50.931 > [ 20161][E][Preferences.cpp:50] begin(): nvs_open failed: KEY_TOO_LONG
+09:26:50.937 > ℹ️ No saved settings - waiting for MQTT commands
+09:26:51.869 > ⏰ Received timestamp: 1757903212
+09:26:51.869 > ⏰ Received time only hour: 9
+09:26:51.895 > 📺 BeeNeXT: Optimized data sent - CO2:929.00, EC:1594.00, PH:5.00, Temp:26.7°C
+09:26:51.906 > ⏰ Received timestamp: 1757903213
+09:26:51.906 > ⏰ Received time only hour: 9
+09:26:52.489 > 🔌 Sent relay status command (10s interval): RELAY:00000000
+09:26:52.489 > Relay states: K1=0 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=0 (CO2)
+09:26:52.524 > ✅ Mega accepted relay command
+09:26:53.536 > ⏰ Received timestamp: 1757903214
+09:26:53.536 > ⏰ Received time only hour: 9
+09:26:55.812 > ⏰ Received timestamp: 1757903215
+09:26:55.812 > ⏰ Received time only hour: 9
+09:26:55.856 > ✅ Processing control command from correct topic: cabinets/cab_tok_001/control
+09:26:55.861 > 🎯 Processing command: light_co2
+09:26:55.861 > 🔄 RESET: CO2 state flags reset for new command
+09:26:55.867 > ✅ Updated Light+CO2 Integrated Settings (Nested Timing):
+09:26:55.873 >    🔗 CO2 เชื่อมโยงกับ Light - ทำงานร่วมกันเท่านั้น
+09:26:55.884 >    💡 Light Schedule: ON 18.00h, OFF 10.00h
+09:26:55.889 >    📅 Time Format: Hour.Minute (e.g., 19.32 = 19:32)
+09:26:55.895 >    💡 Light Condition: ON when < 10000 lux, OFF when > 15000 lux
+09:26:55.901 >    🌱 CO2 Threshold: ON when <= 1500 ppm
+09:26:55.901 >    ⏰ CO2 Nested Timing:
+09:26:55.905 >       📅 Interval=10s (รอบใหญ่ - ตรวจสอบทุกๆ 10 วินาที)
+09:26:55.911 >       🔄 Duration=3s (รอบย่อย - เปิด CO2 ทุกๆ 3 วินาที ภายในรอบใหญ่)
+09:26:55.928 >    📋 CO2 Logic: รอบใหญ่ทุก 10วิ → ภายในรอบเปิด CO2 ทุก 3วิ → หยุดรอรอบใหญ่ถัดไป
+09:26:55.938 >    ⚠️  CO2 Safety: ปิดเมื่อ Light ปิด หรือ External Fan เปิด
+09:26:55.950 > ⚡ IMMEDIATE EXECUTION: Processing command immediately
+09:26:55.956 > [ 25179][E][Preferences.cpp:50] begin(): nvs_open failed: KEY_TOO_LONG
+09:26:55.962 > 💾 Control settings saved to NVS
+09:26:55.967 > [ 25193][E][Preferences.cpp:50] begin(): nvs_open failed: KEY_TOO_LONG
+09:26:55.973 > 💾 Device states saved to NVS
+09:26:55.973 > [ 25204][E][Preferences.cpp:50] begin(): nvs_open failed: KEY_TOO_LONG
+09:26:55.978 > 🔄 Forcing immediate control logic execution...
+09:26:55.984 > 💡 Light Control Enabled
+09:26:55.989 >    Light ON: 18.00h, OFF: 10.00h
+09:26:55.989 >    Light ON when < 10000 lux, OFF when > 15000 lux
+09:26:55.994 >    Current hour: 9, Current light: 377 lux
+09:26:56.000 > 🕐 Light Time Check: Current=566.9min, ON=1080.0min, OFF=600.0min
+09:26:56.006 >    Time condition: 1
+09:26:56.006 >    💡 Light: ON - Ambient light low (377 < 10000)
+09:26:56.012 > 💡 Light ON (K1) - By lux condition
+09:26:56.017 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+09:26:56.017 >    CO2 ON when <= 1500 ppm
+09:26:56.022 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+09:26:56.028 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+09:26:56.034 >    Current CO2: 929 ppm
+09:26:56.039 >    Light State: ON, External fan: OFF
+09:26:56.039 >    🔍 CO2 Conditions Check:
+09:26:56.044 >       Light ON: ✅
+09:26:56.044 >       External Fan OFF: ✅
+09:26:56.044 >       CO2 Low (<= 1500): ✅
+09:26:56.050 >       Can Run CO2: ✅ YES
+09:26:56.050 > 🔄 RESET: CO2 cycle state reset for new command
+09:26:56.055 > 🌱 CO2 Cycle Debug:
+09:26:56.061 >    - Interval: 10s (10000ms)
+09:26:56.061 >    - Duration: 3s (3000ms)
+09:26:56.061 >    - Current Time: 25287ms
+09:26:56.067 >    - Cycle Active: NO
+09:26:56.067 >    - Waiting for Next: NO
+09:26:56.073 >    - CO2 State: OFF
+09:26:56.073 > 🌱 CO2 Cycle Started - will run for 3 seconds
+09:26:56.078 > 🔄 Sent continuous control command: RELAY:10000000
+09:26:56.084 > [ 25308][E][Preferences.cpp:50] begin(): nvs_open failed: KEY_TOO_LONG
+09:26:56.089 > 💾 Device states saved to NVS
+09:26:56.089 > 💾 Relay command saved to NVS: 10000000
+09:26:56.095 > [ 25319][E][Preferences.cpp:50] begin(): nvs_open failed: KEY_TOO_LONG
+09:26:56.100 > 🚀 AUTO-START flag set - system will run automatically after reset
+09:26:56.106 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=0 (CO2)
+09:26:56.117 > ✅ Command executed and saved immediately
+09:26:56.117 > 💾 Settings and states saved to NVS
+09:26:56.122 > 🔄 System will continue running automatically
+09:26:56.128 > 🚀 AUTO-MODE: System now runs continuously without manual commands
+09:26:56.133 > 🔄 System will start automatically after reset/power loss
+09:26:56.139 > 🔄 Control settings updated. System will execute continuously.
+09:26:56.143 > ✅ Mega accepted relay command
+09:26:56.307 > ⏰ Received timestamp: 1757903216
+09:26:56.308 > ⏰ Received time only hour: 9
+09:26:56.360 > ⏰ Received timestamp: 1757903217
+09:26:56.361 > ⏰ Received time only hour: 9
+09:26:57.394 > 💡 Light Control Enabled
+09:26:57.395 >    Light ON: 18.00h, OFF: 10.00h
+09:26:57.395 >    Light ON when < 10000 lux, OFF when > 15000 lux
+09:26:57.401 >    Current hour: 9, Current light: 377 lux
+09:26:57.406 > 🕐 Light Time Check: Current=567.0min, ON=1080.0min, OFF=600.0min
+09:26:57.412 >    Time condition: 1
+09:26:57.412 >    💡 Light: ON - Ambient light low (377 < 10000)
+09:26:57.417 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+09:26:57.423 >    CO2 ON when <= 1500 ppm
+09:26:57.428 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+09:26:57.434 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+09:26:57.439 >    Current CO2: 929 ppm
+09:26:57.439 >    Light State: ON, External fan: OFF
+09:26:57.445 >    🔍 CO2 Conditions Check:
+09:26:57.445 >       Light ON: ✅
+09:26:57.451 >       External Fan OFF: ✅
+09:26:57.451 >       CO2 Low (<= 1500): ✅
+09:26:57.456 >       Can Run CO2: ✅ YES
+09:26:57.456 > 🌱 CO2 ON (K8) - Cycle running (1s / 3s)
+09:26:57.462 > 🔄 Sent continuous control command: RELAY:10000001
+09:26:57.467 > [ 26687][E][Preferences.cpp:50] begin(): nvs_open failed: KEY_TOO_LONG
+09:26:57.473 > 💾 Device states saved to NVS
+09:26:57.473 > 💾 Relay command saved to NVS: 10000001
+09:26:57.478 > [ 26703][E][Preferences.cpp:50] begin(): nvs_open failed: KEY_TOO_LONG
+09:26:57.484 > 🚀 AUTO-START flag set - system will run automatically after reset
+09:26:57.490 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=1 (CO2)
+09:26:57.532 > 📺 BeeNeXT: Optimized data sent - CO2:929.00, EC:1592.40, PH:5.00, Temp:26.7°C
+09:26:57.550 > ✅ Mega accepted relay command
+09:26:59.032 > 💡 Light Control Enabled
+09:26:59.033 >    Light ON: 18.00h, OFF: 10.00h
+09:26:59.033 >    Light ON when < 10000 lux, OFF when > 15000 lux
+09:26:59.038 >    Current hour: 9, Current light: 9454 lux
+09:26:59.044 > 🕐 Light Time Check: Current=567.0min, ON=1080.0min, OFF=600.0min
+09:26:59.049 >    Time condition: 1
+09:26:59.049 >    💡 Light: ON - Ambient light low (9454 < 10000)
+09:26:59.055 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+09:26:59.060 >    CO2 ON when <= 1500 ppm
+09:26:59.066 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+09:26:59.071 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+09:26:59.077 >    Current CO2: 929 ppm
+09:26:59.077 >    Light State: ON, External fan: OFF
+09:26:59.083 >    🔍 CO2 Conditions Check:
+09:26:59.083 >       Light ON: ✅
+09:26:59.088 >       External Fan OFF: ✅
+09:26:59.088 >       CO2 Low (<= 1500): ✅
+09:26:59.093 >       Can Run CO2: ✅ YES
+09:26:59.093 > 🌱 CO2 OFF (K8) - Cycle completed, starting interval countdown (10s)
+09:26:59.098 > 🔄 Sent continuous control command: RELAY:10000000
+09:26:59.104 > [ 28335][E][Preferences.cpp:50] begin(): nvs_open failed: KEY_TOO_LONG
+09:26:59.111 > 💾 Device states saved to NVS
+09:26:59.115 > 💾 Relay command saved to NVS: 10000000
+09:26:59.115 > [ 28346][E][Preferences.cpp:50] begin(): nvs_open failed: KEY_TOO_LONG
+09:26:59.126 > 🚀 AUTO-START flag set - system will run automatically after reset
+09:26:59.132 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=0 (CO2)
+09:26:59.195 > ✅ Mega accepted relay command
+09:26:59.231 > ⏰ Received timestamp: 1757903218
+09:26:59.231 > ⏰ Received time only hour: 9
+09:26:59.338 > ⏰ Received timestamp: 1757903219
+09:26:59.338 > ⏰ Received time only hour: 9
+09:26:59.480 > ⏰ Received timestamp: 1757903220
+09:26:59.481 > ⏰ Received time only hour: 9
+09:27:00.034 > 💡 Light Control Enabled
+09:27:00.034 >    Light ON: 18.00h, OFF: 10.00h
+09:27:00.034 >    Light ON when < 10000 lux, OFF when > 15000 lux
+09:27:00.040 >    Current hour: 9, Current light: 12406 lux
+09:27:00.045 > 🕐 Light Time Check: Current=567.0min, ON=1080.0min, OFF=600.0min
+09:27:00.051 >    Time condition: 1
+09:27:00.051 >    💡 Light: HOLD - Within hysteresis band, keeping state (12406)
+09:27:00.062 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+09:27:00.062 >    CO2 ON when <= 1500 ppm
+09:27:00.067 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+09:27:00.073 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+09:27:00.079 >    Current CO2: 929 ppm
+09:27:00.084 >    Light State: ON, External fan: OFF
+09:27:00.084 >    🔍 CO2 Conditions Check:
+09:27:00.090 >       Light ON: ✅
+09:27:00.090 >       External Fan OFF: ✅
+09:27:00.090 >       CO2 Low (<= 1500): ✅
+09:27:00.095 >       Can Run CO2: ✅ YES
+09:27:01.034 > 💡 Light Control Enabled
+09:27:01.034 >    Light ON: 18.00h, OFF: 10.00h
+09:27:01.034 >    Light ON when < 10000 lux, OFF when > 15000 lux
+09:27:01.039 >    Current hour: 9, Current light: 12378 lux
+09:27:01.045 > 🕐 Light Time Check: Current=567.0min, ON=1080.0min, OFF=600.0min
+09:27:01.050 >    Time condition: 1
+09:27:01.050 >    💡 Light: HOLD - Within hysteresis band, keeping state (12378)
+09:27:01.062 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+09:27:01.062 >    CO2 ON when <= 1500 ppm
+09:27:01.067 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+09:27:01.073 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+09:27:01.078 >    Current CO2: 928 ppm
+09:27:01.084 >    Light State: ON, External fan: OFF
+09:27:01.084 >    🔍 CO2 Conditions Check:
+09:27:01.089 >       Light ON: ✅
+09:27:01.089 >       External Fan OFF: ✅
+09:27:01.089 >       CO2 Low (<= 1500): ✅
+09:27:01.094 >       Can Run CO2: ✅ YES
+09:27:02.035 > 💡 Light Control Enabled
+09:27:02.035 >    Light ON: 18.00h, OFF: 10.00h
+09:27:02.035 >    Light ON when < 10000 lux, OFF when > 15000 lux
+09:27:02.041 >    Current hour: 9, Current light: 12378 lux
+09:27:02.046 > 🕐 Light Time Check: Current=567.0min, ON=1080.0min, OFF=600.0min
+09:27:02.051 >    Time condition: 1
+09:27:02.051 >    💡 Light: HOLD - Within hysteresis band, keeping state (12378)
+09:27:02.062 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+09:27:02.062 >    CO2 ON when <= 1500 ppm
+09:27:02.067 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+09:27:02.074 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+09:27:02.079 >    Current CO2: 928 ppm
+09:27:02.084 >    Light State: ON, External fan: OFF
+09:27:02.084 >    🔍 CO2 Conditions Check:
+09:27:02.090 >       Light ON: ✅
+09:27:02.090 >       External Fan OFF: ✅
+09:27:02.090 >       CO2 Low (<= 1500): ✅
+09:27:02.096 >       Can Run CO2: ✅ YES
+09:27:03.038 > 💡 Light Control Enabled
+09:27:03.039 >    Light ON: 18.00h, OFF: 10.00h
+09:27:03.039 >    Light ON when < 10000 lux, OFF when > 15000 lux
+09:27:03.044 >    Current hour: 9, Current light: 12368 lux
+09:27:03.050 > 🕐 Light Time Check: Current=567.0min, ON=1080.0min, OFF=600.0min
+09:27:03.055 >    Time condition: 1
+09:27:03.055 >    💡 Light: HOLD - Within hysteresis band, keeping state (12368)
+09:27:03.066 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+09:27:03.066 >    CO2 ON when <= 1500 ppm
+09:27:03.072 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+09:27:03.077 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+09:27:03.083 >    Current CO2: 928 ppm
+09:27:03.090 >    Light State: ON, External fan: OFF
+09:27:03.090 >    🔍 CO2 Conditions Check:
+09:27:03.095 >       Light ON: ✅
+09:27:03.095 >       External Fan OFF: ✅
+09:27:03.095 >       CO2 Low (<= 1500): ✅
+09:27:03.100 >       Can Run CO2: ✅ YES
+09:27:03.100 > 🔌 Sent relay status command (10s interval): RELAY:10000000
+09:27:03.106 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=0 (CO2)
+09:27:03.132 > 📺 BeeNeXT: Optimized data sent - CO2:928.00, EC:1592.40, PH:4.90, Temp:26.7°C
+09:27:03.144 > ✅ Mega accepted relay command
+09:27:03.151 > ⏰ Received timestamp: 1757903221
+09:27:03.151 > ⏰ Received time only hour: 9
+09:27:03.358 > ⏰ Received timestamp: 1757903222
+09:27:03.358 > ⏰ Received time only hour: 9
+09:27:04.351 > 💡 Light Control Enabled
+09:27:04.351 >    Light ON: 18.00h, OFF: 10.00h
+09:27:04.351 >    Light ON when < 10000 lux, OFF when > 15000 lux
+09:27:04.357 >    Current hour: 9, Current light: 12368 lux
+09:27:04.362 > 🕐 Light Time Check: Current=567.0min, ON=1080.0min, OFF=600.0min
+09:27:04.368 >    Time condition: 1
+09:27:04.368 >    💡 Light: HOLD - Within hysteresis band, keeping state (12368)
+09:27:04.379 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+09:27:04.379 >    CO2 ON when <= 1500 ppm
+09:27:04.384 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+09:27:04.390 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+09:27:04.395 >    Current CO2: 928 ppm
+09:27:04.400 >    Light State: ON, External fan: OFF
+09:27:04.400 >    🔍 CO2 Conditions Check:
+09:27:04.406 >       Light ON: ✅
+09:27:04.406 >       External Fan OFF: ✅
+09:27:04.406 >       CO2 Low (<= 1500): ✅
+09:27:04.411 >       Can Run CO2: ✅ YES
+09:27:04.688 > ⏰ Received timestamp: 1757903223
+09:27:04.688 > ⏰ Received time only hour: 9
+09:27:05.066 > ⏰ Received timestamp: 1757903224
+09:27:05.066 > ⏰ Received time only hour: 9
+09:27:05.579 > 💡 Light Control Enabled
+09:27:05.579 >    Light ON: 18.00h, OFF: 10.00h
+09:27:05.579 >    Light ON when < 10000 lux, OFF when > 15000 lux
+09:27:05.585 >    Current hour: 9, Current light: 12345 lux
+09:27:05.590 > 🕐 Light Time Check: Current=567.1min, ON=1080.0min, OFF=600.0min
+09:27:05.596 >    Time condition: 1
+09:27:05.596 >    💡 Light: HOLD - Within hysteresis band, keeping state (12345)
+09:27:05.607 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+09:27:05.607 >    CO2 ON when <= 1500 ppm
+09:27:05.612 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+09:27:05.618 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+09:27:05.623 >    Current CO2: 928 ppm
+09:27:05.629 >    Light State: ON, External fan: OFF
+09:27:05.629 >    🔍 CO2 Conditions Check:
+09:27:05.635 >       Light ON: ✅
+09:27:05.635 >       External Fan OFF: ✅
+09:27:05.635 >       CO2 Low (<= 1500): ✅
+09:27:05.640 >       Can Run CO2: ✅ YES
+09:27:05.724 > ⏰ Received timestamp: 1757903225
+09:27:05.724 > ⏰ Received time only hour: 9
+09:27:05.787 > ⏰ Received timestamp: 1757903226
+09:27:05.787 > ⏰ Received time only hour: 9
+09:27:06.602 > 💡 Light Control Enabled
+09:27:06.603 >    Light ON: 18.00h, OFF: 10.00h
+09:27:06.603 >    Light ON when < 10000 lux, OFF when > 15000 lux
+09:27:06.608 >    Current hour: 9, Current light: 12345 lux
+09:27:06.614 > 🕐 Light Time Check: Current=567.1min, ON=1080.0min, OFF=600.0min
+09:27:06.620 >    Time condition: 1
+09:27:06.620 >    💡 Light: HOLD - Within hysteresis band, keeping state (12345)
+09:27:06.631 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+09:27:06.631 >    CO2 ON when <= 1500 ppm
+09:27:06.636 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+09:27:06.642 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+09:27:06.648 >    Current CO2: 928 ppm
+09:27:06.653 >    Light State: ON, External fan: OFF
+09:27:06.653 >    🔍 CO2 Conditions Check:
+09:27:06.658 >       Light ON: ✅
+09:27:06.658 >       External Fan OFF: ✅
+09:27:06.658 >       CO2 Low (<= 1500): ✅
+09:27:06.664 >       Can Run CO2: ✅ YES
+09:27:06.664 > 🌱 CO2 Cycle Debug:
+09:27:06.670 >    - Interval: 10s (10000ms)
+09:27:06.670 >    - Duration: 3s (3000ms)
+09:27:06.675 >    - Current Time: 35895ms
+09:27:06.675 >    - Cycle Active: NO
+09:27:06.675 >    - Waiting for Next: YES
+09:27:06.680 >    - CO2 State: OFF
+09:27:06.680 >    - Time Since Last Cycle: 7s
+09:27:06.684 >    - Next Cycle In: 2s
+09:27:06.762 > ⏰ Received timestamp: 1757903227
+09:27:06.763 > ⏰ Received time only hour: 9

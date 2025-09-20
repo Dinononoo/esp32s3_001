@@ -1,0 +1,168 @@
+# ตัวอย่างการทดสอบระบบปั๊มอิสระ
+
+## ทดสอบที่ 1: ปั๊มทำงานพร้อมกันแต่ปิดคนละเวลา
+
+### คำสั่งทดสอบ:
+Topic: cabinets/cab_tok_001/control
+```json
+{
+  "command": "EC_PH",
+  "value": {
+    "time_cycle": 60,
+    "EC": 400,
+    "KofEC": 2,
+    "PH": 6.5,
+    "KofPH": 10,
+    "AgitatorPump_delay": 3600000,
+    "ph_pump_type": "ACID"
+  }
+}
+```
+
+### สมมติว่าค่าปัจจุบัน:
+- EC ปัจจุบัน: 300 µS/cm
+- PH ปัจจุบัน: 8.0
+
+### ผลลัพธ์ที่คาดหวัง:
+- **EC Pump**: (400-300) × 2 = 200 วินาที
+- **PH Pump**: |8.0-6.5| × 10 = 15 วินาที
+
+### Timeline:
+```
+T+0s:  EC Pump ON, PH Pump ON (เปิดพร้อมกัน)
+T+15s: PH Pump OFF (ปิดตามเวลาที่คำนวณ)
+T+200s: EC Pump OFF (ปิดตามเวลาที่คำนวณ)
+```
+
+---
+
+## ทดสอบที่ 2: CO2 Cycle ที่แม่นยำ
+
+### คำสั่งทดสอบ:
+```json
+{
+  "command": "light_co2",
+  "value": {
+    "on": 12,
+    "off": 6,
+    "co2_on": 1000,
+    "co2_off": 2000,
+    "co2_interval": 20,
+    "co2_duration": 8
+  }
+}
+```
+
+### Timeline CO2 (สมมติเวลาปัจจุบัน 14:00):
+```
+T+0s:   CO2 Cycle เริ่ม
+T+0s:   CO2 ON (8 วินาที)
+T+8s:   CO2 OFF (12 วินาที)
+T+20s:  CO2 ON (8 วินาที) - Cycle ใหม่
+T+28s:  CO2 OFF (12 วินาที)
+T+40s:  CO2 ON (8 วินาที) - Cycle ใหม่
+...
+```
+
+---
+
+## ทดสอบที่ 3: การทำงานพร้อมกันของทุกอุปกรณ์
+
+### สถานการณ์:
+- ไฟเปิด (เงื่อนไขเวลา + ความสว่าง)
+- CO2 ทำงาน cycle
+- ปั๊ม EC และ PH ทำงานตามคำสั่ง EC_PH
+- พัดลมทำงานตามอุณหภูมิ
+
+### ผลลัพธ์:
+```
+💡 Light: ON (Independent)
+🌱 CO2: STARTED immediately with independent control
+🧪 EC Pump: STARTED immediately with independent control
+🧪 PH Acid Pump: STARTED immediately with independent control
+🌪️ External Fan: ON (Independent)
+🌀 Internal Fan: ON (Independent)
+```
+
+**สถานะ Relay ที่เป็นไปได้:**
+```
+K1=1 (Light ON)
+K2=0 (Cooling OFF)
+K3=1 (External Fan ON)
+K4=0 (Reserved)
+K5=1 (Internal Fan ON)
+K6=1 (PH Pump ON)
+K7=1 (EC Pump ON)
+K8=1 (CO2 ON)
+```
+
+---
+
+## ทดสอบที่ 4: การรีเซ็ตเมื่อได้รับคำสั่งใหม่
+
+### ขั้นตอน:
+1. ส่งคำสั่ง EC_PH แรก (ปั๊มทำงาน 100 วินาที)
+2. หลัง 30 วินาที ส่งคำสั่ง EC_PH ใหม่
+3. ตรวจสอบว่าปั๊มเดิมหยุดและเริ่มใหม่
+
+### ผลลัพธ์ที่คาดหวัง:
+```
+T+0s:   ปั๊มเริ่มทำงาน (100s)
+T+30s:  🔄 Resetting EC Pump state for new command
+        🔄 Resetting PH Pump state for new command
+        ปั๊มเริ่มใหม่ตามคำสั่งใหม่
+```
+
+---
+
+## ข้อมูล Monitoring แบบเรียลไทม์
+
+### ข้อมูลที่ได้รับใน MQTT:
+```json
+{
+  "EC_Pump_Timing": {
+    "elapsed": 45,
+    "remaining": 155,
+    "total_duration": 200
+  },
+  "PH_Pump_Timing": {
+    "elapsed": 15,
+    "remaining": 0,
+    "total_duration": 15,
+    "type": "ACID"
+  },
+  "CO2_Cycle": {
+    "enabled": true,
+    "interval": 20,
+    "duration": 8,
+    "active": true,
+    "currently_on": true,
+    "elapsed": 5,
+    "remaining": 3,
+    "next_cycle_in": 15
+  }
+}
+```
+
+---
+
+## การแก้ปัญหา
+
+### ปัญหาที่อาจเกิดขึ้น:
+
+1. **ปั๊มไม่ปิดตรงเวลา:**
+   - ตรวจสอบ Unix timestamp
+   - ตรวจสอบการเชื่อมต่อ timesync2
+
+2. **ปั๊มรบกวนกัน:**
+   - ตรวจสอบว่าใช้คำสั่ง RELAY_SINGLE
+   - ตรวจสอบ Arduino Mega รองรับคำสั่งใหม่
+
+3. **CO2 ไม่ทำงาน cycle:**
+   - ตรวจสอบเงื่อนไข light_state และ fan_external_state
+   - ตรวจสอบค่า co2_on_ppm
+
+### คำสั่ง Debug:
+```cpp
+debugEnabled = true;  // เปิด debug mode ใน ESP32
+```

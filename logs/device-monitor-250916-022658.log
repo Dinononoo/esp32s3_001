@@ -1,0 +1,985 @@
+02:26:59.757 > Connecting to MQTT...
+02:27:00.385 > ✅ Connected to MQTT!
+02:27:00.385 > 📡 Subscribed to control topic: cabinets/cab_tok_001/control
+02:27:00.390 > 📡 Subscribed to: timesync2
+02:27:00.390 > 📺 Subscribed to BeeNeXT data topic: cabinets/cab_tok_001/data
+02:27:00.395 > 📺 BeeNeXT: Ready to send data after MQTT connection
+02:27:00.401 > 
+02:27:00.401 > 🚀 System Ready - Monitoring MQTT Control Commands
+02:27:00.416 > 🔄 === POWER RECOVERY SYSTEM ===
+02:27:00.416 > 📊 Sensor data received - executing Power Recovery...
+02:27:00.422 > 📂 Loading control settings from NVS...
+02:27:00.429 > [  8873][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: int_fan_off_hour NOT_FOUND
+02:27:00.445 > [  8890][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: cooling_off_temp NOT_FOUND
+02:27:00.451 > ✅ Control settings loaded from NVS successfully
+02:27:00.456 >    Last saved: 33686 ms ago
+02:27:00.456 > 
+02:27:00.456 > 🔄 === POWER RECOVERY - ENABLING ALL PREVIOUSLY ACTIVE CONTROLS ===
+02:27:00.467 > ✅ Internal Fan: ENABLED (ON: 16.00h, OFF: 20.00h)
+02:27:00.467 > ✅ External Fan: ENABLED (ON: 45.00°C, OFF: 44.00°C)
+02:27:00.473 > ✅ Light: ENABLED (ON: 18.00h, OFF: 10.00h)
+02:27:00.478 > ✅ CO2: ENABLED (ON: 18.00h, OFF: 10.00h)
+02:27:00.484 > ✅ EC/PH: ENABLED (Target EC: 1500.00, Target PH: 6.00)
+02:27:00.489 > ✅ Cooling: ENABLED (ON: 44.00°C, OFF: 22.00°C)
+02:27:00.489 > 🚀 All recovered controls will work immediately in executeControlLogic()
+02:27:00.501 > ===============================================
+02:27:00.501 > 
+02:27:00.501 > ⚡ IMMEDIATE EXECUTION: Sending commands to Mega immediately after recovery...
+02:27:00.512 > 🔄 Power Recovery: fanTimingSent reset to false
+02:27:00.512 > 🔍 DEBUG: fanTimingSent = false
+02:27:00.517 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:00.517 > 📊 Internal Fan Settings Loaded:
+02:27:00.523 >    Enabled: YES
+02:27:00.523 >    Time: 16.00h - 20.00h
+02:27:00.528 >    Delays: ON=10s, OFF=5s
+02:27:00.528 > 🌀 Internal Fan: Power Recovery - Fan is enabled
+02:27:00.534 >    ⏱️ Settings: ON=10s, OFF=5s
+02:27:00.534 >    ⏰ Time: 16.00h - 20.00h
+02:27:00.540 > ⏳ Waiting for Mega2560 to be ready...
+02:27:03.540 > 🌀 Internal Fan: Ultra-Precise Timing sent to Mega2560 (Attempt 1/3)
+02:27:03.543 >    Command: FAN_TIMING:K5,10,5
+02:27:04.948 > ✅ Internal Fan: Mega confirmed command received successfully!
+02:27:04.954 > ✅ Internal Fan: Command sent successfully to Mega
+02:27:04.954 >    🎯 Internal Fan should start cycling automatically
+02:27:04.959 > 🧪 EC/PH: Executing immediately after recovery...
+02:27:04.964 > 🧪 PH Base Pump: Ultra-Precise Timing sent to Mega2560
+02:27:04.970 >    Command: PUMP_TIMING:PH_BASE,1099
+02:27:04.975 > ✅ All recovered commands sent to Mega immediately!
+02:27:04.990 > ⏰ Received timestamp: 1757964424
+02:27:04.990 > ⏰ Received time only hour: 2
+02:27:05.017 > 📺 BeeNeXT: Optimized data sent - CO2:791.00, EC:1501.40, PH:4.90, Temp:32.7°C
+02:27:05.029 > ⏰ Received timestamp: 1757964425
+02:27:05.029 > ⏰ Received time only hour: 2
+02:27:05.035 > ✅ Mega PH Pump timing started
+02:27:05.035 > ⏰ Received timestamp: 1757964426
+02:27:05.040 > ⏰ Received time only hour: 2
+02:27:05.040 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:05.045 > ⏰ Received timestamp: 1757964427
+02:27:05.048 > ⏰ Received time only hour: 2
+02:27:05.196 > ⏰ Received timestamp: 1757964428
+02:27:05.196 > ⏰ Received time only hour: 2
+02:27:05.985 > 📡 Data request sent (Ultra-Precise mode: EC:0, PH:1)
+02:27:05.986 > 🔒 Ultra-Precise pumps active (EC:0, PH:1) - Protected mode
+02:27:05.991 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = false
+02:27:05.996 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:06.002 > 🌀 Internal Fan: Ultra-Precise Timing sent to Mega2560 (Power Recovery)
+02:27:06.007 >    Command: FAN_TIMING:K5,10,5
+02:27:06.013 >    ⏱️ Delay ON: 10s, Delay OFF: 5s
+02:27:06.013 > Internal fan enabled - Status: Command Sent
+02:27:06.018 > 🕐 Time Conversion Debug:
+02:27:06.018 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:06.024 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:06.030 > 🕐 Time Check: Current=147.1min, ON=960.0min, OFF=1200.0min
+02:27:06.035 > 🌪️ External Fan Control Enabled
+02:27:06.035 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:06.041 >    Current air temperature: 32.30°C, Current state: OFF
+02:27:06.046 >    🌡️ Temperature condition: LOW (32.30 <= 44.00) → should be OFF
+02:27:06.052 > 💡 Light Control Enabled
+02:27:06.057 >    Light ON: 18.00h, OFF: 10.00h
+02:27:06.057 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:06.063 >    Current hour: 2, Current light: 11630 lux
+02:27:06.068 > 🕐 Light Time Check: Current=147.1min, ON=1080.0min, OFF=600.0min
+02:27:06.074 >    Time condition: 1
+02:27:06.074 >    💡 Light: HOLD - Within hysteresis band, keeping state (11630)
+02:27:06.080 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:06.085 >    CO2 ON when <= 1500 ppm
+02:27:06.085 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:06.096 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:06.102 >    Current CO2: 767 ppm
+02:27:06.102 >    Light State: ON, External fan: OFF
+02:27:06.107 >    🔍 CO2 Conditions Check:
+02:27:06.107 >       Light ON: ✅
+02:27:06.113 >       External Fan OFF: ✅
+02:27:06.113 >       CO2 Low (<= 1500): ✅
+02:27:06.118 >       Can Run CO2: ✅ YES
+02:27:06.118 > 🔄 RESET: CO2 cycle state reset for new command
+02:27:06.124 > 🌱 CO2 Cycle Debug:
+02:27:06.124 >    - Interval: 6s (6000ms)
+02:27:06.130 >    - Duration: 3s (3000ms)
+02:27:06.130 >    - Current Time: 14566ms
+02:27:06.130 >    - Cycle Active: NO
+02:27:06.135 >    - Waiting for Next: NO
+02:27:06.135 >    - CO2 State: OFF
+02:27:06.141 > 🌱 CO2 Cycle Started - will run for 3 seconds
+02:27:06.141 > 🔒 Ultra-Precise pumps protected by Mega (EC:0, PH:1)
+02:27:06.146 > 🔒 Ultra-Precise pumps active - Mega protecting K6/K7 (EC:0, PH:1)
+02:27:06.152 > 🔌 Sent relay status command (10s interval): RELAY:10000000
+02:27:06.157 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=0 (CO2)
+02:27:06.169 > 🌪️ External Fan Status (10s interval):
+02:27:06.169 >    - Internal state: OFF
+02:27:06.174 >    - Command K3: 0
+02:27:06.174 >    - Air temp: 32.30°C
+02:27:06.174 >    - Settings: ON>=45.00°C, OFF<=44.00°C
+02:27:06.179 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:06.204 > ✅ Mega Internal Fan timing started
+02:27:06.205 >    🎯 Internal Fan will now cycle ON/OFF automatically
+02:27:06.218 > ✅ Mega PH Pump completed: PH_PUMP_STOPPED:1099,1099,100.00
+02:27:06.223 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+02:27:06.229 > ⏰ Received timestamp: 1757964429
+02:27:06.229 > ⏰ Received time only hour: 2
+02:27:06.233 > ✅ Mega accepted relay command
+02:27:06.985 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+02:27:06.986 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:06.991 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+02:27:06.996 > Internal fan enabled - Status: Command Sent
+02:27:07.002 > 🕐 Time Conversion Debug:
+02:27:07.002 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:07.008 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:07.013 > 🕐 Time Check: Current=147.1min, ON=960.0min, OFF=1200.0min
+02:27:07.013 > 🌪️ External Fan Control Enabled
+02:27:07.019 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:07.025 >    Current air temperature: 32.30°C, Current state: OFF
+02:27:07.030 >    🌡️ Temperature condition: LOW (32.30 <= 44.00) → should be OFF
+02:27:07.035 > 💡 Light Control Enabled
+02:27:07.035 >    Light ON: 18.00h, OFF: 10.00h
+02:27:07.041 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:07.047 >    Current hour: 2, Current light: 11630 lux
+02:27:07.052 > 🕐 Light Time Check: Current=147.1min, ON=1080.0min, OFF=600.0min
+02:27:07.058 >    Time condition: 1
+02:27:07.058 >    💡 Light: HOLD - Within hysteresis band, keeping state (11630)
+02:27:07.063 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:07.068 >    CO2 ON when <= 1500 ppm
+02:27:07.068 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:07.074 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:07.086 >    Current CO2: 767 ppm
+02:27:07.086 >    Light State: ON, External fan: OFF
+02:27:07.091 >    🔍 CO2 Conditions Check:
+02:27:07.091 >       Light ON: ✅
+02:27:07.096 >       External Fan OFF: ✅
+02:27:07.097 >       CO2 Low (<= 1500): ✅
+02:27:07.097 >       Can Run CO2: ✅ YES
+02:27:07.102 > 🌱 CO2 ON (K8) - Cycle running (0s / 3s)
+02:27:07.108 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+02:27:07.112 > 🧪 EC/PH Ultra-Precise Time Cycle Status:
+02:27:07.112 >    - Enabled: YES
+02:27:07.119 >    - Cycle Interval: 10 seconds (10000 ms)
+02:27:07.119 >    - Current Millis: 15545
+02:27:07.124 >    - Last Cycle: 0 ms
+02:27:07.124 >    - Time Since Last Cycle: 15545 ms (15s)
+02:27:07.129 >    - Next Cycle In: 0 ms (0s)
+02:27:07.129 >    - Cycle Active: NO
+02:27:07.135 >    - Force Start Flag: NO
+02:27:07.135 >    - Mega EC Running: NO
+02:27:07.135 >    - Mega PH Running: NO
+02:27:07.140 >    - Target EC: 1500.00, Current EC: 1498.20
+02:27:07.146 >    - Target PH: 6.00, Current PH: 4.90
+02:27:07.146 >    - PH Pump Type: BASE
+02:27:07.152 >    - Time Condition: READY
+02:27:07.152 >    - Force Start Flag: FALSE
+02:27:07.152 >    - Should Start Immediately: YES
+02:27:07.157 >    - Can Start: YES
+02:27:07.157 >    - Time Since Last: 15545ms / 10000ms
+02:27:07.163 > ⏰ TIME CYCLE: EC/PH Ultra-Precise Cycle Started!
+02:27:07.168 >    - Reason: Normal time cycle interval completed
+02:27:07.174 >    - Cycle Interval: 10 seconds (10000 ms)
+02:27:07.174 >    - Target EC: 1500.00, Current EC: 1498.20
+02:27:07.180 >    - Target PH: 6.00, Current PH: 4.90
+02:27:07.185 >    - Current Millis: 15545, Last Cycle: 15545
+02:27:07.185 > 📊 EC Analysis: Target=1500.00, Current=1498.20, Error=1.80
+02:27:07.191 > ⏰ Time Cycle: 10 seconds (10000 ms)
+02:27:07.197 > E_error: 1.80
+02:27:07.197 > controlSettings.target_ec: 1500.00
+02:27:07.202 > ecValue: 1498.20
+02:27:07.202 > 🧪 ชุดจ่ายปุ๋ย A,B: EC Error=1.80, Duration=482 ms
+02:27:07.208 > 🚀 EC Pump Command Sent to Mega - Duration: 482 ms
+02:27:07.213 > 🧪 PH < Target → เติมด่าง (BASE)
+02:27:07.218 >    สูตร: |PH เป้าหมาย - PH ที่วัดได้| × KofPH × 1000
+02:27:07.224 >    คำนวณ: |6.00 - 4.90| × 1.00 × 1000
+02:27:07.230 >    ผลลัพธ์: 1.10 × 1.00 × 1000 = 1099 ms
+02:27:07.235 > 🚀 PH Base Pump Command Sent to Mega - Duration: 1099 ms
+02:27:07.241 > 🔄 Sent EC/PH control command: RELAY:10000111
+02:27:07.247 > 🔄 EC/PH Ultra-Precise Cycle Completed!
+02:27:07.252 >    - Next cycle in: 10 seconds (10000 ms)
+02:27:07.252 >    - Next cycle at: 25545 ms
+02:27:07.257 >    - Cycle Accuracy: ±1ms (Ultra-Precise)
+02:27:07.257 > 🔄 Sent continuous control command: RELAY:10000111
+02:27:07.263 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=1 (PH) K7=1 (EC) K8=1 (CO2)
+02:27:07.274 > 🌪️ External Fan Debug:
+02:27:07.274 >    - Command sent: K3=0
+02:27:07.274 >    - Expected state: OFF
+02:27:07.280 >    - Air temp: 32.30°C
+02:27:07.280 >    - ON threshold: >= 45.00°C
+02:27:07.285 >    - OFF threshold: <= 44.00°C
+02:27:07.295 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:07.302 > ✅ Mega EC Pump timing started
+02:27:07.315 > ✅ Mega PH Pump timing started
+02:27:07.330 > ✅ Mega accepted relay command
+02:27:07.350 > ✅ Mega accepted relay command
+02:27:07.396 > ⏰ Received timestamp: 1757964430
+02:27:07.397 > ⏰ Received time only hour: 2
+02:27:07.713 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:482,482,100.00
+02:27:07.986 > 🔒 Ultra-Precise pumps active (EC:0, PH:1) - Protected mode
+02:27:07.992 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+02:27:07.992 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:07.998 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+02:27:08.003 > Internal fan enabled - Status: Command Sent
+02:27:08.009 > 🕐 Time Conversion Debug:
+02:27:08.009 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:08.014 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:08.014 > 🕐 Time Check: Current=147.2min, ON=960.0min, OFF=1200.0min
+02:27:08.020 > 🌪️ External Fan Control Enabled
+02:27:08.026 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:08.031 >    Current air temperature: 32.00°C, Current state: OFF
+02:27:08.037 >    🌡️ Temperature condition: LOW (32.00 <= 44.00) → should be OFF
+02:27:08.043 > 💡 Light Control Enabled
+02:27:08.043 >    Light ON: 18.00h, OFF: 10.00h
+02:27:08.048 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:08.053 >    Current hour: 2, Current light: 11623 lux
+02:27:08.059 > 🕐 Light Time Check: Current=147.2min, ON=1080.0min, OFF=600.0min
+02:27:08.064 >    Time condition: 1
+02:27:08.064 >    💡 Light: HOLD - Within hysteresis band, keeping state (11623)
+02:27:08.069 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:08.075 >    CO2 ON when <= 1500 ppm
+02:27:08.075 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:08.081 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:08.091 >    Current CO2: 759 ppm
+02:27:08.091 >    Light State: ON, External fan: OFF
+02:27:08.098 >    🔍 CO2 Conditions Check:
+02:27:08.098 >       Light ON: ✅
+02:27:08.098 >       External Fan OFF: ✅
+02:27:08.103 >       CO2 Low (<= 1500): ✅
+02:27:08.103 >       Can Run CO2: ✅ YES
+02:27:08.109 > 🔒 Ultra-Precise pumps protected by Mega (EC:0, PH:1)
+02:27:08.141 > 📡 Data request sent (Ultra-Precise mode: EC:0, PH:1)
+02:27:08.163 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:08.378 > ✅ Mega PH Pump completed: PH_PUMP_STOPPED:1099,1099,100.00
+02:27:08.383 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+02:27:08.390 > ⏰ Received timestamp: 1757964431
+02:27:08.390 > ⏰ Received time only hour: 2
+02:27:09.188 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+02:27:09.188 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:09.193 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+02:27:09.199 > Internal fan enabled - Status: Command Sent
+02:27:09.204 > 🕐 Time Conversion Debug:
+02:27:09.204 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:09.211 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:09.216 > 🕐 Time Check: Current=147.2min, ON=960.0min, OFF=1200.0min
+02:27:09.216 > 🌪️ External Fan Control Enabled
+02:27:09.222 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:09.227 >    Current air temperature: 32.00°C, Current state: OFF
+02:27:09.233 >    🌡️ Temperature condition: LOW (32.00 <= 44.00) → should be OFF
+02:27:09.238 > 💡 Light Control Enabled
+02:27:09.238 >    Light ON: 18.00h, OFF: 10.00h
+02:27:09.243 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:09.249 >    Current hour: 2, Current light: 11623 lux
+02:27:09.254 > 🕐 Light Time Check: Current=147.2min, ON=1080.0min, OFF=600.0min
+02:27:09.260 >    Time condition: 1
+02:27:09.260 >    💡 Light: HOLD - Within hysteresis band, keeping state (11623)
+02:27:09.266 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:09.272 >    CO2 ON when <= 1500 ppm
+02:27:09.272 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:09.277 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:09.288 >    Current CO2: 759 ppm
+02:27:09.288 >    Light State: ON, External fan: OFF
+02:27:09.294 >    🔍 CO2 Conditions Check:
+02:27:09.294 >       Light ON: ✅
+02:27:09.299 >       External Fan OFF: ✅
+02:27:09.299 >       CO2 Low (<= 1500): ✅
+02:27:09.299 >       Can Run CO2: ✅ YES
+02:27:09.305 > 🌱 CO2 OFF (K8) - Cycle completed, starting interval countdown (6s)
+02:27:09.310 > 🔄 Sent continuous control command: RELAY:10000000
+02:27:09.316 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=0 (CO2)
+02:27:09.321 > 🌪️ External Fan Debug:
+02:27:09.327 >    - Command sent: K3=0
+02:27:09.327 >    - Expected state: OFF
+02:27:09.327 >    - Air temp: 32.00°C
+02:27:09.332 >    - ON threshold: >= 45.00°C
+02:27:09.332 >    - OFF threshold: <= 44.00°C
+02:27:09.338 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:09.361 > ⏰ Received timestamp: 1757964432
+02:27:09.361 > ⏰ Received time only hour: 2
+02:27:09.365 > ✅ Mega accepted relay command
+02:27:10.013 > 📺 BeeNeXT: Optimized data sent - CO2:759.00, EC:1501.40, PH:4.90, Temp:32.0°C
+02:27:10.187 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+02:27:10.189 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:10.194 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+02:27:10.200 > Internal fan enabled - Status: Command Sent
+02:27:10.205 > 🕐 Time Conversion Debug:
+02:27:10.205 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:10.210 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:10.216 > 🕐 Time Check: Current=147.2min, ON=960.0min, OFF=1200.0min
+02:27:10.216 > 🌪️ External Fan Control Enabled
+02:27:10.221 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:10.227 >    Current air temperature: 32.00°C, Current state: OFF
+02:27:10.232 >    🌡️ Temperature condition: LOW (32.00 <= 44.00) → should be OFF
+02:27:10.238 > 💡 Light Control Enabled
+02:27:10.238 >    Light ON: 18.00h, OFF: 10.00h
+02:27:10.243 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:10.248 >    Current hour: 2, Current light: 11623 lux
+02:27:10.255 > 🕐 Light Time Check: Current=147.2min, ON=1080.0min, OFF=600.0min
+02:27:10.260 >    Time condition: 1
+02:27:10.260 >    💡 Light: HOLD - Within hysteresis band, keeping state (11623)
+02:27:10.265 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:10.271 >    CO2 ON when <= 1500 ppm
+02:27:10.271 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:10.276 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:10.288 >    Current CO2: 759 ppm
+02:27:10.288 >    Light State: ON, External fan: OFF
+02:27:10.294 >    🔍 CO2 Conditions Check:
+02:27:10.294 >       Light ON: ✅
+02:27:10.299 >       External Fan OFF: ✅
+02:27:10.300 >       CO2 Low (<= 1500): ✅
+02:27:10.300 >       Can Run CO2: ✅ YES
+02:27:10.311 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:10.324 > ⏰ Received timestamp: 1757964433
+02:27:10.324 > ⏰ Received time only hour: 2
+02:27:11.136 > 🔍 Unknown message from Mega: 'FAN_CYCLE_STATE:ON,5000,100.00'
+02:27:11.160 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:3826,482,-593.78
+02:27:11.165 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+02:27:11.188 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+02:27:11.188 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:11.194 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+02:27:11.200 > Internal fan enabled - Status: Command Sent
+02:27:11.205 > 🕐 Time Conversion Debug:
+02:27:11.205 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:11.210 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:11.216 > 🕐 Time Check: Current=147.2min, ON=960.0min, OFF=1200.0min
+02:27:11.216 > 🌪️ External Fan Control Enabled
+02:27:11.222 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:11.227 >    Current air temperature: 32.00°C, Current state: OFF
+02:27:11.233 >    🌡️ Temperature condition: LOW (32.00 <= 44.00) → should be OFF
+02:27:11.238 > 💡 Light Control Enabled
+02:27:11.238 >    Light ON: 18.00h, OFF: 10.00h
+02:27:11.244 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:11.249 >    Current hour: 2, Current light: 11623 lux
+02:27:11.254 > 🕐 Light Time Check: Current=147.2min, ON=1080.0min, OFF=600.0min
+02:27:11.260 >    Time condition: 1
+02:27:11.260 >    💡 Light: HOLD - Within hysteresis band, keeping state (11623)
+02:27:11.265 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:11.271 >    CO2 ON when <= 1500 ppm
+02:27:11.271 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:11.277 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:11.288 >    Current CO2: 759 ppm
+02:27:11.288 >    Light State: ON, External fan: OFF
+02:27:11.293 >    🔍 CO2 Conditions Check:
+02:27:11.293 >       Light ON: ✅
+02:27:11.299 >       External Fan OFF: ✅
+02:27:11.299 >       CO2 Low (<= 1500): ✅
+02:27:11.299 >       Can Run CO2: ✅ YES
+02:27:11.305 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:11.452 > ⏰ Received timestamp: 1757964434
+02:27:11.452 > ⏰ Received time only hour: 2
+02:27:12.359 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+02:27:12.360 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:12.364 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+02:27:12.370 > Internal fan enabled - Status: Command Sent
+02:27:12.375 > 🕐 Time Conversion Debug:
+02:27:12.375 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:12.381 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:12.387 > 🕐 Time Check: Current=147.2min, ON=960.0min, OFF=1200.0min
+02:27:12.387 > 🌪️ External Fan Control Enabled
+02:27:12.392 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:12.398 >    Current air temperature: 31.80°C, Current state: OFF
+02:27:12.404 >    🌡️ Temperature condition: LOW (31.80 <= 44.00) → should be OFF
+02:27:12.409 > 💡 Light Control Enabled
+02:27:12.409 >    Light ON: 18.00h, OFF: 10.00h
+02:27:12.415 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:12.420 >    Current hour: 2, Current light: 11628 lux
+02:27:12.426 > 🕐 Light Time Check: Current=147.2min, ON=1080.0min, OFF=600.0min
+02:27:12.431 >    Time condition: 1
+02:27:12.431 >    💡 Light: HOLD - Within hysteresis band, keeping state (11628)
+02:27:12.437 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:12.442 >    CO2 ON when <= 1500 ppm
+02:27:12.442 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:12.447 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:12.459 >    Current CO2: 755 ppm
+02:27:12.459 >    Light State: ON, External fan: OFF
+02:27:12.464 >    🔍 CO2 Conditions Check:
+02:27:12.464 >       Light ON: ✅
+02:27:12.470 >       External Fan OFF: ✅
+02:27:12.470 >       CO2 Low (<= 1500): ✅
+02:27:12.470 >       Can Run CO2: ✅ YES
+02:27:12.480 > ⏰ Received timestamp: 1757964435
+02:27:12.480 > ⏰ Received time only hour: 2
+02:27:12.485 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:13.359 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+02:27:13.359 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:13.365 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+02:27:13.370 > Internal fan enabled - Status: Command Sent
+02:27:13.376 > 🕐 Time Conversion Debug:
+02:27:13.376 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:13.381 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:13.387 > 🕐 Time Check: Current=147.3min, ON=960.0min, OFF=1200.0min
+02:27:13.387 > 🌪️ External Fan Control Enabled
+02:27:13.392 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:13.398 >    Current air temperature: 31.80°C, Current state: OFF
+02:27:13.404 >    🌡️ Temperature condition: LOW (31.80 <= 44.00) → should be OFF
+02:27:13.409 > 💡 Light Control Enabled
+02:27:13.409 >    Light ON: 18.00h, OFF: 10.00h
+02:27:13.415 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:13.420 >    Current hour: 2, Current light: 11628 lux
+02:27:13.426 > 🕐 Light Time Check: Current=147.3min, ON=1080.0min, OFF=600.0min
+02:27:13.432 >    Time condition: 1
+02:27:13.432 >    💡 Light: HOLD - Within hysteresis band, keeping state (11628)
+02:27:13.437 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:13.443 >    CO2 ON when <= 1500 ppm
+02:27:13.443 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:13.448 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:13.459 >    Current CO2: 755 ppm
+02:27:13.459 >    Light State: ON, External fan: OFF
+02:27:13.465 >    🔍 CO2 Conditions Check:
+02:27:13.465 >       Light ON: ✅
+02:27:13.470 >       External Fan OFF: ✅
+02:27:13.470 >       CO2 Low (<= 1500): ✅
+02:27:13.470 >       Can Run CO2: ✅ YES
+02:27:13.481 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:13.493 > ⏰ Received timestamp: 1757964436
+02:27:13.493 > ⏰ Received time only hour: 2
+02:27:14.310 > ⏰ Received timestamp: 1757964437
+02:27:14.311 > ⏰ Received time only hour: 2
+02:27:14.361 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+02:27:14.361 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:14.367 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+02:27:14.372 > Internal fan enabled - Status: Command Sent
+02:27:14.377 > 🕐 Time Conversion Debug:
+02:27:14.377 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:14.383 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:14.389 > 🕐 Time Check: Current=147.3min, ON=960.0min, OFF=1200.0min
+02:27:14.389 > 🌪️ External Fan Control Enabled
+02:27:14.394 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:14.399 >    Current air temperature: 31.80°C, Current state: OFF
+02:27:14.405 >    🌡️ Temperature condition: LOW (31.80 <= 44.00) → should be OFF
+02:27:14.410 > 💡 Light Control Enabled
+02:27:14.410 >    Light ON: 18.00h, OFF: 10.00h
+02:27:14.416 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:14.422 >    Current hour: 2, Current light: 11628 lux
+02:27:14.427 > 🕐 Light Time Check: Current=147.3min, ON=1080.0min, OFF=600.0min
+02:27:14.433 >    Time condition: 1
+02:27:14.433 >    💡 Light: HOLD - Within hysteresis band, keeping state (11628)
+02:27:14.438 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:14.444 >    CO2 ON when <= 1500 ppm
+02:27:14.444 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:14.450 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:14.460 >    Current CO2: 755 ppm
+02:27:14.460 >    Light State: ON, External fan: OFF
+02:27:14.466 >    🔍 CO2 Conditions Check:
+02:27:14.466 >       Light ON: ✅
+02:27:14.472 >       External Fan OFF: ✅
+02:27:14.472 >       CO2 Low (<= 1500): ✅
+02:27:14.472 >       Can Run CO2: ✅ YES
+02:27:14.479 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:15.023 > 📺 BeeNeXT: Optimized data sent - CO2:755.00, EC:1501.40, PH:4.90, Temp:31.8°C
+02:27:15.245 > ⏰ Received timestamp: 1757964438
+02:27:15.246 > ⏰ Received time only hour: 2
+02:27:15.534 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+02:27:15.534 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:15.539 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+02:27:15.544 > Internal fan enabled - Status: Command Sent
+02:27:15.550 > 🕐 Time Conversion Debug:
+02:27:15.550 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:15.556 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:15.562 > 🕐 Time Check: Current=147.3min, ON=960.0min, OFF=1200.0min
+02:27:15.562 > 🌪️ External Fan Control Enabled
+02:27:15.567 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:15.573 >    Current air temperature: 31.80°C, Current state: OFF
+02:27:15.578 >    🌡️ Temperature condition: LOW (31.80 <= 44.00) → should be OFF
+02:27:15.584 > 💡 Light Control Enabled
+02:27:15.584 >    Light ON: 18.00h, OFF: 10.00h
+02:27:15.589 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:15.595 >    Current hour: 2, Current light: 11628 lux
+02:27:15.601 > 🕐 Light Time Check: Current=147.3min, ON=1080.0min, OFF=600.0min
+02:27:15.606 >    Time condition: 1
+02:27:15.606 >    💡 Light: HOLD - Within hysteresis band, keeping state (11628)
+02:27:15.612 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:15.616 >    CO2 ON when <= 1500 ppm
+02:27:15.616 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:15.622 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:15.633 >    Current CO2: 755 ppm
+02:27:15.633 >    Light State: ON, External fan: OFF
+02:27:15.639 >    🔍 CO2 Conditions Check:
+02:27:15.639 >       Light ON: ✅
+02:27:15.645 >       External Fan OFF: ✅
+02:27:15.645 >       CO2 Low (<= 1500): ✅
+02:27:15.645 >       Can Run CO2: ✅ YES
+02:27:15.651 > 🌱 CO2 Interval completed (6s) - Starting new cycle
+02:27:15.656 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:16.255 > ⏰ Received timestamp: 1757964439
+02:27:16.255 > ⏰ Received time only hour: 2
+02:27:16.535 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+02:27:16.535 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:16.541 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+02:27:16.546 > Internal fan enabled - Status: Command Sent
+02:27:16.551 > 🕐 Time Conversion Debug:
+02:27:16.551 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:16.557 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:16.563 > 🕐 Time Check: Current=147.3min, ON=960.0min, OFF=1200.0min
+02:27:16.563 > 🌪️ External Fan Control Enabled
+02:27:16.568 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:16.574 >    Current air temperature: 31.50°C, Current state: OFF
+02:27:16.580 >    🌡️ Temperature condition: LOW (31.50 <= 44.00) → should be OFF
+02:27:16.585 > 💡 Light Control Enabled
+02:27:16.585 >    Light ON: 18.00h, OFF: 10.00h
+02:27:16.591 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:16.596 >    Current hour: 2, Current light: 11623 lux
+02:27:16.602 > 🕐 Light Time Check: Current=147.3min, ON=1080.0min, OFF=600.0min
+02:27:16.607 >    Time condition: 1
+02:27:16.607 >    💡 Light: HOLD - Within hysteresis band, keeping state (11623)
+02:27:16.613 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:16.619 >    CO2 ON when <= 1500 ppm
+02:27:16.619 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:16.624 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:16.635 >    Current CO2: 751 ppm
+02:27:16.635 >    Light State: ON, External fan: OFF
+02:27:16.641 >    🔍 CO2 Conditions Check:
+02:27:16.641 >       Light ON: ✅
+02:27:16.646 >       External Fan OFF: ✅
+02:27:16.646 >       CO2 Low (<= 1500): ✅
+02:27:16.646 >       Can Run CO2: ✅ YES
+02:27:16.652 > 🌱 CO2 Cycle Debug:
+02:27:16.652 >    - Interval: 6s (6000ms)
+02:27:16.657 >    - Duration: 3s (3000ms)
+02:27:16.657 >    - Current Time: 25095ms
+02:27:16.662 >    - Cycle Active: YES
+02:27:16.662 >    - Waiting for Next: NO
+02:27:16.662 >    - CO2 State: OFF
+02:27:16.668 > 🌱 CO2 ON (K8) - Cycle running (1s / 3s)
+02:27:16.668 > 🔄 Sent continuous control command: RELAY:10000001
+02:27:16.674 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=1 (CO2)
+02:27:16.685 > 🌪️ External Fan Debug:
+02:27:16.685 >    - Command sent: K3=0
+02:27:16.685 >    - Expected state: OFF
+02:27:16.691 >    - Air temp: 31.50°C
+02:27:16.691 >    - ON threshold: >= 45.00°C
+02:27:16.696 >    - OFF threshold: <= 44.00°C
+02:27:16.696 > 🔌 Sent relay status command (10s interval): RELAY:10000001
+02:27:16.702 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=1 (CO2)
+02:27:16.713 > 🌪️ External Fan Status (10s interval):
+02:27:16.713 >    - Internal state: OFF
+02:27:16.719 >    - Command K3: 0
+02:27:16.719 >    - Air temp: 31.50°C
+02:27:16.719 >    - Settings: ON>=45.00°C, OFF<=44.00°C
+02:27:16.730 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:16.737 > ✅ Mega accepted relay command
+02:27:16.749 > ✅ Mega accepted relay command
+02:27:17.404 > ⏰ Received timestamp: 1757964440
+02:27:17.404 > ⏰ Received time only hour: 2
+02:27:17.536 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+02:27:17.537 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:17.542 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+02:27:17.547 > Internal fan enabled - Status: Command Sent
+02:27:17.553 > 🕐 Time Conversion Debug:
+02:27:17.553 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:17.558 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:17.563 > 🕐 Time Check: Current=147.3min, ON=960.0min, OFF=1200.0min
+02:27:17.563 > 🌪️ External Fan Control Enabled
+02:27:17.569 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:17.575 >    Current air temperature: 31.50°C, Current state: OFF
+02:27:17.580 >    🌡️ Temperature condition: LOW (31.50 <= 44.00) → should be OFF
+02:27:17.586 > 💡 Light Control Enabled
+02:27:17.586 >    Light ON: 18.00h, OFF: 10.00h
+02:27:17.592 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:17.597 >    Current hour: 2, Current light: 11623 lux
+02:27:17.603 > 🕐 Light Time Check: Current=147.3min, ON=1080.0min, OFF=600.0min
+02:27:17.608 >    Time condition: 1
+02:27:17.608 >    💡 Light: HOLD - Within hysteresis band, keeping state (11623)
+02:27:17.614 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:17.619 >    CO2 ON when <= 1500 ppm
+02:27:17.619 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:17.625 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:17.636 >    Current CO2: 751 ppm
+02:27:17.636 >    Light State: ON, External fan: OFF
+02:27:17.642 >    🔍 CO2 Conditions Check:
+02:27:17.642 >       Light ON: ✅
+02:27:17.647 >       External Fan OFF: ✅
+02:27:17.647 >       CO2 Low (<= 1500): ✅
+02:27:17.647 >       Can Run CO2: ✅ YES
+02:27:17.653 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+02:27:17.658 > 🧪 EC/PH Ultra-Precise Time Cycle Status:
+02:27:17.663 >    - Enabled: YES
+02:27:17.663 >    - Cycle Interval: 10 seconds (10000 ms)
+02:27:17.669 >    - Current Millis: 26096
+02:27:17.669 >    - Last Cycle: 15545 ms
+02:27:17.669 >    - Time Since Last Cycle: 10551 ms (10s)
+02:27:17.674 >    - Next Cycle In: 0 ms (0s)
+02:27:17.680 >    - Cycle Active: NO
+02:27:17.680 >    - Force Start Flag: NO
+02:27:17.680 >    - Mega EC Running: NO
+02:27:17.686 >    - Mega PH Running: NO
+02:27:17.686 >    - Target EC: 1500.00, Current EC: 1501.40
+02:27:17.692 >    - Target PH: 6.00, Current PH: 5.00
+02:27:17.697 >    - PH Pump Type: BASE
+02:27:17.697 >    - Time Condition: READY
+02:27:17.697 >    - Force Start Flag: FALSE
+02:27:17.703 >    - Should Start Immediately: YES
+02:27:17.703 >    - Can Start: YES
+02:27:17.708 >    - Time Since Last: 10551ms / 10000ms
+02:27:17.708 > ⏰ TIME CYCLE: EC/PH Ultra-Precise Cycle Started!
+02:27:17.714 >    - Reason: Normal time cycle interval completed
+02:27:17.719 >    - Cycle Interval: 10 seconds (10000 ms)
+02:27:17.725 >    - Target EC: 1500.00, Current EC: 1501.40
+02:27:17.725 >    - Target PH: 6.00, Current PH: 5.00
+02:27:17.730 >    - Current Millis: 26096, Last Cycle: 26096
+02:27:17.736 > 📊 EC Analysis: Target=1500.00, Current=1501.40, Error=-1.40
+02:27:17.742 > ⏰ Time Cycle: 10 seconds (10000 ms)
+02:27:17.742 > E_error: -1.40
+02:27:17.747 > controlSettings.target_ec: 1500.00
+02:27:17.747 > ecValue: 1501.40
+02:27:17.747 > ✅ EC Level OK - No fertilizer needed
+02:27:17.753 > 🧪 PH < Target → เติมด่าง (BASE)
+02:27:17.758 >    สูตร: |PH เป้าหมาย - PH ที่วัดได้| × KofPH × 1000
+02:27:17.764 >    คำนวณ: |6.00 - 5.00| × 1.00 × 1000
+02:27:17.769 >    ผลลัพธ์: 1.00 × 1.00 × 1000 = 1000 ms
+02:27:17.775 > 🚀 PH Base Pump Command Sent to Mega - Duration: 1000 ms
+02:27:17.780 > 🔄 Sent EC/PH control command: RELAY:10000101
+02:27:17.786 > 🔄 EC/PH Ultra-Precise Cycle Completed!
+02:27:17.792 >    - Next cycle in: 10 seconds (10000 ms)
+02:27:17.792 >    - Next cycle at: 36096 ms
+02:27:17.797 >    - Cycle Accuracy: ±1ms (Ultra-Precise)
+02:27:17.797 > 🔄 Sent continuous control command: RELAY:10000101
+02:27:17.803 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=1 (PH) K7=0 (EC) K8=1 (CO2)
+02:27:17.814 > 🌪️ External Fan Debug:
+02:27:17.814 >    - Command sent: K3=0
+02:27:17.814 >    - Expected state: OFF
+02:27:17.819 >    - Air temp: 31.50°C
+02:27:17.819 >    - ON threshold: >= 45.00°C
+02:27:17.824 >    - OFF threshold: <= 44.00°C
+02:27:17.835 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:17.842 > ✅ Mega PH Pump timing started
+02:27:17.855 > ✅ Mega accepted relay command
+02:27:18.127 > ✅ Mega accepted relay command
+02:27:18.213 > ⏰ Received timestamp: 1757964441
+02:27:18.213 > ⏰ Received time only hour: 2
+02:27:18.536 > 📡 Data request sent (Ultra-Precise mode: EC:0, PH:1)
+02:27:18.537 > 🔒 Ultra-Precise pumps active (EC:0, PH:1) - Protected mode
+02:27:18.542 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+02:27:18.548 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:18.553 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+02:27:18.559 > Internal fan enabled - Status: Command Sent
+02:27:18.564 > 🕐 Time Conversion Debug:
+02:27:18.564 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:18.570 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:18.570 > 🕐 Time Check: Current=147.4min, ON=960.0min, OFF=1200.0min
+02:27:18.575 > 🌪️ External Fan Control Enabled
+02:27:18.581 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:18.587 >    Current air temperature: 31.50°C, Current state: OFF
+02:27:18.593 >    🌡️ Temperature condition: LOW (31.50 <= 44.00) → should be OFF
+02:27:18.598 > 💡 Light Control Enabled
+02:27:18.598 >    Light ON: 18.00h, OFF: 10.00h
+02:27:18.604 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:18.609 >    Current hour: 2, Current light: 11623 lux
+02:27:18.609 > 🕐 Light Time Check: Current=147.4min, ON=1080.0min, OFF=600.0min
+02:27:18.614 >    Time condition: 1
+02:27:18.620 >    💡 Light: HOLD - Within hysteresis band, keeping state (11623)
+02:27:18.626 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:18.631 >    CO2 ON when <= 1500 ppm
+02:27:18.631 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:18.637 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:18.647 >    Current CO2: 751 ppm
+02:27:18.647 >    Light State: ON, External fan: OFF
+02:27:18.653 >    🔍 CO2 Conditions Check:
+02:27:18.653 >       Light ON: ✅
+02:27:18.653 >       External Fan OFF: ✅
+02:27:18.659 >       CO2 Low (<= 1500): ✅
+02:27:18.659 >       Can Run CO2: ✅ YES
+02:27:18.664 > 🌱 CO2 OFF (K8) - Cycle completed, starting interval countdown (6s)
+02:27:18.670 > 🔒 Ultra-Precise pumps protected by Mega (EC:0, PH:1)
+02:27:18.675 > 🔄 Sent continuous control command: RELAY:10000000
+02:27:18.681 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=0 (CO2)
+02:27:18.686 > 🌪️ External Fan Debug:
+02:27:18.686 >    - Command sent: K3=0
+02:27:18.693 >    - Expected state: OFF
+02:27:18.693 >    - Air temp: 31.50°C
+02:27:18.698 >    - ON threshold: >= 45.00°C
+02:27:18.698 >    - OFF threshold: <= 44.00°C
+02:27:18.704 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:18.717 > ✅ Mega accepted relay command
+02:27:18.789 > ✅ Mega PH Pump completed: PH_PUMP_STOPPED:1000,1000,100.00
+02:27:18.794 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+02:27:19.436 > ⏰ Received timestamp: 1757964442
+02:27:19.436 > ⏰ Received time only hour: 2
+02:27:19.729 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+02:27:19.730 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:19.735 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+02:27:19.739 > Internal fan enabled - Status: Command Sent
+02:27:19.745 > 🕐 Time Conversion Debug:
+02:27:19.745 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:19.751 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:19.756 > 🕐 Time Check: Current=147.4min, ON=960.0min, OFF=1200.0min
+02:27:19.756 > 🌪️ External Fan Control Enabled
+02:27:19.762 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:19.767 >    Current air temperature: 31.50°C, Current state: OFF
+02:27:19.773 >    🌡️ Temperature condition: LOW (31.50 <= 44.00) → should be OFF
+02:27:19.778 > 💡 Light Control Enabled
+02:27:19.778 >    Light ON: 18.00h, OFF: 10.00h
+02:27:19.784 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:19.789 >    Current hour: 2, Current light: 11623 lux
+02:27:19.795 > 🕐 Light Time Check: Current=147.4min, ON=1080.0min, OFF=600.0min
+02:27:19.800 >    Time condition: 1
+02:27:19.800 >    💡 Light: HOLD - Within hysteresis band, keeping state (11623)
+02:27:19.806 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:19.811 >    CO2 ON when <= 1500 ppm
+02:27:19.811 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:19.817 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:19.828 >    Current CO2: 751 ppm
+02:27:19.828 >    Light State: ON, External fan: OFF
+02:27:19.834 >    🔍 CO2 Conditions Check:
+02:27:19.834 >       Light ON: ✅
+02:27:19.840 >       External Fan OFF: ✅
+02:27:19.840 >       CO2 Low (<= 1500): ✅
+02:27:19.840 >       Can Run CO2: ✅ YES
+02:27:19.847 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:20.047 > 📺 BeeNeXT: Optimized data sent - CO2:751.00, EC:1501.40, PH:4.90, Temp:31.5°C
+02:27:20.452 > ⏰ Received timestamp: 1757964443
+02:27:20.453 > ⏰ Received time only hour: 2
+02:27:20.730 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+02:27:20.731 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:20.736 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+02:27:20.741 > Internal fan enabled - Status: Command Sent
+02:27:20.746 > 🕐 Time Conversion Debug:
+02:27:20.746 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:20.752 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:20.757 > 🕐 Time Check: Current=147.4min, ON=960.0min, OFF=1200.0min
+02:27:20.757 > 🌪️ External Fan Control Enabled
+02:27:20.763 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:20.768 >    Current air temperature: 31.50°C, Current state: OFF
+02:27:20.774 >    🌡️ Temperature condition: LOW (31.50 <= 44.00) → should be OFF
+02:27:20.779 > 💡 Light Control Enabled
+02:27:20.779 >    Light ON: 18.00h, OFF: 10.00h
+02:27:20.786 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:20.791 >    Current hour: 2, Current light: 11623 lux
+02:27:20.796 > 🕐 Light Time Check: Current=147.4min, ON=1080.0min, OFF=600.0min
+02:27:20.802 >    Time condition: 1
+02:27:20.802 >    💡 Light: HOLD - Within hysteresis band, keeping state (11623)
+02:27:20.807 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:20.813 >    CO2 ON when <= 1500 ppm
+02:27:20.813 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:20.819 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:20.830 >    Current CO2: 751 ppm
+02:27:20.830 >    Light State: ON, External fan: OFF
+02:27:20.835 >    🔍 CO2 Conditions Check:
+02:27:20.835 >       Light ON: ✅
+02:27:20.841 >       External Fan OFF: ✅
+02:27:20.841 >       CO2 Low (<= 1500): ✅
+02:27:20.841 >       Can Run CO2: ✅ YES
+02:27:20.852 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:21.163 > 🔍 Unknown message from Mega: 'FAN_CYCLE_STATE:OFF,10001,99.99'
+02:27:21.381 > ⏰ Received timestamp: 1757964444
+02:27:21.382 > ⏰ Received time only hour: 2
+02:27:21.731 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+02:27:21.731 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:21.736 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+02:27:21.742 > Internal fan enabled - Status: Command Sent
+02:27:21.747 > 🕐 Time Conversion Debug:
+02:27:21.747 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:21.753 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:21.758 > 🕐 Time Check: Current=147.4min, ON=960.0min, OFF=1200.0min
+02:27:21.758 > 🌪️ External Fan Control Enabled
+02:27:21.764 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:21.770 >    Current air temperature: 31.50°C, Current state: OFF
+02:27:21.775 >    🌡️ Temperature condition: LOW (31.50 <= 44.00) → should be OFF
+02:27:21.781 > 💡 Light Control Enabled
+02:27:21.781 >    Light ON: 18.00h, OFF: 10.00h
+02:27:21.786 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:21.792 >    Current hour: 2, Current light: 11623 lux
+02:27:21.798 > 🕐 Light Time Check: Current=147.4min, ON=1080.0min, OFF=600.0min
+02:27:21.803 >    Time condition: 1
+02:27:21.803 >    💡 Light: HOLD - Within hysteresis band, keeping state (11623)
+02:27:21.809 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:21.814 >    CO2 ON when <= 1500 ppm
+02:27:21.814 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:21.820 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:21.831 >    Current CO2: 751 ppm
+02:27:21.831 >    Light State: ON, External fan: OFF
+02:27:21.836 >    🔍 CO2 Conditions Check:
+02:27:21.836 >       Light ON: ✅
+02:27:21.841 >       External Fan OFF: ✅
+02:27:21.841 >       CO2 Low (<= 1500): ✅
+02:27:21.841 >       Can Run CO2: ✅ YES
+02:27:21.847 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:22.290 > ⏰ Received timestamp: 1757964445
+02:27:22.291 > ⏰ Received time only hour: 2
+02:27:22.902 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+02:27:22.902 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:22.907 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+02:27:22.913 > Internal fan enabled - Status: Command Sent
+02:27:22.918 > 🕐 Time Conversion Debug:
+02:27:22.918 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:22.923 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:22.929 > 🕐 Time Check: Current=147.4min, ON=960.0min, OFF=1200.0min
+02:27:22.929 > 🌪️ External Fan Control Enabled
+02:27:22.935 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:22.940 >    Current air temperature: 31.30°C, Current state: OFF
+02:27:22.946 >    🌡️ Temperature condition: LOW (31.30 <= 44.00) → should be OFF
+02:27:22.951 > 💡 Light Control Enabled
+02:27:22.951 >    Light ON: 18.00h, OFF: 10.00h
+02:27:22.957 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:22.963 >    Current hour: 2, Current light: 11625 lux
+02:27:22.969 > 🕐 Light Time Check: Current=147.4min, ON=1080.0min, OFF=600.0min
+02:27:22.974 >    Time condition: 1
+02:27:22.974 >    💡 Light: HOLD - Within hysteresis band, keeping state (11625)
+02:27:22.980 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:22.985 >    CO2 ON when <= 1500 ppm
+02:27:22.985 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:22.991 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:23.002 >    Current CO2: 746 ppm
+02:27:23.002 >    Light State: ON, External fan: OFF
+02:27:23.008 >    🔍 CO2 Conditions Check:
+02:27:23.008 >       Light ON: ✅
+02:27:23.013 >       External Fan OFF: ✅
+02:27:23.013 >       CO2 Low (<= 1500): ✅
+02:27:23.013 >       Can Run CO2: ✅ YES
+02:27:23.322 > ⏰ Received timestamp: 1757964446
+02:27:23.322 > ⏰ Received time only hour: 2
+02:27:23.903 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+02:27:23.903 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:23.908 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+02:27:23.914 > Internal fan enabled - Status: Command Sent
+02:27:23.920 > 🕐 Time Conversion Debug:
+02:27:23.920 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:23.925 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:23.931 > 🕐 Time Check: Current=147.4min, ON=960.0min, OFF=1200.0min
+02:27:23.931 > 🌪️ External Fan Control Enabled
+02:27:23.936 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:23.941 >    Current air temperature: 31.30°C, Current state: OFF
+02:27:23.947 >    🌡️ Temperature condition: LOW (31.30 <= 44.00) → should be OFF
+02:27:23.952 > 💡 Light Control Enabled
+02:27:23.952 >    Light ON: 18.00h, OFF: 10.00h
+02:27:23.959 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:23.964 >    Current hour: 2, Current light: 11625 lux
+02:27:23.969 > 🕐 Light Time Check: Current=147.4min, ON=1080.0min, OFF=600.0min
+02:27:23.974 >    Time condition: 1
+02:27:23.974 >    💡 Light: HOLD - Within hysteresis band, keeping state (11625)
+02:27:23.980 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:23.986 >    CO2 ON when <= 1500 ppm
+02:27:23.986 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:23.991 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:24.002 >    Current CO2: 746 ppm
+02:27:24.002 >    Light State: ON, External fan: OFF
+02:27:24.008 >    🔍 CO2 Conditions Check:
+02:27:24.008 >       Light ON: ✅
+02:27:24.014 >       External Fan OFF: ✅
+02:27:24.014 >       CO2 Low (<= 1500): ✅
+02:27:24.014 >       Can Run CO2: ✅ YES
+02:27:24.025 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:24.253 > ⏰ Received timestamp: 1757964447
+02:27:24.254 > ⏰ Received time only hour: 2
+02:27:24.904 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+02:27:24.905 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:24.909 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+02:27:24.915 > Internal fan enabled - Status: Command Sent
+02:27:24.920 > 🕐 Time Conversion Debug:
+02:27:24.920 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:24.926 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:24.932 > 🕐 Time Check: Current=147.4min, ON=960.0min, OFF=1200.0min
+02:27:24.932 > 🌪️ External Fan Control Enabled
+02:27:24.937 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:24.943 >    Current air temperature: 31.30°C, Current state: OFF
+02:27:24.948 >    🌡️ Temperature condition: LOW (31.30 <= 44.00) → should be OFF
+02:27:24.954 > 💡 Light Control Enabled
+02:27:24.954 >    Light ON: 18.00h, OFF: 10.00h
+02:27:24.959 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:24.965 >    Current hour: 2, Current light: 11628 lux
+02:27:24.971 > 🕐 Light Time Check: Current=147.4min, ON=1080.0min, OFF=600.0min
+02:27:24.976 >    Time condition: 1
+02:27:24.976 >    💡 Light: HOLD - Within hysteresis band, keeping state (11628)
+02:27:24.981 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:24.987 >    CO2 ON when <= 1500 ppm
+02:27:24.987 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:24.992 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:25.004 >    Current CO2: 746 ppm
+02:27:25.004 >    Light State: ON, External fan: OFF
+02:27:25.009 >    🔍 CO2 Conditions Check:
+02:27:25.009 >       Light ON: ✅
+02:27:25.015 >       External Fan OFF: ✅
+02:27:25.015 >       CO2 Low (<= 1500): ✅
+02:27:25.015 >       Can Run CO2: ✅ YES
+02:27:25.020 > 🌱 CO2 Interval completed (6s) - Starting new cycle
+02:27:25.026 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:25.071 > 📺 BeeNeXT: Optimized data sent - CO2:746.00, EC:1501.40, PH:4.90, Temp:31.3°C
+02:27:25.465 > ⏰ Received timestamp: 1757964448
+02:27:25.466 > ⏰ Received time only hour: 2
+02:27:26.071 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+02:27:26.071 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:26.076 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+02:27:26.082 > Internal fan enabled - Status: Command Sent
+02:27:26.088 > 🕐 Time Conversion Debug:
+02:27:26.088 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:26.093 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:26.098 > 🕐 Time Check: Current=147.5min, ON=960.0min, OFF=1200.0min
+02:27:26.099 > 🌪️ External Fan Control Enabled
+02:27:26.104 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:26.110 >    Current air temperature: 31.30°C, Current state: OFF
+02:27:26.116 >    🌡️ Temperature condition: LOW (31.30 <= 44.00) → should be OFF
+02:27:26.121 > 💡 Light Control Enabled
+02:27:26.121 >    Light ON: 18.00h, OFF: 10.00h
+02:27:26.127 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:26.132 >    Current hour: 2, Current light: 11628 lux
+02:27:26.138 > 🕐 Light Time Check: Current=147.5min, ON=1080.0min, OFF=600.0min
+02:27:26.143 >    Time condition: 1
+02:27:26.143 >    💡 Light: HOLD - Within hysteresis band, keeping state (11628)
+02:27:26.149 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:26.155 >    CO2 ON when <= 1500 ppm
+02:27:26.155 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:26.160 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:26.171 >    Current CO2: 746 ppm
+02:27:26.171 >    Light State: ON, External fan: OFF
+02:27:26.176 >    🔍 CO2 Conditions Check:
+02:27:26.176 >       Light ON: ✅
+02:27:26.182 >       External Fan OFF: ✅
+02:27:26.182 >       CO2 Low (<= 1500): ✅
+02:27:26.182 >       Can Run CO2: ✅ YES
+02:27:26.188 > 🌱 CO2 ON (K8) - Cycle running (1s / 3s)
+02:27:26.193 > 🔄 Sent continuous control command: RELAY:10000001
+02:27:26.193 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=1 (CO2)
+02:27:26.204 > 🌪️ External Fan Debug:
+02:27:26.204 >    - Command sent: K3=0
+02:27:26.210 >    - Expected state: OFF
+02:27:26.210 >    - Air temp: 31.30°C
+02:27:26.210 >    - ON threshold: >= 45.00°C
+02:27:26.216 >    - OFF threshold: <= 44.00°C
+02:27:26.221 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:26.283 > ✅ Mega accepted relay command
+02:27:26.306 > 🔍 Unknown message from Mega: 'FAN_CYCLE_STATE:ON,5097,98.06'
+02:27:26.327 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:18924,482,-3726.14
+02:27:26.333 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+02:27:26.359 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:26.389 > ⏰ Received timestamp: 1757964449
+02:27:26.389 > ⏰ Received time only hour: 2
+02:27:27.072 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+02:27:27.073 > 🔍 DEBUG: fanTimingSentTime = 0
+02:27:27.078 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+02:27:27.084 > Internal fan enabled - Status: Command Sent
+02:27:27.089 > 🕐 Time Conversion Debug:
+02:27:27.089 >    ON: 16.00 → 16h 0m → 960.0 min
+02:27:27.094 >    OFF: 20.00 → 20h 0m → 1200.0 min
+02:27:27.100 > 🕐 Time Check: Current=147.5min, ON=960.0min, OFF=1200.0min
+02:27:27.100 > 🌪️ External Fan Control Enabled
+02:27:27.105 >    External fan ON when >= 45.00°C, OFF when <= 44.00°C
+02:27:27.111 >    Current air temperature: 31.30°C, Current state: OFF
+02:27:27.116 >    🌡️ Temperature condition: LOW (31.30 <= 44.00) → should be OFF
+02:27:27.123 > 💡 Light Control Enabled
+02:27:27.123 >    Light ON: 18.00h, OFF: 10.00h
+02:27:27.129 >    Light ON when < 10000 lux, OFF when > 15000 lux
+02:27:27.134 >    Current hour: 2, Current light: 11628 lux
+02:27:27.139 > 🕐 Light Time Check: Current=147.5min, ON=1080.0min, OFF=600.0min
+02:27:27.145 >    Time condition: 1
+02:27:27.145 >    💡 Light: HOLD - Within hysteresis band, keeping state (11628)
+02:27:27.151 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+02:27:27.156 >    CO2 ON when <= 1500 ppm
+02:27:27.156 >    CO2 Interval: 6s (เปิด CO2 ทุกๆ 6 วินาที)
+02:27:27.162 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+02:27:27.172 >    Current CO2: 746 ppm
+02:27:27.172 >    Light State: ON, External fan: OFF
+02:27:27.178 >    🔍 CO2 Conditions Check:
+02:27:27.178 >       Light ON: ✅
+02:27:27.184 >       External Fan OFF: ✅
+02:27:27.184 >       CO2 Low (<= 1500): ✅
+02:27:27.184 >       Can Run CO2: ✅ YES
+02:27:27.189 > 🌱 CO2 Cycle Debug:
+02:27:27.189 >    - Interval: 6s (6000ms)
+02:27:27.194 >    - Duration: 3s (3000ms)
+02:27:27.194 >    - Current Time: 35633ms
+02:27:27.200 >    - Cycle Active: YES
+02:27:27.200 >    - Waiting for Next: NO
+02:27:27.200 >    - CO2 State: ON
+02:27:27.206 > 🔌 Sent relay status command (10s interval): RELAY:10000001
+02:27:27.212 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=1 (CO2)
+02:27:27.217 > 🌪️ External Fan Status (10s interval):
+02:27:27.223 >    - Internal state: OFF
+02:27:27.223 >    - Command K3: 0
+02:27:27.223 >    - Air temp: 31.30°C
+02:27:27.228 >    - Settings: ON>=45.00°C, OFF<=44.00°C
+02:27:27.237 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+02:27:27.249 > ✅ Mega accepted relay command
+02:27:27.355 > ⏰ Received timestamp: 1757964450
+02:27:27.355 > ⏰ Received time only hour: 2

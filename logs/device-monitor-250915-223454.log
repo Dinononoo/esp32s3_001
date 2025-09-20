@@ -1,0 +1,1496 @@
+22:34:54.835 > ESP-ROM:esp32s3-20210327
+22:34:54.843 > Build:Mar 27 2021
+22:34:54.843 > rst:0x1 (POWERON),boot:0x29 (SPI_FAST_FLASH_BOOT)
+22:34:54.849 > SPIWP:0xee
+22:34:54.849 > mode:DIO, clock div:1
+22:34:54.849 > load:0x3fce3808,len:0x44c
+22:34:54.854 > load:0x403c9700,len:0xbe4
+22:34:54.854 > load:0x403cc700,len:0x2a68
+22:34:54.854 > entry 0x403c98d4
+22:34:56.115 > 
+22:34:56.115 > 
+22:34:56.115 > =================================
+22:34:56.115 > ESP32-S3-DevKitC-1 Hydroponics System
+22:34:56.121 > with BeeNeXT Display Integration
+22:34:56.121 > =================================
+22:34:56.127 > [LCD] inited.
+22:34:56.127 > 🔄 เริ่มกระบวนการกู้คืนระบบหลังไฟกลับมา...
+22:34:56.138 > 📂 Loading control settings from NVS...
+22:34:56.144 > [  1302][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: int_fan_off_hour NOT_FOUND
+22:34:56.157 > [  1320][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: cooling_off_temp NOT_FOUND
+22:34:56.163 > ✅ Control settings loaded from NVS successfully
+22:34:56.168 >    Last saved: 154269 ms ago
+22:34:56.168 > 
+22:34:56.168 > 🔄 === POWER RECOVERY - ENABLING ALL PREVIOUSLY ACTIVE CONTROLS ===
+22:34:56.179 > ✅ Internal Fan: ENABLED (ON: 16.00h, OFF: 20.00h)
+22:34:56.179 > ✅ External Fan: ENABLED (ON: 44.00°C, OFF: 45.00°C)
+22:34:56.185 > ✅ Light: ENABLED (ON: 18.00h, OFF: 10.00h)
+22:34:56.191 > ✅ CO2: ENABLED (ON: 18.00h, OFF: 10.00h)
+22:34:56.196 > ✅ EC/PH: ENABLED (Target EC: 1460.00, Target PH: 6.00)
+22:34:56.202 > ✅ Cooling: ENABLED (ON: 44.00°C, OFF: 22.00°C)
+22:34:56.202 > 🚀 All recovered controls will work immediately in executeControlLogic()
+22:34:56.213 > ===============================================
+22:34:56.213 > 
+22:34:56.213 > ⚡ IMMEDIATE EXECUTION: Sending commands to Mega immediately after recovery...
+22:34:56.224 > 🌀 Internal Fan: Ultra-Precise Timing sent to Mega2560
+22:34:56.224 >    Command: FAN_TIMING:K5,15,5
+22:34:56.229 > 🧪 EC/PH: Will execute immediately in executeControlLogic()
+22:34:56.234 > ✅ All recovered commands sent to Mega immediately!
+22:34:56.241 > 🔄 กู้คืนคำสั่ง relay ล่าสุด: RELAY:10000000
+22:34:56.245 > ⏰ เวลาบันทึก: 181978 ms
+22:34:56.251 > ⏳ รอให้ Mega เชื่อมต่อ...
+22:34:59.251 > 📤 ส่งคำสั่งรีเซ็ตไป Mega...
+22:34:59.752 > 📤 ส่งคำสั่ง relay กู้คืนไป Mega: RELAY:10000000
+22:34:59.851 > 🔄 รีเซ็ตตัวแปร timing ทั้งหมด...
+22:34:59.858 > 📊 สถานะอุปกรณ์ที่กู้คืนแล้ว:
+22:34:59.863 >    - Internal Fan: OFF
+22:34:59.863 >    - External Fan: OFF
+22:34:59.868 >    - Light: ON
+22:34:59.868 >    - CO2: OFF
+22:34:59.868 >    - Cooling: OFF
+22:34:59.873 > 🎯 ระบบจะทำงานอัตโนมัติตามเงื่อนไขเดิมทันที
+22:34:59.885 > ✅ กระบวนการกู้คืนระบบเสร็จสิ้น - ระบบจะทำงานอัตโนมัติตามเงื่อนไขเดิม
+22:35:00.134 > [WiFi] connected.IP : 10.1.72.75
+22:35:00.233 > [MQTT] connecting... (1)
+22:35:00.628 > [MQTT] connected
+22:35:00.628 > [MQTT] subscribe...
+22:35:00.628 > .
+22:35:00.628 > ✅ WiFi Connected!
+22:35:00.628 > IP Address: 10.1.72.75
+22:35:06.638 > Connecting to MQTT...
+22:35:07.075 > ✅ Connected to MQTT!
+22:35:07.075 > 📡 Subscribed to control topic: cabinets/cab_tok_001/control
+22:35:07.080 > 📡 Subscribed to: timesync2
+22:35:07.080 > 📺 Subscribed to BeeNeXT data topic: cabinets/cab_tok_001/data
+22:35:07.086 > 📺 BeeNeXT: Ready to send data after MQTT connection
+22:35:07.091 > 
+22:35:07.091 > 🚀 System Ready - Monitoring MQTT Control Commands
+22:35:07.106 > 🔄 รีเซ็ต static variables หลัง Power Recovery...
+22:35:08.306 > ⏰ Received timestamp: 1757950511
+22:35:08.306 > ⏰ Received time only hour: 22
+22:35:08.333 > 📺 BeeNeXT: Optimized data sent - CO2:638.00, EC:1450.30, PH:5.20, Temp:28.3°C
+22:35:09.107 > Internal fan enabled
+22:35:09.107 > 🕐 Time Conversion Debug:
+22:35:09.107 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:09.113 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:09.119 > 🕐 Time Check: Current=1355.2min, ON=960.0min, OFF=1200.0min
+22:35:09.124 > 🌪️ External Fan Control Enabled
+22:35:09.124 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:09.129 >    Current air temperature: 28.30°C, Current state: OFF
+22:35:09.135 >    🌡️ Temperature condition: LOW (28.30 <= 45.00) → should be OFF
+22:35:09.141 > 💡 Light Control Enabled
+22:35:09.146 >    Light ON: 18.00h, OFF: 10.00h
+22:35:09.146 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:09.152 >    Current hour: 22, Current light: 11658 lux
+22:35:09.158 > 🕐 Light Time Check: Current=1355.2min, ON=1080.0min, OFF=600.0min
+22:35:09.163 >    Time condition: 1
+22:35:09.163 >    💡 Light: HOLD - Within hysteresis band, keeping state (11658)
+22:35:09.169 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:09.174 >    CO2 ON when <= 1500 ppm
+22:35:09.174 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:09.186 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:09.191 >    Current CO2: 638 ppm
+22:35:09.191 >    Light State: ON, External fan: OFF
+22:35:09.197 >    🔍 CO2 Conditions Check:
+22:35:09.197 >       Light ON: ✅
+22:35:09.202 >       External Fan OFF: ✅
+22:35:09.202 >       CO2 Low (<= 1500): ✅
+22:35:09.208 >       Can Run CO2: ✅ YES
+22:35:09.208 > 🔄 RESET: CO2 cycle state reset for new command
+22:35:09.213 > 🌱 CO2 Cycle Debug:
+22:35:09.213 >    - Interval: 10s (10000ms)
+22:35:09.219 >    - Duration: 3s (3000ms)
+22:35:09.219 >    - Current Time: 14375ms
+22:35:09.224 >    - Cycle Active: NO
+22:35:09.224 >    - Waiting for Next: NO
+22:35:09.224 >    - CO2 State: OFF
+22:35:09.229 > 🌱 CO2 Cycle Started - will run for 3 seconds
+22:35:09.229 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:09.235 > 🧪 EC/PH Ultra-Precise Time Cycle Status:
+22:35:09.241 >    - Enabled: YES
+22:35:09.241 >    - Cycle Interval: 10 seconds (10000 ms)
+22:35:09.246 >    - Current Millis: 14396
+22:35:09.251 >    - Last Cycle: 0 ms
+22:35:09.251 >    - Time Since Last Cycle: 14396 ms (14s)
+22:35:09.257 >    - Next Cycle In: 0 ms (0s)
+22:35:09.257 >    - Cycle Active: YES
+22:35:09.257 >    - Force Start Flag: NO
+22:35:09.263 >    - Mega EC Running: NO
+22:35:09.263 >    - Mega PH Running: NO
+22:35:09.268 >    - Target EC: 1460.00, Current EC: 1450.30
+22:35:09.268 >    - Target PH: 6.00, Current PH: 5.20
+22:35:09.274 >    - PH Pump Type: ACID
+22:35:09.274 >    - Time Condition: READY
+22:35:09.280 >    - Force Start Flag: FALSE
+22:35:09.280 >    - Should Start Immediately: YES
+22:35:09.285 >    - Can Start: NO
+22:35:09.285 >    - Time Since Last: 14396ms / 10000ms
+22:35:09.290 > ✅ คำสั่ง relay บันทึกแล้ว: RELAY:10000000
+22:35:09.296 > 🔌 Sent relay status command (10s interval): RELAY:10000000
+22:35:09.302 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=0 (CO2)
+22:35:09.313 > 🌪️ External Fan Status (10s interval):
+22:35:09.313 >    - Internal state: OFF
+22:35:09.319 >    - Command K3: 0
+22:35:09.319 >    - Air temp: 28.30°C
+22:35:09.319 >    - Settings: ON>=44.00°C, OFF<=45.00°C
+22:35:09.326 > ✅ Mega accepted relay command
+22:35:09.404 > ⏰ Received timestamp: 1757950512
+22:35:09.404 > ⏰ Received time only hour: 22
+22:35:10.186 > Internal fan enabled
+22:35:10.187 > 🕐 Time Conversion Debug:
+22:35:10.187 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:10.192 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:10.198 > 🕐 Time Check: Current=1355.2min, ON=960.0min, OFF=1200.0min
+22:35:10.203 > 🌪️ External Fan Control Enabled
+22:35:10.203 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:10.208 >    Current air temperature: 28.30°C, Current state: OFF
+22:35:10.214 >    🌡️ Temperature condition: LOW (28.30 <= 45.00) → should be OFF
+22:35:10.219 > 💡 Light Control Enabled
+22:35:10.225 >    Light ON: 18.00h, OFF: 10.00h
+22:35:10.225 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:10.231 >    Current hour: 22, Current light: 11658 lux
+22:35:10.237 > 🕐 Light Time Check: Current=1355.2min, ON=1080.0min, OFF=600.0min
+22:35:10.241 >    Time condition: 1
+22:35:10.241 >    💡 Light: HOLD - Within hysteresis band, keeping state (11658)
+22:35:10.248 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:10.253 >    CO2 ON when <= 1500 ppm
+22:35:10.253 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:10.264 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:10.270 >    Current CO2: 638 ppm
+22:35:10.270 >    Light State: ON, External fan: OFF
+22:35:10.275 >    🔍 CO2 Conditions Check:
+22:35:10.275 >       Light ON: ✅
+22:35:10.280 >       External Fan OFF: ✅
+22:35:10.280 >       CO2 Low (<= 1500): ✅
+22:35:10.286 >       Can Run CO2: ✅ YES
+22:35:10.286 > 🌱 CO2 ON (K8) - Cycle running (1s / 3s)
+22:35:10.291 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:10.298 > 🔄 Sent continuous control command: RELAY:10000001
+22:35:10.306 > ✅ คำสั่ง relay บันทึกแล้ว: RELAY:10000001
+22:35:10.311 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=1 (CO2)
+22:35:10.316 > 🌪️ External Fan Debug:
+22:35:10.322 >    - Command sent: K3=0
+22:35:10.322 >    - Expected state: OFF
+22:35:10.322 >    - Air temp: 28.30°C
+22:35:10.328 >    - ON threshold: >= 44.00°C
+22:35:10.328 >    - OFF threshold: <= 45.00°C
+22:35:10.345 > ✅ Mega accepted relay command
+22:35:10.408 > ⏰ Received timestamp: 1757950513
+22:35:10.409 > ⏰ Received time only hour: 22
+22:35:11.210 > Internal fan enabled
+22:35:11.210 > 🕐 Time Conversion Debug:
+22:35:11.210 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:11.216 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:11.221 > 🕐 Time Check: Current=1355.2min, ON=960.0min, OFF=1200.0min
+22:35:11.227 > 🌪️ External Fan Control Enabled
+22:35:11.227 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:11.232 >    Current air temperature: 28.30°C, Current state: OFF
+22:35:11.237 >    🌡️ Temperature condition: LOW (28.30 <= 45.00) → should be OFF
+22:35:11.242 > 💡 Light Control Enabled
+22:35:11.249 >    Light ON: 18.00h, OFF: 10.00h
+22:35:11.249 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:11.254 >    Current hour: 22, Current light: 11660 lux
+22:35:11.260 > 🕐 Light Time Check: Current=1355.2min, ON=1080.0min, OFF=600.0min
+22:35:11.266 >    Time condition: 1
+22:35:11.266 >    💡 Light: HOLD - Within hysteresis band, keeping state (11660)
+22:35:11.271 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:11.277 >    CO2 ON when <= 1500 ppm
+22:35:11.277 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:11.287 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:11.294 >    Current CO2: 638 ppm
+22:35:11.294 >    Light State: ON, External fan: OFF
+22:35:11.299 >    🔍 CO2 Conditions Check:
+22:35:11.299 >       Light ON: ✅
+22:35:11.304 >       External Fan OFF: ✅
+22:35:11.304 >       CO2 Low (<= 1500): ✅
+22:35:11.310 >       Can Run CO2: ✅ YES
+22:35:11.310 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:11.391 > ⏰ Received timestamp: 1757950514
+22:35:11.391 > ⏰ Received time only hour: 22
+22:35:12.209 > Internal fan enabled
+22:35:12.210 > 🕐 Time Conversion Debug:
+22:35:12.210 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:12.215 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:12.221 > 🕐 Time Check: Current=1355.2min, ON=960.0min, OFF=1200.0min
+22:35:12.225 > 🌪️ External Fan Control Enabled
+22:35:12.225 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:12.231 >    Current air temperature: 28.30°C, Current state: OFF
+22:35:12.237 >    🌡️ Temperature condition: LOW (28.30 <= 45.00) → should be OFF
+22:35:12.242 > 💡 Light Control Enabled
+22:35:12.248 >    Light ON: 18.00h, OFF: 10.00h
+22:35:12.248 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:12.254 >    Current hour: 22, Current light: 11660 lux
+22:35:12.259 > 🕐 Light Time Check: Current=1355.2min, ON=1080.0min, OFF=600.0min
+22:35:12.265 >    Time condition: 1
+22:35:12.265 >    💡 Light: HOLD - Within hysteresis band, keeping state (11660)
+22:35:12.270 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:12.275 >    CO2 ON when <= 1500 ppm
+22:35:12.275 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:12.287 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:12.293 >    Current CO2: 638 ppm
+22:35:12.293 >    Light State: ON, External fan: OFF
+22:35:12.299 >    🔍 CO2 Conditions Check:
+22:35:12.299 >       Light ON: ✅
+22:35:12.304 >       External Fan OFF: ✅
+22:35:12.304 >       CO2 Low (<= 1500): ✅
+22:35:12.309 >       Can Run CO2: ✅ YES
+22:35:12.309 > 🌱 CO2 OFF (K8) - Cycle completed, starting interval countdown (10s)
+22:35:12.315 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:12.320 > 🔄 Sent continuous control command: RELAY:10000000
+22:35:12.326 > ✅ คำสั่ง relay บันทึกแล้ว: RELAY:10000000
+22:35:12.332 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=0 (CO2)
+22:35:12.342 > 🌪️ External Fan Debug:
+22:35:12.342 >    - Command sent: K3=0
+22:35:12.348 >    - Expected state: OFF
+22:35:12.348 >    - Air temp: 28.30°C
+22:35:12.348 >    - ON threshold: >= 44.00°C
+22:35:12.354 >    - OFF threshold: <= 45.00°C
+22:35:12.354 > ✅ Mega accepted relay command
+22:35:12.391 > ⏰ Received timestamp: 1757950515
+22:35:12.391 > ⏰ Received time only hour: 22
+22:35:13.257 > Internal fan enabled
+22:35:13.257 > 🕐 Time Conversion Debug:
+22:35:13.257 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:13.262 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:13.268 > 🕐 Time Check: Current=1355.2min, ON=960.0min, OFF=1200.0min
+22:35:13.273 > 🌪️ External Fan Control Enabled
+22:35:13.273 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:13.278 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:13.284 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:13.290 > 💡 Light Control Enabled
+22:35:13.295 >    Light ON: 18.00h, OFF: 10.00h
+22:35:13.295 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:13.301 >    Current hour: 22, Current light: 11653 lux
+22:35:13.306 > 🕐 Light Time Check: Current=1355.2min, ON=1080.0min, OFF=600.0min
+22:35:13.312 >    Time condition: 1
+22:35:13.312 >    💡 Light: HOLD - Within hysteresis band, keeping state (11653)
+22:35:13.318 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:13.323 >    CO2 ON when <= 1500 ppm
+22:35:13.323 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:13.334 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:13.339 >    Current CO2: 637 ppm
+22:35:13.339 >    Light State: ON, External fan: OFF
+22:35:13.344 >    🔍 CO2 Conditions Check:
+22:35:13.344 >       Light ON: ✅
+22:35:13.351 >       External Fan OFF: ✅
+22:35:13.351 >       CO2 Low (<= 1500): ✅
+22:35:13.356 >       Can Run CO2: ✅ YES
+22:35:13.356 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:13.366 > ⏰ Received timestamp: 1757950516
+22:35:13.366 > ⏰ Received time only hour: 22
+22:35:13.379 > 📺 BeeNeXT: Optimized data sent - CO2:637.00, EC:1453.50, PH:5.20, Temp:28.3°C
+22:35:14.258 > Internal fan enabled
+22:35:14.258 > 🕐 Time Conversion Debug:
+22:35:14.258 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:14.263 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:14.269 > 🕐 Time Check: Current=1355.3min, ON=960.0min, OFF=1200.0min
+22:35:14.274 > 🌪️ External Fan Control Enabled
+22:35:14.274 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:14.280 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:14.285 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:14.291 > 💡 Light Control Enabled
+22:35:14.297 >    Light ON: 18.00h, OFF: 10.00h
+22:35:14.297 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:14.302 >    Current hour: 22, Current light: 11653 lux
+22:35:14.307 > 🕐 Light Time Check: Current=1355.3min, ON=1080.0min, OFF=600.0min
+22:35:14.313 >    Time condition: 1
+22:35:14.313 >    💡 Light: HOLD - Within hysteresis band, keeping state (11653)
+22:35:14.319 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:14.324 >    CO2 ON when <= 1500 ppm
+22:35:14.324 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:14.335 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:14.341 >    Current CO2: 637 ppm
+22:35:14.341 >    Light State: ON, External fan: OFF
+22:35:14.346 >    🔍 CO2 Conditions Check:
+22:35:14.346 >       Light ON: ✅
+22:35:14.351 >       External Fan OFF: ✅
+22:35:14.351 >       CO2 Low (<= 1500): ✅
+22:35:14.357 >       Can Run CO2: ✅ YES
+22:35:14.357 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:14.528 > ⏰ Received timestamp: 1757950517
+22:35:14.528 > ⏰ Received time only hour: 22
+22:35:15.257 > Internal fan enabled
+22:35:15.258 > 🕐 Time Conversion Debug:
+22:35:15.258 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:15.263 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:15.269 > 🕐 Time Check: Current=1355.3min, ON=960.0min, OFF=1200.0min
+22:35:15.274 > 🌪️ External Fan Control Enabled
+22:35:15.274 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:15.280 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:15.285 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:15.290 > 💡 Light Control Enabled
+22:35:15.297 >    Light ON: 18.00h, OFF: 10.00h
+22:35:15.297 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:15.302 >    Current hour: 22, Current light: 11655 lux
+22:35:15.308 > 🕐 Light Time Check: Current=1355.3min, ON=1080.0min, OFF=600.0min
+22:35:15.313 >    Time condition: 1
+22:35:15.313 >    💡 Light: HOLD - Within hysteresis band, keeping state (11655)
+22:35:15.318 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:15.324 >    CO2 ON when <= 1500 ppm
+22:35:15.324 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:15.335 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:15.341 >    Current CO2: 637 ppm
+22:35:15.341 >    Light State: ON, External fan: OFF
+22:35:15.346 >    🔍 CO2 Conditions Check:
+22:35:15.346 >       Light ON: ✅
+22:35:15.352 >       External Fan OFF: ✅
+22:35:15.352 >       CO2 Low (<= 1500): ✅
+22:35:15.357 >       Can Run CO2: ✅ YES
+22:35:15.357 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:15.390 > ⏰ Received timestamp: 1757950518
+22:35:15.390 > ⏰ Received time only hour: 22
+22:35:16.389 > Internal fan enabled
+22:35:16.389 > 🕐 Time Conversion Debug:
+22:35:16.389 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:16.394 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:16.400 > 🕐 Time Check: Current=1355.3min, ON=960.0min, OFF=1200.0min
+22:35:16.406 > 🌪️ External Fan Control Enabled
+22:35:16.406 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:16.411 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:16.416 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:16.422 > 💡 Light Control Enabled
+22:35:16.428 >    Light ON: 18.00h, OFF: 10.00h
+22:35:16.428 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:16.434 >    Current hour: 22, Current light: 11655 lux
+22:35:16.439 > 🕐 Light Time Check: Current=1355.3min, ON=1080.0min, OFF=600.0min
+22:35:16.444 >    Time condition: 1
+22:35:16.444 >    💡 Light: HOLD - Within hysteresis band, keeping state (11655)
+22:35:16.450 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:16.456 >    CO2 ON when <= 1500 ppm
+22:35:16.456 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:16.466 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:16.472 >    Current CO2: 637 ppm
+22:35:16.472 >    Light State: ON, External fan: OFF
+22:35:16.478 >    🔍 CO2 Conditions Check:
+22:35:16.478 >       Light ON: ✅
+22:35:16.483 >       External Fan OFF: ✅
+22:35:16.483 >       CO2 Low (<= 1500): ✅
+22:35:16.488 >       Can Run CO2: ✅ YES
+22:35:16.488 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:16.520 > ⏰ Received timestamp: 1757950519
+22:35:16.520 > ⏰ Received time only hour: 22
+22:35:17.317 > ⏰ Received timestamp: 1757950520
+22:35:17.317 > ⏰ Received time only hour: 22
+22:35:17.390 > Internal fan enabled
+22:35:17.390 > 🕐 Time Conversion Debug:
+22:35:17.390 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:17.395 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:17.401 > 🕐 Time Check: Current=1355.3min, ON=960.0min, OFF=1200.0min
+22:35:17.407 > 🌪️ External Fan Control Enabled
+22:35:17.407 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:17.412 >    Current air temperature: 28.30°C, Current state: OFF
+22:35:17.418 >    🌡️ Temperature condition: LOW (28.30 <= 45.00) → should be OFF
+22:35:17.424 > 💡 Light Control Enabled
+22:35:17.429 >    Light ON: 18.00h, OFF: 10.00h
+22:35:17.429 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:17.434 >    Current hour: 22, Current light: 11660 lux
+22:35:17.440 > 🕐 Light Time Check: Current=1355.3min, ON=1080.0min, OFF=600.0min
+22:35:17.445 >    Time condition: 1
+22:35:17.445 >    💡 Light: HOLD - Within hysteresis band, keeping state (11660)
+22:35:17.451 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:17.457 >    CO2 ON when <= 1500 ppm
+22:35:17.457 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:17.467 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:17.473 >    Current CO2: 637 ppm
+22:35:17.473 >    Light State: ON, External fan: OFF
+22:35:17.479 >    🔍 CO2 Conditions Check:
+22:35:17.479 >       Light ON: ✅
+22:35:17.485 >       External Fan OFF: ✅
+22:35:17.485 >       CO2 Low (<= 1500): ✅
+22:35:17.491 >       Can Run CO2: ✅ YES
+22:35:17.491 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:18.382 > 📺 BeeNeXT: Optimized data sent - CO2:637.00, EC:1453.50, PH:5.10, Temp:28.3°C
+22:35:18.388 > ⏰ Received timestamp: 1757950521
+22:35:18.388 > ⏰ Received time only hour: 22
+22:35:18.394 > Internal fan enabled
+22:35:18.394 > 🕐 Time Conversion Debug:
+22:35:18.399 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:18.399 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:18.404 > 🕐 Time Check: Current=1355.3min, ON=960.0min, OFF=1200.0min
+22:35:18.411 > 🌪️ External Fan Control Enabled
+22:35:18.415 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:18.415 >    Current air temperature: 28.30°C, Current state: OFF
+22:35:18.421 >    🌡️ Temperature condition: LOW (28.30 <= 45.00) → should be OFF
+22:35:18.432 > 💡 Light Control Enabled
+22:35:18.433 >    Light ON: 18.00h, OFF: 10.00h
+22:35:18.433 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:18.438 >    Current hour: 22, Current light: 11660 lux
+22:35:18.444 > 🕐 Light Time Check: Current=1355.3min, ON=1080.0min, OFF=600.0min
+22:35:18.449 >    Time condition: 1
+22:35:18.449 >    💡 Light: HOLD - Within hysteresis band, keeping state (11660)
+22:35:18.460 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:18.460 >    CO2 ON when <= 1500 ppm
+22:35:18.466 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:18.472 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:18.477 >    Current CO2: 637 ppm
+22:35:18.483 >    Light State: ON, External fan: OFF
+22:35:18.483 >    🔍 CO2 Conditions Check:
+22:35:18.488 >       Light ON: ✅
+22:35:18.488 >       External Fan OFF: ✅
+22:35:18.494 >       CO2 Low (<= 1500): ✅
+22:35:18.494 >       Can Run CO2: ✅ YES
+22:35:18.494 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:19.362 > ⏰ Received timestamp: 1757950522
+22:35:19.362 > ⏰ Received time only hour: 22
+22:35:19.395 > Internal fan enabled
+22:35:19.396 > 🕐 Time Conversion Debug:
+22:35:19.396 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:19.401 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:19.406 > 🕐 Time Check: Current=1355.4min, ON=960.0min, OFF=1200.0min
+22:35:19.412 > 🌪️ External Fan Control Enabled
+22:35:19.412 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:19.418 >    Current air temperature: 28.30°C, Current state: OFF
+22:35:19.423 >    🌡️ Temperature condition: LOW (28.30 <= 45.00) → should be OFF
+22:35:19.428 > 💡 Light Control Enabled
+22:35:19.433 >    Light ON: 18.00h, OFF: 10.00h
+22:35:19.433 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:19.439 >    Current hour: 22, Current light: 11658 lux
+22:35:19.445 > 🕐 Light Time Check: Current=1355.4min, ON=1080.0min, OFF=600.0min
+22:35:19.451 >    Time condition: 1
+22:35:19.451 >    💡 Light: HOLD - Within hysteresis band, keeping state (11658)
+22:35:19.456 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:19.461 >    CO2 ON when <= 1500 ppm
+22:35:19.461 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:19.473 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:19.478 >    Current CO2: 637 ppm
+22:35:19.478 >    Light State: ON, External fan: OFF
+22:35:19.484 >    🔍 CO2 Conditions Check:
+22:35:19.484 >       Light ON: ✅
+22:35:19.489 >       External Fan OFF: ✅
+22:35:19.489 >       CO2 Low (<= 1500): ✅
+22:35:19.495 >       Can Run CO2: ✅ YES
+22:35:19.495 > 🌱 CO2 Cycle Debug:
+22:35:19.495 >    - Interval: 10s (10000ms)
+22:35:19.501 >    - Duration: 3s (3000ms)
+22:35:19.501 >    - Current Time: 24653ms
+22:35:19.506 >    - Cycle Active: NO
+22:35:19.506 >    - Waiting for Next: YES
+22:35:19.512 >    - CO2 State: OFF
+22:35:19.512 >    - Time Since Last Cycle: 7s
+22:35:19.512 >    - Next Cycle In: 2s
+22:35:19.517 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:19.522 > 🧪 EC/PH Ultra-Precise Time Cycle Status:
+22:35:19.522 >    - Enabled: YES
+22:35:19.528 >    - Cycle Interval: 10 seconds (10000 ms)
+22:35:19.528 >    - Current Millis: 24674
+22:35:19.534 >    - Last Cycle: 0 ms
+22:35:19.534 >    - Time Since Last Cycle: 24674 ms (24s)
+22:35:19.539 >    - Next Cycle In: 0 ms (0s)
+22:35:19.539 >    - Cycle Active: YES
+22:35:19.545 >    - Force Start Flag: NO
+22:35:19.545 >    - Mega EC Running: NO
+22:35:19.551 >    - Mega PH Running: NO
+22:35:19.551 >    - Target EC: 1460.00, Current EC: 1450.30
+22:35:19.556 >    - Target PH: 6.00, Current PH: 5.20
+22:35:19.556 >    - PH Pump Type: ACID
+22:35:19.561 >    - Time Condition: READY
+22:35:19.561 >    - Force Start Flag: FALSE
+22:35:19.568 >    - Should Start Immediately: YES
+22:35:19.568 >    - Can Start: NO
+22:35:19.573 >    - Time Since Last: 24674ms / 10000ms
+22:35:19.573 > ✅ คำสั่ง relay บันทึกแล้ว: RELAY:10000000
+22:35:19.578 > 🔌 Sent relay status command (10s interval): RELAY:10000000
+22:35:19.584 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=0 (CO2)
+22:35:19.594 > 🌪️ External Fan Status (10s interval):
+22:35:19.600 >    - Internal state: OFF
+22:35:19.600 >    - Command K3: 0
+22:35:19.600 >    - Air temp: 28.30°C
+22:35:19.605 >    - Settings: ON>=44.00°C, OFF<=45.00°C
+22:35:19.625 > ✅ Mega accepted relay command
+22:35:20.332 > ⏰ Received timestamp: 1757950523
+22:35:20.333 > ⏰ Received time only hour: 22
+22:35:20.406 > Internal fan enabled
+22:35:20.406 > 🕐 Time Conversion Debug:
+22:35:20.406 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:20.411 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:20.417 > 🕐 Time Check: Current=1355.4min, ON=960.0min, OFF=1200.0min
+22:35:20.422 > 🌪️ External Fan Control Enabled
+22:35:20.422 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:20.428 >    Current air temperature: 28.30°C, Current state: OFF
+22:35:20.433 >    🌡️ Temperature condition: LOW (28.30 <= 45.00) → should be OFF
+22:35:20.439 > 💡 Light Control Enabled
+22:35:20.444 >    Light ON: 18.00h, OFF: 10.00h
+22:35:20.444 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:20.450 >    Current hour: 22, Current light: 11658 lux
+22:35:20.456 > 🕐 Light Time Check: Current=1355.4min, ON=1080.0min, OFF=600.0min
+22:35:20.461 >    Time condition: 1
+22:35:20.461 >    💡 Light: HOLD - Within hysteresis band, keeping state (11658)
+22:35:20.466 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:20.472 >    CO2 ON when <= 1500 ppm
+22:35:20.472 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:20.483 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:20.489 >    Current CO2: 637 ppm
+22:35:20.489 >    Light State: ON, External fan: OFF
+22:35:20.494 >    🔍 CO2 Conditions Check:
+22:35:20.494 >       Light ON: ✅
+22:35:20.500 >       External Fan OFF: ✅
+22:35:20.500 >       CO2 Low (<= 1500): ✅
+22:35:20.505 >       Can Run CO2: ✅ YES
+22:35:20.505 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:21.407 > Internal fan enabled
+22:35:21.408 > 🕐 Time Conversion Debug:
+22:35:21.408 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:21.413 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:21.418 > 🕐 Time Check: Current=1355.4min, ON=960.0min, OFF=1200.0min
+22:35:21.424 > 🌪️ External Fan Control Enabled
+22:35:21.424 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:21.430 >    Current air temperature: 28.30°C, Current state: OFF
+22:35:21.435 >    🌡️ Temperature condition: LOW (28.30 <= 45.00) → should be OFF
+22:35:21.441 > 💡 Light Control Enabled
+22:35:21.447 >    Light ON: 18.00h, OFF: 10.00h
+22:35:21.447 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:21.452 >    Current hour: 22, Current light: 11658 lux
+22:35:21.458 > 🕐 Light Time Check: Current=1355.4min, ON=1080.0min, OFF=600.0min
+22:35:21.463 >    Time condition: 1
+22:35:21.463 >    💡 Light: HOLD - Within hysteresis band, keeping state (11658)
+22:35:21.469 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:21.475 >    CO2 ON when <= 1500 ppm
+22:35:21.475 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:21.485 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:21.491 >    Current CO2: 637 ppm
+22:35:21.491 >    Light State: ON, External fan: OFF
+22:35:21.497 >    🔍 CO2 Conditions Check:
+22:35:21.497 >       Light ON: ✅
+22:35:21.502 >       External Fan OFF: ✅
+22:35:21.502 >       CO2 Low (<= 1500): ✅
+22:35:21.507 >       Can Run CO2: ✅ YES
+22:35:21.507 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:21.530 > ⏰ Received timestamp: 1757950524
+22:35:21.530 > ⏰ Received time only hour: 22
+22:35:22.383 > ⏰ Received timestamp: 1757950525
+22:35:22.383 > ⏰ Received time only hour: 22
+22:35:22.410 > Internal fan enabled
+22:35:22.410 > 🕐 Time Conversion Debug:
+22:35:22.410 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:22.415 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:22.421 > 🕐 Time Check: Current=1355.4min, ON=960.0min, OFF=1200.0min
+22:35:22.427 > 🌪️ External Fan Control Enabled
+22:35:22.427 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:22.432 >    Current air temperature: 28.30°C, Current state: OFF
+22:35:22.438 >    🌡️ Temperature condition: LOW (28.30 <= 45.00) → should be OFF
+22:35:22.443 > 💡 Light Control Enabled
+22:35:22.449 >    Light ON: 18.00h, OFF: 10.00h
+22:35:22.449 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:22.455 >    Current hour: 22, Current light: 11658 lux
+22:35:22.460 > 🕐 Light Time Check: Current=1355.4min, ON=1080.0min, OFF=600.0min
+22:35:22.465 >    Time condition: 1
+22:35:22.465 >    💡 Light: HOLD - Within hysteresis band, keeping state (11658)
+22:35:22.471 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:22.477 >    CO2 ON when <= 1500 ppm
+22:35:22.477 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:22.487 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:22.493 >    Current CO2: 637 ppm
+22:35:22.493 >    Light State: ON, External fan: OFF
+22:35:22.499 >    🔍 CO2 Conditions Check:
+22:35:22.499 >       Light ON: ✅
+22:35:22.504 >       External Fan OFF: ✅
+22:35:22.504 >       CO2 Low (<= 1500): ✅
+22:35:22.510 >       Can Run CO2: ✅ YES
+22:35:22.510 > 🌱 CO2 Interval completed (10s) - Starting new cycle
+22:35:22.515 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:23.402 > 📺 BeeNeXT: Optimized data sent - CO2:637.00, EC:1450.30, PH:5.20, Temp:28.3°C
+22:35:23.409 > Internal fan enabled
+22:35:23.409 > 🕐 Time Conversion Debug:
+22:35:23.409 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:23.415 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:23.421 > 🕐 Time Check: Current=1355.4min, ON=960.0min, OFF=1200.0min
+22:35:23.426 > 🌪️ External Fan Control Enabled
+22:35:23.426 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:23.432 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:23.438 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:23.444 > 💡 Light Control Enabled
+22:35:23.449 >    Light ON: 18.00h, OFF: 10.00h
+22:35:23.449 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:23.455 >    Current hour: 22, Current light: 11658 lux
+22:35:23.459 > 🕐 Light Time Check: Current=1355.4min, ON=1080.0min, OFF=600.0min
+22:35:23.465 >    Time condition: 1
+22:35:23.465 >    💡 Light: HOLD - Within hysteresis band, keeping state (11658)
+22:35:23.471 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:23.476 >    CO2 ON when <= 1500 ppm
+22:35:23.476 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:23.487 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:23.493 >    Current CO2: 637 ppm
+22:35:23.493 >    Light State: ON, External fan: OFF
+22:35:23.500 >    🔍 CO2 Conditions Check:
+22:35:23.500 >       Light ON: ✅
+22:35:23.505 >       External Fan OFF: ✅
+22:35:23.505 >       CO2 Low (<= 1500): ✅
+22:35:23.509 >       Can Run CO2: ✅ YES
+22:35:23.509 > 🌱 CO2 ON (K8) - Cycle running (1s / 3s)
+22:35:23.515 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:23.521 > 🔄 Sent continuous control command: RELAY:10000001
+22:35:23.530 > ✅ คำสั่ง relay บันทึกแล้ว: RELAY:10000001
+22:35:23.535 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=1 (CO2)
+22:35:23.541 > 🌪️ External Fan Debug:
+22:35:23.545 >    - Command sent: K3=0
+22:35:23.545 >    - Expected state: OFF
+22:35:23.545 >    - Air temp: 28.20°C
+22:35:23.552 >    - ON threshold: >= 44.00°C
+22:35:23.552 >    - OFF threshold: <= 45.00°C
+22:35:23.569 > ✅ Mega accepted relay command
+22:35:23.576 > ⏰ Received timestamp: 1757950526
+22:35:23.576 > ⏰ Received time only hour: 22
+22:35:24.411 > Internal fan enabled
+22:35:24.411 > 🕐 Time Conversion Debug:
+22:35:24.411 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:24.417 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:24.422 > 🕐 Time Check: Current=1355.4min, ON=960.0min, OFF=1200.0min
+22:35:24.428 > 🌪️ External Fan Control Enabled
+22:35:24.428 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:24.433 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:24.439 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:24.445 > 💡 Light Control Enabled
+22:35:24.450 >    Light ON: 18.00h, OFF: 10.00h
+22:35:24.450 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:24.455 >    Current hour: 22, Current light: 11658 lux
+22:35:24.461 > 🕐 Light Time Check: Current=1355.4min, ON=1080.0min, OFF=600.0min
+22:35:24.467 >    Time condition: 1
+22:35:24.467 >    💡 Light: HOLD - Within hysteresis band, keeping state (11658)
+22:35:24.472 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:24.477 >    CO2 ON when <= 1500 ppm
+22:35:24.477 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:24.489 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:24.494 >    Current CO2: 637 ppm
+22:35:24.494 >    Light State: ON, External fan: OFF
+22:35:24.500 >    🔍 CO2 Conditions Check:
+22:35:24.500 >       Light ON: ✅
+22:35:24.505 >       External Fan OFF: ✅
+22:35:24.505 >       CO2 Low (<= 1500): ✅
+22:35:24.511 >       Can Run CO2: ✅ YES
+22:35:24.511 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:24.536 > ⏰ Received timestamp: 1757950527
+22:35:24.537 > ⏰ Received time only hour: 22
+22:35:25.409 > ⏰ Received timestamp: 1757950528
+22:35:25.409 > ⏰ Received time only hour: 22
+22:35:25.414 > Internal fan enabled
+22:35:25.414 > 🕐 Time Conversion Debug:
+22:35:25.414 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:25.420 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:25.425 > 🕐 Time Check: Current=1355.5min, ON=960.0min, OFF=1200.0min
+22:35:25.430 > 🌪️ External Fan Control Enabled
+22:35:25.430 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:25.436 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:25.442 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:25.448 > 💡 Light Control Enabled
+22:35:25.453 >    Light ON: 18.00h, OFF: 10.00h
+22:35:25.453 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:25.459 >    Current hour: 22, Current light: 11655 lux
+22:35:25.464 > 🕐 Light Time Check: Current=1355.5min, ON=1080.0min, OFF=600.0min
+22:35:25.470 >    Time condition: 1
+22:35:25.470 >    💡 Light: HOLD - Within hysteresis band, keeping state (11655)
+22:35:25.475 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:25.481 >    CO2 ON when <= 1500 ppm
+22:35:25.486 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:25.492 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:25.497 >    Current CO2: 637 ppm
+22:35:25.497 >    Light State: ON, External fan: OFF
+22:35:25.503 >    🔍 CO2 Conditions Check:
+22:35:25.503 >       Light ON: ✅
+22:35:25.508 >       External Fan OFF: ✅
+22:35:25.508 >       CO2 Low (<= 1500): ✅
+22:35:25.514 >       Can Run CO2: ✅ YES
+22:35:25.514 > 🌱 CO2 OFF (K8) - Cycle completed, starting interval countdown (10s)
+22:35:25.519 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:25.525 > 🔄 Sent continuous control command: RELAY:10000000
+22:35:25.531 > ✅ คำสั่ง relay บันทึกแล้ว: RELAY:10000000
+22:35:25.537 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=0 (CO2)
+22:35:25.548 > 🌪️ External Fan Debug:
+22:35:25.548 >    - Command sent: K3=0
+22:35:25.553 >    - Expected state: OFF
+22:35:25.553 >    - Air temp: 28.20°C
+22:35:25.553 >    - ON threshold: >= 44.00°C
+22:35:25.558 >    - OFF threshold: <= 45.00°C
+22:35:25.569 > ✅ Mega accepted relay command
+22:35:26.413 > Internal fan enabled
+22:35:26.413 > 🕐 Time Conversion Debug:
+22:35:26.413 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:26.418 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:26.424 > 🕐 Time Check: Current=1355.5min, ON=960.0min, OFF=1200.0min
+22:35:26.430 > 🌪️ External Fan Control Enabled
+22:35:26.430 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:26.435 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:26.441 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:26.447 > 💡 Light Control Enabled
+22:35:26.452 >    Light ON: 18.00h, OFF: 10.00h
+22:35:26.452 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:26.458 >    Current hour: 22, Current light: 11655 lux
+22:35:26.463 > 🕐 Light Time Check: Current=1355.5min, ON=1080.0min, OFF=600.0min
+22:35:26.469 >    Time condition: 1
+22:35:26.469 >    💡 Light: HOLD - Within hysteresis band, keeping state (11655)
+22:35:26.474 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:26.479 >    CO2 ON when <= 1500 ppm
+22:35:26.479 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:26.491 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:26.497 >    Current CO2: 637 ppm
+22:35:26.497 >    Light State: ON, External fan: OFF
+22:35:26.501 >    🔍 CO2 Conditions Check:
+22:35:26.501 >       Light ON: ✅
+22:35:26.506 >       External Fan OFF: ✅
+22:35:26.506 >       CO2 Low (<= 1500): ✅
+22:35:26.513 >       Can Run CO2: ✅ YES
+22:35:26.513 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:26.538 > ⏰ Received timestamp: 1757950529
+22:35:26.539 > ⏰ Received time only hour: 22
+22:35:27.413 > Internal fan enabled
+22:35:27.413 > 🕐 Time Conversion Debug:
+22:35:27.413 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:27.419 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:27.424 > 🕐 Time Check: Current=1355.5min, ON=960.0min, OFF=1200.0min
+22:35:27.429 > 🌪️ External Fan Control Enabled
+22:35:27.429 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:27.435 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:27.441 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:27.446 > 💡 Light Control Enabled
+22:35:27.452 >    Light ON: 18.00h, OFF: 10.00h
+22:35:27.452 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:27.458 >    Current hour: 22, Current light: 11658 lux
+22:35:27.463 > 🕐 Light Time Check: Current=1355.5min, ON=1080.0min, OFF=600.0min
+22:35:27.469 >    Time condition: 1
+22:35:27.469 >    💡 Light: HOLD - Within hysteresis band, keeping state (11658)
+22:35:27.474 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:27.480 >    CO2 ON when <= 1500 ppm
+22:35:27.480 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:27.490 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:27.497 >    Current CO2: 637 ppm
+22:35:27.497 >    Light State: ON, External fan: OFF
+22:35:27.502 >    🔍 CO2 Conditions Check:
+22:35:27.502 >       Light ON: ✅
+22:35:27.507 >       External Fan OFF: ✅
+22:35:27.507 >       CO2 Low (<= 1500): ✅
+22:35:27.512 >       Can Run CO2: ✅ YES
+22:35:27.512 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:27.534 > ⏰ Received timestamp: 1757950530
+22:35:27.534 > ⏰ Received time only hour: 22
+22:35:28.411 > 📺 BeeNeXT: Optimized data sent - CO2:637.00, EC:1450.30, PH:5.20, Temp:28.3°C
+22:35:28.417 > Internal fan enabled
+22:35:28.417 > 🕐 Time Conversion Debug:
+22:35:28.422 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:28.422 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:28.428 > 🕐 Time Check: Current=1355.5min, ON=960.0min, OFF=1200.0min
+22:35:28.433 > 🌪️ External Fan Control Enabled
+22:35:28.433 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:28.439 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:28.444 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:28.450 > 💡 Light Control Enabled
+22:35:28.455 >    Light ON: 18.00h, OFF: 10.00h
+22:35:28.455 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:28.461 >    Current hour: 22, Current light: 11658 lux
+22:35:28.466 > 🕐 Light Time Check: Current=1355.5min, ON=1080.0min, OFF=600.0min
+22:35:28.472 >    Time condition: 1
+22:35:28.472 >    💡 Light: HOLD - Within hysteresis band, keeping state (11658)
+22:35:28.483 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:28.483 >    CO2 ON when <= 1500 ppm
+22:35:28.488 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:28.494 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:28.500 >    Current CO2: 637 ppm
+22:35:28.505 >    Light State: ON, External fan: OFF
+22:35:28.505 >    🔍 CO2 Conditions Check:
+22:35:28.511 >       Light ON: ✅
+22:35:28.511 >       External Fan OFF: ✅
+22:35:28.511 >       CO2 Low (<= 1500): ✅
+22:35:28.517 >       Can Run CO2: ✅ YES
+22:35:28.517 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:28.533 > ⏰ Received timestamp: 1757950531
+22:35:28.533 > ⏰ Received time only hour: 22
+22:35:29.398 > ⏰ Received timestamp: 1757950532
+22:35:29.398 > ⏰ Received time only hour: 22
+22:35:29.415 > Internal fan enabled
+22:35:29.415 > 🕐 Time Conversion Debug:
+22:35:29.415 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:29.420 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:29.425 > 🕐 Time Check: Current=1355.5min, ON=960.0min, OFF=1200.0min
+22:35:29.432 > 🌪️ External Fan Control Enabled
+22:35:29.432 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:29.437 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:29.443 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:29.448 > 💡 Light Control Enabled
+22:35:29.454 >    Light ON: 18.00h, OFF: 10.00h
+22:35:29.454 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:29.460 >    Current hour: 22, Current light: 11658 lux
+22:35:29.464 > 🕐 Light Time Check: Current=1355.5min, ON=1080.0min, OFF=600.0min
+22:35:29.471 >    Time condition: 1
+22:35:29.471 >    💡 Light: HOLD - Within hysteresis band, keeping state (11658)
+22:35:29.475 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:29.481 >    CO2 ON when <= 1500 ppm
+22:35:29.481 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:29.493 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:29.498 >    Current CO2: 637 ppm
+22:35:29.498 >    Light State: ON, External fan: OFF
+22:35:29.503 >    🔍 CO2 Conditions Check:
+22:35:29.503 >       Light ON: ✅
+22:35:29.509 >       External Fan OFF: ✅
+22:35:29.509 >       CO2 Low (<= 1500): ✅
+22:35:29.515 >       Can Run CO2: ✅ YES
+22:35:29.515 > 🌱 CO2 Cycle Debug:
+22:35:29.515 >    - Interval: 10s (10000ms)
+22:35:29.520 >    - Duration: 3s (3000ms)
+22:35:29.520 >    - Current Time: 34673ms
+22:35:29.525 >    - Cycle Active: NO
+22:35:29.525 >    - Waiting for Next: YES
+22:35:29.531 >    - CO2 State: OFF
+22:35:29.531 >    - Time Since Last Cycle: 4s
+22:35:29.531 >    - Next Cycle In: 5s
+22:35:29.538 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:29.543 > 🧪 EC/PH Ultra-Precise Time Cycle Status:
+22:35:29.543 >    - Enabled: YES
+22:35:29.548 >    - Cycle Interval: 10 seconds (10000 ms)
+22:35:29.548 >    - Current Millis: 34694
+22:35:29.554 >    - Last Cycle: 0 ms
+22:35:29.554 >    - Time Since Last Cycle: 34694 ms (34s)
+22:35:29.560 >    - Next Cycle In: 0 ms (0s)
+22:35:29.560 >    - Cycle Active: YES
+22:35:29.565 >    - Force Start Flag: NO
+22:35:29.565 >    - Mega EC Running: NO
+22:35:29.570 >    - Mega PH Running: NO
+22:35:29.570 >    - Target EC: 1460.00, Current EC: 1450.30
+22:35:29.577 >    - Target PH: 6.00, Current PH: 5.20
+22:35:29.577 >    - PH Pump Type: ACID
+22:35:29.582 >    - Time Condition: READY
+22:35:29.582 >    - Force Start Flag: FALSE
+22:35:29.587 >    - Should Start Immediately: YES
+22:35:29.587 >    - Can Start: NO
+22:35:29.593 >    - Time Since Last: 34694ms / 10000ms
+22:35:29.593 > ✅ คำสั่ง relay บันทึกแล้ว: RELAY:10000000
+22:35:29.598 > 🔌 Sent relay status command (10s interval): RELAY:10000000
+22:35:29.604 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=0 (CO2)
+22:35:29.615 > 🌪️ External Fan Status (10s interval):
+22:35:29.621 >    - Internal state: OFF
+22:35:29.621 >    - Command K3: 0
+22:35:29.621 >    - Air temp: 28.20°C
+22:35:29.626 >    - Settings: ON>=44.00°C, OFF<=45.00°C
+22:35:29.650 > ✅ Mega accepted relay command
+22:35:30.417 > Internal fan enabled
+22:35:30.418 > 🕐 Time Conversion Debug:
+22:35:30.418 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:30.423 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:30.428 > 🕐 Time Check: Current=1355.5min, ON=960.0min, OFF=1200.0min
+22:35:30.434 > 🌪️ External Fan Control Enabled
+22:35:30.434 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:30.439 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:30.444 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:30.450 > 💡 Light Control Enabled
+22:35:30.456 >    Light ON: 18.00h, OFF: 10.00h
+22:35:30.456 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:30.462 >    Current hour: 22, Current light: 11658 lux
+22:35:30.467 > 🕐 Light Time Check: Current=1355.5min, ON=1080.0min, OFF=600.0min
+22:35:30.473 >    Time condition: 1
+22:35:30.473 >    💡 Light: HOLD - Within hysteresis band, keeping state (11658)
+22:35:30.479 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:30.484 >    CO2 ON when <= 1500 ppm
+22:35:30.484 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:30.495 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:30.501 >    Current CO2: 637 ppm
+22:35:30.501 >    Light State: ON, External fan: OFF
+22:35:30.506 >    🔍 CO2 Conditions Check:
+22:35:30.506 >       Light ON: ✅
+22:35:30.512 >       External Fan OFF: ✅
+22:35:30.512 >       CO2 Low (<= 1500): ✅
+22:35:30.517 >       Can Run CO2: ✅ YES
+22:35:30.517 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:30.522 > ⏰ Received timestamp: 1757950533
+22:35:30.527 > ⏰ Received time only hour: 22
+22:35:31.418 > Internal fan enabled
+22:35:31.419 > 🕐 Time Conversion Debug:
+22:35:31.419 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:31.423 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:31.429 > 🕐 Time Check: Current=1355.6min, ON=960.0min, OFF=1200.0min
+22:35:31.434 > 🌪️ External Fan Control Enabled
+22:35:31.434 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:31.439 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:31.446 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:31.451 > 💡 Light Control Enabled
+22:35:31.457 >    Light ON: 18.00h, OFF: 10.00h
+22:35:31.457 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:31.462 >    Current hour: 22, Current light: 11658 lux
+22:35:31.468 > 🕐 Light Time Check: Current=1355.6min, ON=1080.0min, OFF=600.0min
+22:35:31.473 >    Time condition: 1
+22:35:31.473 >    💡 Light: HOLD - Within hysteresis band, keeping state (11658)
+22:35:31.479 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:31.485 >    CO2 ON when <= 1500 ppm
+22:35:31.485 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:31.495 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:31.501 >    Current CO2: 637 ppm
+22:35:31.501 >    Light State: ON, External fan: OFF
+22:35:31.507 >    🔍 CO2 Conditions Check:
+22:35:31.507 >       Light ON: ✅
+22:35:31.513 >       External Fan OFF: ✅
+22:35:31.513 >       CO2 Low (<= 1500): ✅
+22:35:31.517 >       Can Run CO2: ✅ YES
+22:35:31.517 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:31.540 > ⏰ Received timestamp: 1757950534
+22:35:31.540 > ⏰ Received time only hour: 22
+22:35:32.417 > ⏰ Received timestamp: 1757950535
+22:35:32.418 > ⏰ Received time only hour: 22
+22:35:32.423 > Internal fan enabled
+22:35:32.423 > 🕐 Time Conversion Debug:
+22:35:32.423 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:32.429 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:32.434 > 🕐 Time Check: Current=1355.6min, ON=960.0min, OFF=1200.0min
+22:35:32.440 > 🌪️ External Fan Control Enabled
+22:35:32.440 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:32.445 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:32.451 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:32.457 > 💡 Light Control Enabled
+22:35:32.462 >    Light ON: 18.00h, OFF: 10.00h
+22:35:32.462 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:32.467 >    Current hour: 22, Current light: 11658 lux
+22:35:32.472 > 🕐 Light Time Check: Current=1355.6min, ON=1080.0min, OFF=600.0min
+22:35:32.479 >    Time condition: 1
+22:35:32.479 >    💡 Light: HOLD - Within hysteresis band, keeping state (11658)
+22:35:32.484 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:32.490 >    CO2 ON when <= 1500 ppm
+22:35:32.495 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:32.501 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:32.506 >    Current CO2: 637 ppm
+22:35:32.506 >    Light State: ON, External fan: OFF
+22:35:32.512 >    🔍 CO2 Conditions Check:
+22:35:32.512 >       Light ON: ✅
+22:35:32.517 >       External Fan OFF: ✅
+22:35:32.517 >       CO2 Low (<= 1500): ✅
+22:35:32.523 >       Can Run CO2: ✅ YES
+22:35:32.523 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:33.405 > ⏰ Received timestamp: 1757950536
+22:35:33.406 > ⏰ Received time only hour: 22
+22:35:33.418 > Internal fan enabled
+22:35:33.418 > 🕐 Time Conversion Debug:
+22:35:33.418 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:33.423 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:33.428 > 🕐 Time Check: Current=1355.6min, ON=960.0min, OFF=1200.0min
+22:35:33.434 > 🌪️ External Fan Control Enabled
+22:35:33.434 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:33.440 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:33.446 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:33.451 > 💡 Light Control Enabled
+22:35:33.456 >    Light ON: 18.00h, OFF: 10.00h
+22:35:33.456 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:33.462 >    Current hour: 22, Current light: 11660 lux
+22:35:33.468 > 🕐 Light Time Check: Current=1355.6min, ON=1080.0min, OFF=600.0min
+22:35:33.474 >    Time condition: 1
+22:35:33.474 >    💡 Light: HOLD - Within hysteresis band, keeping state (11660)
+22:35:33.478 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:33.484 >    CO2 ON when <= 1500 ppm
+22:35:33.484 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:33.495 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:33.501 >    Current CO2: 637 ppm
+22:35:33.501 >    Light State: ON, External fan: OFF
+22:35:33.506 >    🔍 CO2 Conditions Check:
+22:35:33.506 >       Light ON: ✅
+22:35:33.512 >       External Fan OFF: ✅
+22:35:33.512 >       CO2 Low (<= 1500): ✅
+22:35:33.518 >       Can Run CO2: ✅ YES
+22:35:33.518 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:33.533 > 📺 BeeNeXT: Optimized data sent - CO2:637.00, EC:1450.30, PH:5.20, Temp:28.3°C
+22:35:34.349 > ⏰ Received timestamp: 1757950537
+22:35:34.350 > ⏰ Received time only hour: 22
+22:35:34.418 > Internal fan enabled
+22:35:34.418 > 🕐 Time Conversion Debug:
+22:35:34.418 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:34.423 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:34.428 > 🕐 Time Check: Current=1355.6min, ON=960.0min, OFF=1200.0min
+22:35:34.434 > 🌪️ External Fan Control Enabled
+22:35:34.434 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:34.440 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:34.446 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:34.451 > 💡 Light Control Enabled
+22:35:34.457 >    Light ON: 18.00h, OFF: 10.00h
+22:35:34.457 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:34.462 >    Current hour: 22, Current light: 11660 lux
+22:35:34.468 > 🕐 Light Time Check: Current=1355.6min, ON=1080.0min, OFF=600.0min
+22:35:34.474 >    Time condition: 1
+22:35:34.474 >    💡 Light: HOLD - Within hysteresis band, keeping state (11660)
+22:35:34.479 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:34.484 >    CO2 ON when <= 1500 ppm
+22:35:34.484 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:34.495 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:34.501 >    Current CO2: 637 ppm
+22:35:34.501 >    Light State: ON, External fan: OFF
+22:35:34.506 >    🔍 CO2 Conditions Check:
+22:35:34.506 >       Light ON: ✅
+22:35:34.512 >       External Fan OFF: ✅
+22:35:34.512 >       CO2 Low (<= 1500): ✅
+22:35:34.518 >       Can Run CO2: ✅ YES
+22:35:34.518 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:35.409 > ⏰ Received timestamp: 1757950538
+22:35:35.410 > ⏰ Received time only hour: 22
+22:35:35.418 > Internal fan enabled
+22:35:35.418 > 🕐 Time Conversion Debug:
+22:35:35.418 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:35.423 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:35.428 > 🕐 Time Check: Current=1355.6min, ON=960.0min, OFF=1200.0min
+22:35:35.434 > 🌪️ External Fan Control Enabled
+22:35:35.434 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:35.439 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:35.446 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:35.450 > 💡 Light Control Enabled
+22:35:35.456 >    Light ON: 18.00h, OFF: 10.00h
+22:35:35.456 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:35.462 >    Current hour: 22, Current light: 11655 lux
+22:35:35.468 > 🕐 Light Time Check: Current=1355.6min, ON=1080.0min, OFF=600.0min
+22:35:35.473 >    Time condition: 1
+22:35:35.473 >    💡 Light: HOLD - Within hysteresis band, keeping state (11655)
+22:35:35.479 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:35.484 >    CO2 ON when <= 1500 ppm
+22:35:35.484 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:35.496 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:35.501 >    Current CO2: 637 ppm
+22:35:35.501 >    Light State: ON, External fan: OFF
+22:35:35.507 >    🔍 CO2 Conditions Check:
+22:35:35.507 >       Light ON: ✅
+22:35:35.512 >       External Fan OFF: ✅
+22:35:35.512 >       CO2 Low (<= 1500): ✅
+22:35:35.517 >       Can Run CO2: ✅ YES
+22:35:35.517 > 🌱 CO2 Interval completed (10s) - Starting new cycle
+22:35:35.524 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:36.318 > ⏰ Received timestamp: 1757950539
+22:35:36.319 > ⏰ Received time only hour: 22
+22:35:36.419 > Internal fan enabled
+22:35:36.419 > 🕐 Time Conversion Debug:
+22:35:36.419 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:36.424 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:36.430 > 🕐 Time Check: Current=1355.7min, ON=960.0min, OFF=1200.0min
+22:35:36.435 > 🌪️ External Fan Control Enabled
+22:35:36.435 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:36.441 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:36.447 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:36.452 > 💡 Light Control Enabled
+22:35:36.457 >    Light ON: 18.00h, OFF: 10.00h
+22:35:36.457 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:36.463 >    Current hour: 22, Current light: 11655 lux
+22:35:36.469 > 🕐 Light Time Check: Current=1355.7min, ON=1080.0min, OFF=600.0min
+22:35:36.474 >    Time condition: 1
+22:35:36.474 >    💡 Light: HOLD - Within hysteresis band, keeping state (11655)
+22:35:36.480 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:36.485 >    CO2 ON when <= 1500 ppm
+22:35:36.485 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:36.496 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:36.501 >    Current CO2: 637 ppm
+22:35:36.501 >    Light State: ON, External fan: OFF
+22:35:36.507 >    🔍 CO2 Conditions Check:
+22:35:36.507 >       Light ON: ✅
+22:35:36.513 >       External Fan OFF: ✅
+22:35:36.513 >       CO2 Low (<= 1500): ✅
+22:35:36.519 >       Can Run CO2: ✅ YES
+22:35:36.519 > 🌱 CO2 ON (K8) - Cycle running (1s / 3s)
+22:35:36.524 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:36.529 > 🔄 Sent continuous control command: RELAY:10000001
+22:35:36.538 > ✅ คำสั่ง relay บันทึกแล้ว: RELAY:10000001
+22:35:36.544 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=1 (CO2)
+22:35:36.549 > 🌪️ External Fan Debug:
+22:35:36.554 >    - Command sent: K3=0
+22:35:36.554 >    - Expected state: OFF
+22:35:36.554 >    - Air temp: 28.20°C
+22:35:36.560 >    - ON threshold: >= 44.00°C
+22:35:36.560 >    - OFF threshold: <= 45.00°C
+22:35:36.577 > ✅ Mega accepted relay command
+22:35:37.469 > Internal fan enabled
+22:35:37.469 > 🕐 Time Conversion Debug:
+22:35:37.469 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:37.475 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:37.481 > 🕐 Time Check: Current=1355.7min, ON=960.0min, OFF=1200.0min
+22:35:37.486 > 🌪️ External Fan Control Enabled
+22:35:37.486 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:37.491 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:37.497 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:37.502 > 💡 Light Control Enabled
+22:35:37.508 >    Light ON: 18.00h, OFF: 10.00h
+22:35:37.508 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:37.514 >    Current hour: 22, Current light: 11660 lux
+22:35:37.519 > 🕐 Light Time Check: Current=1355.7min, ON=1080.0min, OFF=600.0min
+22:35:37.525 >    Time condition: 1
+22:35:37.525 >    💡 Light: HOLD - Within hysteresis band, keeping state (11660)
+22:35:37.530 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:37.536 >    CO2 ON when <= 1500 ppm
+22:35:37.536 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:37.547 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:37.552 >    Current CO2: 638 ppm
+22:35:37.552 >    Light State: ON, External fan: OFF
+22:35:37.557 >    🔍 CO2 Conditions Check:
+22:35:37.557 >       Light ON: ✅
+22:35:37.563 >       External Fan OFF: ✅
+22:35:37.563 >       CO2 Low (<= 1500): ✅
+22:35:37.569 >       Can Run CO2: ✅ YES
+22:35:37.569 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:37.579 > ⏰ Received timestamp: 1757950540
+22:35:37.579 > ⏰ Received time only hour: 22
+22:35:38.492 > Internal fan enabled
+22:35:38.492 > 🕐 Time Conversion Debug:
+22:35:38.492 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:38.498 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:38.503 > 🕐 Time Check: Current=1355.7min, ON=960.0min, OFF=1200.0min
+22:35:38.509 > 🌪️ External Fan Control Enabled
+22:35:38.509 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:38.514 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:38.520 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:38.525 > 💡 Light Control Enabled
+22:35:38.531 >    Light ON: 18.00h, OFF: 10.00h
+22:35:38.531 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:38.536 >    Current hour: 22, Current light: 11660 lux
+22:35:38.542 > 🕐 Light Time Check: Current=1355.7min, ON=1080.0min, OFF=600.0min
+22:35:38.548 >    Time condition: 1
+22:35:38.548 >    💡 Light: HOLD - Within hysteresis band, keeping state (11660)
+22:35:38.553 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:38.559 >    CO2 ON when <= 1500 ppm
+22:35:38.559 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:38.570 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:38.575 >    Current CO2: 638 ppm
+22:35:38.575 >    Light State: ON, External fan: OFF
+22:35:38.580 >    🔍 CO2 Conditions Check:
+22:35:38.580 >       Light ON: ✅
+22:35:38.586 >       External Fan OFF: ✅
+22:35:38.586 >       CO2 Low (<= 1500): ✅
+22:35:38.592 >       Can Run CO2: ✅ YES
+22:35:38.592 > 🌱 CO2 OFF (K8) - Cycle completed, starting interval countdown (10s)
+22:35:38.598 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:38.603 > 🔄 Sent continuous control command: RELAY:10000000
+22:35:38.609 > ✅ คำสั่ง relay บันทึกแล้ว: RELAY:10000000
+22:35:38.615 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=0 (CO2)
+22:35:38.625 > 🌪️ External Fan Debug:
+22:35:38.625 >    - Command sent: K3=0
+22:35:38.631 >    - Expected state: OFF
+22:35:38.631 >    - Air temp: 28.20°C
+22:35:38.631 >    - ON threshold: >= 44.00°C
+22:35:38.637 >    - OFF threshold: <= 45.00°C
+22:35:38.637 > ⏰ Received timestamp: 1757950541
+22:35:38.642 > ⏰ Received time only hour: 22
+22:35:38.660 > 📺 BeeNeXT: Optimized data sent - CO2:638.00, EC:1450.30, PH:5.20, Temp:28.3°C
+22:35:38.665 > ✅ Mega accepted relay command
+22:35:39.430 > ⏰ Received timestamp: 1757950542
+22:35:39.431 > ⏰ Received time only hour: 22
+22:35:39.559 > Internal fan enabled
+22:35:39.559 > 🕐 Time Conversion Debug:
+22:35:39.559 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:39.564 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:39.570 > 🕐 Time Check: Current=1355.7min, ON=960.0min, OFF=1200.0min
+22:35:39.576 > 🌪️ External Fan Control Enabled
+22:35:39.576 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:39.581 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:39.586 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:39.592 > 💡 Light Control Enabled
+22:35:39.597 >    Light ON: 18.00h, OFF: 10.00h
+22:35:39.597 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:39.602 >    Current hour: 22, Current light: 11658 lux
+22:35:39.608 > 🕐 Light Time Check: Current=1355.7min, ON=1080.0min, OFF=600.0min
+22:35:39.614 >    Time condition: 1
+22:35:39.614 >    💡 Light: HOLD - Within hysteresis band, keeping state (11658)
+22:35:39.620 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:39.625 >    CO2 ON when <= 1500 ppm
+22:35:39.625 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:39.635 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:39.642 >    Current CO2: 638 ppm
+22:35:39.642 >    Light State: ON, External fan: OFF
+22:35:39.648 >    🔍 CO2 Conditions Check:
+22:35:39.648 >       Light ON: ✅
+22:35:39.653 >       External Fan OFF: ✅
+22:35:39.653 >       CO2 Low (<= 1500): ✅
+22:35:39.658 >       Can Run CO2: ✅ YES
+22:35:39.658 > 🌱 CO2 Cycle Debug:
+22:35:39.658 >    - Interval: 10s (10000ms)
+22:35:39.663 >    - Duration: 3s (3000ms)
+22:35:39.663 >    - Current Time: 44817ms
+22:35:39.670 >    - Cycle Active: NO
+22:35:39.670 >    - Waiting for Next: YES
+22:35:39.675 >    - CO2 State: OFF
+22:35:39.675 >    - Time Since Last Cycle: 1s
+22:35:39.675 >    - Next Cycle In: 8s
+22:35:39.681 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:39.686 > 🧪 EC/PH Ultra-Precise Time Cycle Status:
+22:35:39.686 >    - Enabled: YES
+22:35:39.692 >    - Cycle Interval: 10 seconds (10000 ms)
+22:35:39.692 >    - Current Millis: 44838
+22:35:39.697 >    - Last Cycle: 0 ms
+22:35:39.697 >    - Time Since Last Cycle: 44838 ms (44s)
+22:35:39.703 >    - Next Cycle In: 0 ms (0s)
+22:35:39.703 >    - Cycle Active: YES
+22:35:39.708 >    - Force Start Flag: NO
+22:35:39.708 >    - Mega EC Running: NO
+22:35:39.714 >    - Mega PH Running: NO
+22:35:39.714 >    - Target EC: 1460.00, Current EC: 1450.30
+22:35:39.719 >    - Target PH: 6.00, Current PH: 5.20
+22:35:39.719 >    - PH Pump Type: ACID
+22:35:39.725 >    - Time Condition: READY
+22:35:39.725 >    - Force Start Flag: FALSE
+22:35:39.730 >    - Should Start Immediately: YES
+22:35:39.730 >    - Can Start: NO
+22:35:39.735 >    - Time Since Last: 44838ms / 10000ms
+22:35:39.735 > ✅ คำสั่ง relay บันทึกแล้ว: RELAY:10000000
+22:35:39.742 > 🔌 Sent relay status command (10s interval): RELAY:10000000
+22:35:39.747 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=0 (CO2)
+22:35:39.758 > 🌪️ External Fan Status (10s interval):
+22:35:39.764 >    - Internal state: OFF
+22:35:39.764 >    - Command K3: 0
+22:35:39.764 >    - Air temp: 28.20°C
+22:35:39.769 >    - Settings: ON>=44.00°C, OFF<=45.00°C
+22:35:39.798 > ✅ Mega accepted relay command
+22:35:40.450 > ⏰ Received timestamp: 1757950543
+22:35:40.450 > ⏰ Received time only hour: 22
+22:35:40.580 > Internal fan enabled
+22:35:40.581 > 🕐 Time Conversion Debug:
+22:35:40.581 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:40.586 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:40.591 > 🕐 Time Check: Current=1355.7min, ON=960.0min, OFF=1200.0min
+22:35:40.597 > 🌪️ External Fan Control Enabled
+22:35:40.597 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:40.602 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:40.608 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:40.613 > 💡 Light Control Enabled
+22:35:40.619 >    Light ON: 18.00h, OFF: 10.00h
+22:35:40.619 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:40.626 >    Current hour: 22, Current light: 11658 lux
+22:35:40.631 > 🕐 Light Time Check: Current=1355.7min, ON=1080.0min, OFF=600.0min
+22:35:40.636 >    Time condition: 1
+22:35:40.636 >    💡 Light: HOLD - Within hysteresis band, keeping state (11658)
+22:35:40.641 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:40.647 >    CO2 ON when <= 1500 ppm
+22:35:40.647 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:40.658 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:40.663 >    Current CO2: 638 ppm
+22:35:40.663 >    Light State: ON, External fan: OFF
+22:35:40.669 >    🔍 CO2 Conditions Check:
+22:35:40.669 >       Light ON: ✅
+22:35:40.674 >       External Fan OFF: ✅
+22:35:40.674 >       CO2 Low (<= 1500): ✅
+22:35:40.681 >       Can Run CO2: ✅ YES
+22:35:40.681 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:41.394 > ⏰ Received timestamp: 1757950544
+22:35:41.394 > ⏰ Received time only hour: 22
+22:35:41.664 > Internal fan enabled
+22:35:41.665 > 🕐 Time Conversion Debug:
+22:35:41.665 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:41.670 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:41.675 > 🕐 Time Check: Current=1355.7min, ON=960.0min, OFF=1200.0min
+22:35:41.681 > 🌪️ External Fan Control Enabled
+22:35:41.681 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:41.687 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:41.693 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:41.698 > 💡 Light Control Enabled
+22:35:41.704 >    Light ON: 18.00h, OFF: 10.00h
+22:35:41.704 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:41.709 >    Current hour: 22, Current light: 11660 lux
+22:35:41.714 > 🕐 Light Time Check: Current=1355.7min, ON=1080.0min, OFF=600.0min
+22:35:41.720 >    Time condition: 1
+22:35:41.720 >    💡 Light: HOLD - Within hysteresis band, keeping state (11660)
+22:35:41.726 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:41.731 >    CO2 ON when <= 1500 ppm
+22:35:41.731 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:41.742 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:41.748 >    Current CO2: 637 ppm
+22:35:41.748 >    Light State: ON, External fan: OFF
+22:35:41.754 >    🔍 CO2 Conditions Check:
+22:35:41.754 >       Light ON: ✅
+22:35:41.759 >       External Fan OFF: ✅
+22:35:41.759 >       CO2 Low (<= 1500): ✅
+22:35:41.765 >       Can Run CO2: ✅ YES
+22:35:41.765 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:42.495 > ⏰ Received timestamp: 1757950545
+22:35:42.496 > ⏰ Received time only hour: 22
+22:35:42.664 > Internal fan enabled
+22:35:42.664 > 🕐 Time Conversion Debug:
+22:35:42.664 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:42.670 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:42.675 > 🕐 Time Check: Current=1355.7min, ON=960.0min, OFF=1200.0min
+22:35:42.681 > 🌪️ External Fan Control Enabled
+22:35:42.681 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:42.687 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:42.692 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:42.698 > 💡 Light Control Enabled
+22:35:42.703 >    Light ON: 18.00h, OFF: 10.00h
+22:35:42.703 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:42.709 >    Current hour: 22, Current light: 11660 lux
+22:35:42.715 > 🕐 Light Time Check: Current=1355.7min, ON=1080.0min, OFF=600.0min
+22:35:42.720 >    Time condition: 1
+22:35:42.720 >    💡 Light: HOLD - Within hysteresis band, keeping state (11660)
+22:35:42.726 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:42.731 >    CO2 ON when <= 1500 ppm
+22:35:42.731 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:42.742 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:42.748 >    Current CO2: 637 ppm
+22:35:42.748 >    Light State: ON, External fan: OFF
+22:35:42.753 >    🔍 CO2 Conditions Check:
+22:35:42.753 >       Light ON: ✅
+22:35:42.758 >       External Fan OFF: ✅
+22:35:42.758 >       CO2 Low (<= 1500): ✅
+22:35:42.764 >       Can Run CO2: ✅ YES
+22:35:42.764 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:43.415 > ⏰ Received timestamp: 1757950546
+22:35:43.415 > ⏰ Received time only hour: 22
+22:35:43.663 > 📺 BeeNeXT: Optimized data sent - CO2:637.00, EC:1450.30, PH:5.20, Temp:28.3°C
+22:35:43.668 > Internal fan enabled
+22:35:43.668 > 🕐 Time Conversion Debug:
+22:35:43.673 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:43.673 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:43.680 > 🕐 Time Check: Current=1355.8min, ON=960.0min, OFF=1200.0min
+22:35:43.685 > 🌪️ External Fan Control Enabled
+22:35:43.685 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:43.690 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:43.695 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:43.701 > 💡 Light Control Enabled
+22:35:43.707 >    Light ON: 18.00h, OFF: 10.00h
+22:35:43.707 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:43.712 >    Current hour: 22, Current light: 11660 lux
+22:35:43.718 > 🕐 Light Time Check: Current=1355.8min, ON=1080.0min, OFF=600.0min
+22:35:43.724 >    Time condition: 1
+22:35:43.724 >    💡 Light: HOLD - Within hysteresis band, keeping state (11660)
+22:35:43.735 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:43.735 >    CO2 ON when <= 1500 ppm
+22:35:43.740 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:43.745 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:43.751 >    Current CO2: 637 ppm
+22:35:43.758 >    Light State: ON, External fan: OFF
+22:35:43.758 >    🔍 CO2 Conditions Check:
+22:35:43.763 >       Light ON: ✅
+22:35:43.763 >       External Fan OFF: ✅
+22:35:43.763 >       CO2 Low (<= 1500): ✅
+22:35:43.768 >       Can Run CO2: ✅ YES
+22:35:43.768 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:44.454 > ⏰ Received timestamp: 1757950547
+22:35:44.455 > ⏰ Received time only hour: 22
+22:35:44.665 > Internal fan enabled
+22:35:44.665 > 🕐 Time Conversion Debug:
+22:35:44.665 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:44.670 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:44.675 > 🕐 Time Check: Current=1355.8min, ON=960.0min, OFF=1200.0min
+22:35:44.681 > 🌪️ External Fan Control Enabled
+22:35:44.681 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:44.686 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:44.692 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:44.698 > 💡 Light Control Enabled
+22:35:44.704 >    Light ON: 18.00h, OFF: 10.00h
+22:35:44.704 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:44.709 >    Current hour: 22, Current light: 11660 lux
+22:35:44.715 > 🕐 Light Time Check: Current=1355.8min, ON=1080.0min, OFF=600.0min
+22:35:44.720 >    Time condition: 1
+22:35:44.720 >    💡 Light: HOLD - Within hysteresis band, keeping state (11660)
+22:35:44.725 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:44.731 >    CO2 ON when <= 1500 ppm
+22:35:44.731 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:44.742 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:44.748 >    Current CO2: 637 ppm
+22:35:44.748 >    Light State: ON, External fan: OFF
+22:35:44.753 >    🔍 CO2 Conditions Check:
+22:35:44.753 >       Light ON: ✅
+22:35:44.758 >       External Fan OFF: ✅
+22:35:44.758 >       CO2 Low (<= 1500): ✅
+22:35:44.764 >       Can Run CO2: ✅ YES
+22:35:44.764 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:45.464 > ⏰ Received timestamp: 1757950548
+22:35:45.464 > ⏰ Received time only hour: 22
+22:35:45.665 > Internal fan enabled
+22:35:45.665 > 🕐 Time Conversion Debug:
+22:35:45.665 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:45.671 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:45.677 > 🕐 Time Check: Current=1355.8min, ON=960.0min, OFF=1200.0min
+22:35:45.682 > 🌪️ External Fan Control Enabled
+22:35:45.682 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:45.687 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:45.693 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:45.698 > 💡 Light Control Enabled
+22:35:45.704 >    Light ON: 18.00h, OFF: 10.00h
+22:35:45.704 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:45.710 >    Current hour: 22, Current light: 11655 lux
+22:35:45.715 > 🕐 Light Time Check: Current=1355.8min, ON=1080.0min, OFF=600.0min
+22:35:45.720 >    Time condition: 1
+22:35:45.720 >    💡 Light: HOLD - Within hysteresis band, keeping state (11655)
+22:35:45.726 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:45.732 >    CO2 ON when <= 1500 ppm
+22:35:45.732 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:45.743 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:45.749 >    Current CO2: 637 ppm
+22:35:45.749 >    Light State: ON, External fan: OFF
+22:35:45.754 >    🔍 CO2 Conditions Check:
+22:35:45.754 >       Light ON: ✅
+22:35:45.760 >       External Fan OFF: ✅
+22:35:45.760 >       CO2 Low (<= 1500): ✅
+22:35:45.765 >       Can Run CO2: ✅ YES
+22:35:45.765 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:46.486 > ⏰ Received timestamp: 1757950549
+22:35:46.486 > ⏰ Received time only hour: 22
+22:35:46.668 > Internal fan enabled
+22:35:46.668 > 🕐 Time Conversion Debug:
+22:35:46.668 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:46.673 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:46.679 > 🕐 Time Check: Current=1355.8min, ON=960.0min, OFF=1200.0min
+22:35:46.685 > 🌪️ External Fan Control Enabled
+22:35:46.685 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:46.690 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:46.695 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:46.702 > 💡 Light Control Enabled
+22:35:46.707 >    Light ON: 18.00h, OFF: 10.00h
+22:35:46.707 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:46.713 >    Current hour: 22, Current light: 11655 lux
+22:35:46.718 > 🕐 Light Time Check: Current=1355.8min, ON=1080.0min, OFF=600.0min
+22:35:46.723 >    Time condition: 1
+22:35:46.723 >    💡 Light: HOLD - Within hysteresis band, keeping state (11655)
+22:35:46.729 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:46.735 >    CO2 ON when <= 1500 ppm
+22:35:46.735 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:46.745 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:46.752 >    Current CO2: 637 ppm
+22:35:46.752 >    Light State: ON, External fan: OFF
+22:35:46.757 >    🔍 CO2 Conditions Check:
+22:35:46.757 >       Light ON: ✅
+22:35:46.762 >       External Fan OFF: ✅
+22:35:46.762 >       CO2 Low (<= 1500): ✅
+22:35:46.768 >       Can Run CO2: ✅ YES
+22:35:46.768 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:47.510 > ⏰ Received timestamp: 1757950550
+22:35:47.510 > ⏰ Received time only hour: 22
+22:35:47.668 > Internal fan enabled
+22:35:47.669 > 🕐 Time Conversion Debug:
+22:35:47.669 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:47.674 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:47.679 > 🕐 Time Check: Current=1355.8min, ON=960.0min, OFF=1200.0min
+22:35:47.684 > 🌪️ External Fan Control Enabled
+22:35:47.684 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:47.690 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:47.695 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:47.702 > 💡 Light Control Enabled
+22:35:47.708 >    Light ON: 18.00h, OFF: 10.00h
+22:35:47.708 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:47.713 >    Current hour: 22, Current light: 11658 lux
+22:35:47.719 > 🕐 Light Time Check: Current=1355.8min, ON=1080.0min, OFF=600.0min
+22:35:47.724 >    Time condition: 1
+22:35:47.724 >    💡 Light: HOLD - Within hysteresis band, keeping state (11658)
+22:35:47.729 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:47.735 >    CO2 ON when <= 1500 ppm
+22:35:47.735 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:47.745 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:47.752 >    Current CO2: 637 ppm
+22:35:47.752 >    Light State: ON, External fan: OFF
+22:35:47.757 >    🔍 CO2 Conditions Check:
+22:35:47.757 >       Light ON: ✅
+22:35:47.763 >       External Fan OFF: ✅
+22:35:47.763 >       CO2 Low (<= 1500): ✅
+22:35:47.768 >       Can Run CO2: ✅ YES
+22:35:47.768 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:48.429 > ⏰ Received timestamp: 1757950551
+22:35:48.429 > ⏰ Received time only hour: 22
+22:35:48.668 > Internal fan enabled
+22:35:48.668 > 🕐 Time Conversion Debug:
+22:35:48.668 >    ON: 16.00 → 16h 0m → 960.0 min
+22:35:48.674 >    OFF: 20.00 → 20h 0m → 1200.0 min
+22:35:48.679 > 🕐 Time Check: Current=1355.8min, ON=960.0min, OFF=1200.0min
+22:35:48.684 > 🌪️ External Fan Control Enabled
+22:35:48.684 >    External fan ON when >= 44.00°C, OFF when <= 45.00°C
+22:35:48.690 >    Current air temperature: 28.20°C, Current state: OFF
+22:35:48.695 >    🌡️ Temperature condition: LOW (28.20 <= 45.00) → should be OFF
+22:35:48.702 > 💡 Light Control Enabled
+22:35:48.707 >    Light ON: 18.00h, OFF: 10.00h
+22:35:48.707 >    Light ON when < 10000 lux, OFF when > 15000 lux
+22:35:48.712 >    Current hour: 22, Current light: 11658 lux
+22:35:48.718 > 🕐 Light Time Check: Current=1355.8min, ON=1080.0min, OFF=600.0min
+22:35:48.723 >    Time condition: 1
+22:35:48.723 >    💡 Light: HOLD - Within hysteresis band, keeping state (11658)
+22:35:48.730 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+22:35:48.735 >    CO2 ON when <= 1500 ppm
+22:35:48.735 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+22:35:48.745 >    CO2 Duration: 3s (เปิดครั้งละ 3 วินาที)
+22:35:48.752 >    Current CO2: 637 ppm
+22:35:48.752 >    Light State: ON, External fan: OFF
+22:35:48.757 >    🔍 CO2 Conditions Check:
+22:35:48.757 >       Light ON: ✅
+22:35:48.763 >       External Fan OFF: ✅
+22:35:48.763 >       CO2 Low (<= 1500): ✅
+22:35:48.768 >       Can Run CO2: ✅ YES
+22:35:48.768 > 🌱 CO2 Interval completed (10s) - Starting new cycle
+22:35:48.774 > ⏰ TIME CYCLE: Normal time cycle completed - starting new cycle
+22:35:48.786 > 📺 BeeNeXT: Optimized data sent - CO2:637.00, EC:1450.30, PH:5.20, Temp:28.3°C
