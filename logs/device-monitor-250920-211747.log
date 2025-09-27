@@ -1,0 +1,3561 @@
+21:17:47.970 > ESP-ROM:esp32s3-20210327
+21:17:47.978 > Build:Mar 27 2021
+21:17:47.978 > rst:0x1 (POWERON),boot:0x2b (SPI_FAST_FLASH_BOOT)
+21:17:47.984 > SPIWP:0xee
+21:17:47.984 > mode:DIO, clock div:1
+21:17:47.984 > load:0x3fce3808,len:0x44c
+21:17:47.990 > load:0x403c9700,len:0xbe4
+21:17:47.990 > load:0x403cc700,len:0x2a68
+21:17:47.990 > entry 0x403c98d4
+21:17:49.257 > 
+21:17:49.257 > 
+21:17:49.257 > =================================
+21:17:49.257 > ESP32-S3-DevKitC-1 Hydroponics System
+21:17:49.262 > with BeeNeXT Display Integration
+21:17:49.262 > =================================
+21:17:49.265 > [LCD] inited.
+21:17:49.851 > ..[WiFi] connected.IP : 10.1.72.75
+21:17:50.731 > [MQTT] connecting... (1)
+21:17:50.855 > .
+21:17:50.855 > ✅ WiFi Connected!
+21:17:50.855 > IP Address: 10.1.72.75
+21:17:51.144 > [MQTT] connected
+21:17:51.144 > [MQTT] subscribe...
+21:17:56.858 > Connecting to MQTT...
+21:17:57.289 > ✅ Connected to MQTT!
+21:17:57.290 > 📡 Subscribed to control topic: cabinets/cab_tok_001/control
+21:17:57.295 > 📡 Subscribed to: timesync2
+21:17:57.295 > 📺 Subscribed to BeeNeXT data topic: cabinets/cab_tok_001/data
+21:17:57.301 > 📺 BeeNeXT: Ready to send data after MQTT connection
+21:17:57.306 > 
+21:17:57.306 > 🚀 System Ready - Monitoring MQTT Control Commands
+21:17:57.579 > 🔍 DEBUG: Data received from Mega2560
+21:17:57.579 >    CO2: 670
+21:17:57.579 >    Air Temp: 25.00
+21:17:57.584 >    Air Humidity: 45.10
+21:17:57.584 >    Light: 10832
+21:17:57.584 >    EC: 1656.30
+21:17:57.590 >    PH: 4.20
+21:17:57.590 >    Water Temp: 23.60
+21:17:57.590 >    Water Level: 0
+21:17:57.590 >    Voltage: 0.00
+21:17:57.596 >    Current: 0.00
+21:17:57.596 >    Power: 0.00
+21:17:57.596 >    Flow1: 0.00
+21:17:57.596 >    Flow2: 0.00
+21:17:57.601 >    Flow3: 0.00
+21:17:57.601 > 🔍 DEBUG: Raw JSON from Mega2560:
+21:17:57.607 > {"msgType":"SENSOR_DATA","co2":670,"airTemp":25,"airHumidity":45.1,"light":10832,"ec":1656.3,"ph":4.2,"waterTemp":23.6}
+21:17:57.611 > 🔄 === POWER RECOVERY SYSTEM ===
+21:17:57.618 > 📊 Sensor data received - executing Power Recovery...
+21:17:57.623 > 🔍 DEBUG: Power Recovery - Loading settings from NVS...
+21:17:57.629 > 📂 Loading control settings from NVS...
+21:17:57.631 > 🧹 NVS cleanup completed
+21:17:57.645 > 📂 NVS Loaded Values:
+21:17:57.645 >    EC/PH Enabled: 1
+21:17:57.645 >    Time Cycle: 180s
+21:17:57.651 >    Target EC: 1600.00
+21:17:57.651 >    Target PH: 7.00
+21:17:57.651 >    Kof EC: 0.25
+21:17:57.651 >    Kof PH: 100.00
+21:17:57.656 >    PH Pump Type: ACID
+21:17:57.656 >    Last EC/PH Cycle: 0
+21:17:57.662 > 🔍 DEBUG: All Loaded Control Settings:
+21:17:57.662 >    Internal Fan: ON
+21:17:57.667 >    External Fan: OFF
+21:17:57.667 >    Light: ON
+21:17:57.667 >    CO2: ON
+21:17:57.667 >    Cooling: OFF
+21:17:57.672 >    Circulation: OFF
+21:17:57.672 >    Water Level Check: OFF
+21:17:57.672 > [  9696][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: cooling_off_temp NOT_FOUND
+21:17:57.683 > ✅ Control settings loaded from NVS successfully
+21:17:57.690 >    Last saved: 623169 ms ago
+21:17:57.690 > 
+21:17:57.690 > 🔄 === POWER RECOVERY - ENABLING ALL PREVIOUSLY ACTIVE CONTROLS ===
+21:17:57.695 > ✅ Internal Fan: ENABLED (ON: 8.00h, OFF: 17.00h)
+21:17:57.700 > ✅ Light: ENABLED (ON: 17.00h, OFF: 6.00h)
+21:17:57.706 > ✅ CO2: ENABLED (ON: 17.00h, OFF: 6.00h)
+21:17:57.706 > ✅ EC/PH: ENABLED (Target EC: 1600.00, Target PH: 7.00)
+21:17:57.712 > 🚀 All recovered controls will work immediately in executeControlLogic()
+21:17:57.723 > ===============================================
+21:17:57.723 > 
+21:17:57.723 > ⚡ IMMEDIATE EXECUTION: Sending commands to Mega immediately after recovery...
+21:17:57.734 > 🔄 Power Recovery: fanTimingSent reset to false
+21:17:57.734 > 🔍 DEBUG: fanTimingSent = false
+21:17:57.739 > 🔍 DEBUG: fanTimingSentTime = 0
+21:17:57.745 > 📊 Internal Fan Settings Loaded:
+21:17:57.745 >    Enabled: YES
+21:17:57.745 >    Time: 8.00h - 17.00h
+21:17:57.751 >    Delays: ON=30s, OFF=90s
+21:17:57.751 > 🌀 Internal Fan: Power Recovery - Fan is enabled
+21:17:57.756 >    ⏱️ Settings: ON=30s, OFF=90s
+21:17:57.762 >    ⏰ Time: 8.00h - 17.00h
+21:17:57.762 > ⏳ Waiting for Mega2560 to be ready...
+21:18:00.759 > 🌀 Internal Fan: Ultra-Precise Timing sent to Mega2560 (Attempt 1/3)
+21:18:00.763 >    Command: FAN_TIMING:K5,30,90
+21:18:02.609 > ✅ Internal Fan: Mega confirmed command received successfully!
+21:18:02.615 > ✅ Internal Fan: Command sent successfully to Mega
+21:18:02.615 >    🎯 Internal Fan should start cycling automatically
+21:18:02.621 > 🧪 EC/PH: Executing immediately after recovery...
+21:18:02.627 > 🧪 EC Pump STOP: Ultra-Precise Timing sent to Mega2560
+21:18:02.632 >    Command: PUMP_TIMING:EC,0
+21:18:02.632 > 🧪 PH Acid STOP: Ultra-Precise Timing sent to Mega2560
+21:18:02.638 >    Command: PUMP_TIMING:PH_ACID,0
+21:18:02.643 > ✅ All recovered commands sent to Mega immediately!
+21:18:02.649 > 🔍 DEBUG: Power Recovery - Settings loaded successfully!
+21:18:02.654 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+21:18:02.659 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+21:18:02.659 >    - Next EC cycle will start in 180 seconds from last cycle start
+21:18:02.671 >    - Time Cycle is independent of pump completion
+21:18:02.671 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+21:18:02.677 > ✅ Mega PH Pump completed: PH_PUMP_STOPPED:0,0,100.0,0
+21:18:02.681 > ⏰ PH Time Cycle Started - Pump completed, next cycle in 180 seconds
+21:18:02.688 >    - ESP32 will count 180 seconds before sending next PH command
+21:18:02.693 >    - Mega will handle pump timing when command received
+21:18:02.699 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+21:18:02.704 > ⏰ Received timestamp: 1758377879
+21:18:02.709 > ⏰ Received time only hour: 21
+21:18:02.709 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:18:02.724 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:02.725 >    CO2: 670.00 vs 670.00
+21:18:02.730 >    Light: 10832 vs 10832
+21:18:02.730 >    EC: 1656.30 vs 1656.30
+21:18:02.736 >    Voltage: 0.00 vs 0.00
+21:18:02.736 >    Flow1: 0.00 vs 0.00
+21:18:02.736 > 🔍 DEBUG: Source data in ESP32:
+21:18:02.741 >    voltage variable: 0.00
+21:18:02.741 >    current variable: 0.00
+21:18:02.747 >    power variable: 0.00
+21:18:02.747 >    flowRate1 variable: 0.00
+21:18:02.752 >    flowRate2 variable: 0.00
+21:18:02.752 >    flowRate3 variable: 0.00
+21:18:02.765 > 📺 BeeNeXT: Optimized data sent - CO2:670.00, EC:1656.30, PH:4.20, Temp:25.0°C
+21:18:02.776 > ⏰ Received timestamp: 1758377880
+21:18:02.776 > ⏰ Received time only hour: 21
+21:18:02.782 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:02.782 >    CO2: 670.00 vs 670.00
+21:18:02.788 >    Light: 10832 vs 10832
+21:18:02.788 >    EC: 1656.30 vs 1656.30
+21:18:02.793 >    Voltage: 0.00 vs 0.00
+21:18:02.793 >    Flow1: 0.00 vs 0.00
+21:18:02.793 > 🔍 DEBUG: Source data in ESP32:
+21:18:02.798 >    voltage variable: 0.00
+21:18:02.798 >    current variable: 0.00
+21:18:02.804 >    power variable: 0.00
+21:18:02.804 >    flowRate1 variable: 0.00
+21:18:02.810 >    flowRate2 variable: 0.00
+21:18:02.810 >    flowRate3 variable: 0.00
+21:18:02.815 > ⏰ Received timestamp: 1758377881
+21:18:02.815 > ⏰ Received time only hour: 21
+21:18:02.821 > ⏰ Received timestamp: 1758377882
+21:18:02.821 > ⏰ Received time only hour: 21
+21:18:02.830 > ⏰ Received timestamp: 1758377883
+21:18:02.830 > ⏰ Received time only hour: 21
+21:18:02.837 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:02.837 >    CO2: 670.00 vs 670.00
+21:18:02.841 >    Light: 10832 vs 10832
+21:18:02.841 >    EC: 1656.30 vs 1656.30
+21:18:02.847 >    Voltage: 0.00 vs 0.00
+21:18:02.847 >    Flow1: 0.00 vs 0.00
+21:18:02.847 > 🔍 DEBUG: Source data in ESP32:
+21:18:02.853 >    voltage variable: 0.00
+21:18:02.853 >    current variable: 0.00
+21:18:02.858 >    power variable: 0.00
+21:18:02.858 >    flowRate1 variable: 0.00
+21:18:02.864 >    flowRate2 variable: 0.00
+21:18:02.864 >    flowRate3 variable: 0.00
+21:18:02.879 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:02.879 >    CO2: 670.00 vs 670.00
+21:18:02.884 >    Light: 10832 vs 10832
+21:18:02.884 >    EC: 1656.30 vs 1656.30
+21:18:02.889 >    Voltage: 0.00 vs 0.00
+21:18:02.889 >    Flow1: 0.00 vs 0.00
+21:18:02.889 > 🔍 DEBUG: Source data in ESP32:
+21:18:02.894 >    voltage variable: 0.00
+21:18:02.894 >    current variable: 0.00
+21:18:02.900 >    power variable: 0.00
+21:18:02.900 >    flowRate1 variable: 0.00
+21:18:02.906 >    flowRate2 variable: 0.00
+21:18:02.906 >    flowRate3 variable: 0.00
+21:18:02.933 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:02.933 >    CO2: 670.00 vs 670.00
+21:18:02.939 >    Light: 10832 vs 10832
+21:18:02.939 >    EC: 1656.30 vs 1656.30
+21:18:02.945 >    Voltage: 0.00 vs 0.00
+21:18:02.945 >    Flow1: 0.00 vs 0.00
+21:18:02.945 > 🔍 DEBUG: Source data in ESP32:
+21:18:02.950 >    voltage variable: 0.00
+21:18:02.950 >    current variable: 0.00
+21:18:02.956 >    power variable: 0.00
+21:18:02.956 >    flowRate1 variable: 0.00
+21:18:02.961 >    flowRate2 variable: 0.00
+21:18:02.961 >    flowRate3 variable: 0.00
+21:18:02.983 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:02.983 >    CO2: 670.00 vs 670.00
+21:18:02.989 >    Light: 10832 vs 10832
+21:18:02.989 >    EC: 1656.30 vs 1656.30
+21:18:02.995 >    Voltage: 0.00 vs 0.00
+21:18:02.995 >    Flow1: 0.00 vs 0.00
+21:18:02.995 > 🔍 DEBUG: Source data in ESP32:
+21:18:03.000 >    voltage variable: 0.00
+21:18:03.000 >    current variable: 0.00
+21:18:03.005 >    power variable: 0.00
+21:18:03.005 >    flowRate1 variable: 0.00
+21:18:03.011 >    flowRate2 variable: 0.00
+21:18:03.011 >    flowRate3 variable: 0.00
+21:18:03.033 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:03.033 >    CO2: 670.00 vs 670.00
+21:18:03.038 >    Light: 10832 vs 10832
+21:18:03.038 >    EC: 1656.30 vs 1656.30
+21:18:03.044 >    Voltage: 0.00 vs 0.00
+21:18:03.044 >    Flow1: 0.00 vs 0.00
+21:18:03.044 > 🔍 DEBUG: Source data in ESP32:
+21:18:03.050 >    voltage variable: 0.00
+21:18:03.050 >    current variable: 0.00
+21:18:03.056 >    power variable: 0.00
+21:18:03.056 >    flowRate1 variable: 0.00
+21:18:03.061 >    flowRate2 variable: 0.00
+21:18:03.061 >    flowRate3 variable: 0.00
+21:18:03.083 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:03.084 >    CO2: 670.00 vs 670.00
+21:18:03.089 >    Light: 10832 vs 10832
+21:18:03.089 >    EC: 1656.30 vs 1656.30
+21:18:03.095 >    Voltage: 0.00 vs 0.00
+21:18:03.095 >    Flow1: 0.00 vs 0.00
+21:18:03.095 > 🔍 DEBUG: Source data in ESP32:
+21:18:03.100 >    voltage variable: 0.00
+21:18:03.100 >    current variable: 0.00
+21:18:03.106 >    power variable: 0.00
+21:18:03.106 >    flowRate1 variable: 0.00
+21:18:03.111 >    flowRate2 variable: 0.00
+21:18:03.111 >    flowRate3 variable: 0.00
+21:18:03.139 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:03.139 >    CO2: 670.00 vs 670.00
+21:18:03.145 >    Light: 10832 vs 10832
+21:18:03.145 >    EC: 1656.30 vs 1656.30
+21:18:03.151 >    Voltage: 0.00 vs 0.00
+21:18:03.151 >    Flow1: 0.00 vs 0.00
+21:18:03.151 > 🔍 DEBUG: Source data in ESP32:
+21:18:03.156 >    voltage variable: 0.00
+21:18:03.156 >    current variable: 0.00
+21:18:03.161 >    power variable: 0.00
+21:18:03.161 >    flowRate1 variable: 0.00
+21:18:03.167 >    flowRate2 variable: 0.00
+21:18:03.167 >    flowRate3 variable: 0.00
+21:18:03.190 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:03.191 >    CO2: 670.00 vs 670.00
+21:18:03.196 >    Light: 10832 vs 10832
+21:18:03.196 >    EC: 1656.30 vs 1656.30
+21:18:03.202 >    Voltage: 0.00 vs 0.00
+21:18:03.202 >    Flow1: 0.00 vs 0.00
+21:18:03.202 > 🔍 DEBUG: Source data in ESP32:
+21:18:03.208 >    voltage variable: 0.00
+21:18:03.208 >    current variable: 0.00
+21:18:03.213 >    power variable: 0.00
+21:18:03.213 >    flowRate1 variable: 0.00
+21:18:03.219 >    flowRate2 variable: 0.00
+21:18:03.219 >    flowRate3 variable: 0.00
+21:18:03.251 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:03.251 >    CO2: 670.00 vs 670.00
+21:18:03.256 >    Light: 10832 vs 10832
+21:18:03.256 >    EC: 1656.30 vs 1656.30
+21:18:03.262 >    Voltage: 0.00 vs 0.00
+21:18:03.262 >    Flow1: 0.00 vs 0.00
+21:18:03.262 > 🔍 DEBUG: Source data in ESP32:
+21:18:03.267 >    voltage variable: 0.00
+21:18:03.267 >    current variable: 0.00
+21:18:03.273 >    power variable: 0.00
+21:18:03.273 >    flowRate1 variable: 0.00
+21:18:03.278 >    flowRate2 variable: 0.00
+21:18:03.278 >    flowRate3 variable: 0.00
+21:18:03.303 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:03.303 >    CO2: 670.00 vs 670.00
+21:18:03.309 >    Light: 10832 vs 10832
+21:18:03.309 >    EC: 1656.30 vs 1656.30
+21:18:03.315 >    Voltage: 0.00 vs 0.00
+21:18:03.315 >    Flow1: 0.00 vs 0.00
+21:18:03.315 > 🔍 DEBUG: Source data in ESP32:
+21:18:03.320 >    voltage variable: 0.00
+21:18:03.320 >    current variable: 0.00
+21:18:03.326 >    power variable: 0.00
+21:18:03.326 >    flowRate1 variable: 0.00
+21:18:03.332 >    flowRate2 variable: 0.00
+21:18:03.332 >    flowRate3 variable: 0.00
+21:18:03.353 > ⏰ Received timestamp: 1758377884
+21:18:03.353 > ⏰ Received time only hour: 21
+21:18:03.359 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:03.359 >    CO2: 670.00 vs 670.00
+21:18:03.365 >    Light: 10832 vs 10832
+21:18:03.365 >    EC: 1656.30 vs 1656.30
+21:18:03.370 >    Voltage: 0.00 vs 0.00
+21:18:03.370 >    Flow1: 0.00 vs 0.00
+21:18:03.370 > 🔍 DEBUG: Source data in ESP32:
+21:18:03.376 >    voltage variable: 0.00
+21:18:03.376 >    current variable: 0.00
+21:18:03.381 >    power variable: 0.00
+21:18:03.381 >    flowRate1 variable: 0.00
+21:18:03.386 >    flowRate2 variable: 0.00
+21:18:03.386 >    flowRate3 variable: 0.00
+21:18:03.400 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:03.401 >    CO2: 670.00 vs 670.00
+21:18:03.406 >    Light: 10832 vs 10832
+21:18:03.406 >    EC: 1656.30 vs 1656.30
+21:18:03.411 >    Voltage: 0.00 vs 0.00
+21:18:03.411 >    Flow1: 0.00 vs 0.00
+21:18:03.411 > 🔍 DEBUG: Source data in ESP32:
+21:18:03.417 >    voltage variable: 0.00
+21:18:03.417 >    current variable: 0.00
+21:18:03.422 >    power variable: 0.00
+21:18:03.422 >    flowRate1 variable: 0.00
+21:18:03.428 >    flowRate2 variable: 0.00
+21:18:03.428 >    flowRate3 variable: 0.00
+21:18:03.455 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:03.457 >    CO2: 670.00 vs 670.00
+21:18:03.462 >    Light: 10832 vs 10832
+21:18:03.462 >    EC: 1656.30 vs 1656.30
+21:18:03.468 >    Voltage: 0.00 vs 0.00
+21:18:03.468 >    Flow1: 0.00 vs 0.00
+21:18:03.468 > 🔍 DEBUG: Source data in ESP32:
+21:18:03.473 >    voltage variable: 0.00
+21:18:03.473 >    current variable: 0.00
+21:18:03.478 >    power variable: 0.00
+21:18:03.478 >    flowRate1 variable: 0.00
+21:18:03.483 >    flowRate2 variable: 0.00
+21:18:03.483 >    flowRate3 variable: 0.00
+21:18:03.506 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:03.506 >    CO2: 670.00 vs 670.00
+21:18:03.512 >    Light: 10832 vs 10832
+21:18:03.512 >    EC: 1656.30 vs 1656.30
+21:18:03.517 >    Voltage: 0.00 vs 0.00
+21:18:03.517 >    Flow1: 0.00 vs 0.00
+21:18:03.517 > 🔍 DEBUG: Source data in ESP32:
+21:18:03.523 >    voltage variable: 0.00
+21:18:03.523 >    current variable: 0.00
+21:18:03.528 >    power variable: 0.00
+21:18:03.528 >    flowRate1 variable: 0.00
+21:18:03.534 >    flowRate2 variable: 0.00
+21:18:03.534 >    flowRate3 variable: 0.00
+21:18:03.647 > 🔍 DEBUG: Data received from Mega2560
+21:18:03.647 >    CO2: 670
+21:18:03.647 >    Air Temp: 25.00
+21:18:03.653 >    Air Humidity: 45.10
+21:18:03.653 >    Light: 10829
+21:18:03.653 >    EC: 1656.30
+21:18:03.658 >    PH: 4.20
+21:18:03.658 >    Water Temp: 23.70
+21:18:03.658 >    Water Level: 0
+21:18:03.658 >    Voltage: 0.00
+21:18:03.664 >    Current: 0.00
+21:18:03.664 >    Power: 0.00
+21:18:03.664 >    Flow1: 0.00
+21:18:03.664 >    Flow2: 0.00
+21:18:03.669 >    Flow3: 0.00
+21:18:03.669 > 🔍 DEBUG: Raw JSON from Mega2560:
+21:18:03.675 > {"msgType":"SENSOR_DATA","co2":670,"airTemp":25,"airHumidity":45.1,"light":10829,"ec":1656.3,"ph":4.2,"waterTemp":23.7}
+21:18:03.681 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:03.686 >    CO2: 670.00 vs 670.00
+21:18:03.692 >    Light: 10829 vs 10829
+21:18:03.692 >    EC: 1656.30 vs 1656.30
+21:18:03.692 >    Voltage: 0.00 vs 0.00
+21:18:03.697 >    Flow1: 0.00 vs 0.00
+21:18:03.697 > 🔍 DEBUG: Source data in ESP32:
+21:18:03.702 >    voltage variable: 0.00
+21:18:03.702 >    current variable: 0.00
+21:18:03.708 >    power variable: 0.00
+21:18:03.708 >    flowRate1 variable: 0.00
+21:18:03.708 >    flowRate2 variable: 0.00
+21:18:03.714 >    flowRate3 variable: 0.00
+21:18:03.714 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = false
+21:18:03.719 > 🔍 DEBUG: fanTimingSentTime = 0
+21:18:03.724 > 🌀 Internal Fan: Ultra-Precise Timing sent to Mega2560 (Power Recovery)
+21:18:03.730 >    Command: FAN_TIMING:K5,30,90
+21:18:03.735 >    ⏱️ Delay ON: 30s, Delay OFF: 90s
+21:18:03.736 > Internal fan enabled - Status: Command Sent
+21:18:03.741 > 🕐 Time Conversion Debug:
+21:18:03.741 >    ON: 8.00 → 8h 0m → 480.0 min
+21:18:03.746 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:18:03.752 > 🕐 Time Check: Current=1278.1min, ON=480.0min, OFF=1020.0min
+21:18:03.758 > 💡 Light Control Enabled
+21:18:03.758 >    Light ON: 17.00h, OFF: 6.00h
+21:18:03.758 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:18:03.763 >    Current hour: 21, Current light: 10829 lux
+21:18:03.769 > 🕐 Light Time Check: Current=1278.1min, ON=1020.0min, OFF=360.0min
+21:18:03.774 >    Time condition: 1
+21:18:03.774 >    💡 Light: HOLD - Within hysteresis band, keeping state (10829)
+21:18:03.786 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:18:03.786 >    CO2 ON when <= 1500 ppm
+21:18:03.792 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:18:03.797 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:18:03.803 >    Current CO2: 670 ppm
+21:18:03.808 >    Light State: ON, External fan: OFF
+21:18:03.808 >    🔍 CO2 Conditions Check:
+21:18:03.814 >       Light ON: ✅
+21:18:03.814 >       External Fan OFF: ✅
+21:18:03.819 >       CO2 Low (<= 1500): ✅
+21:18:03.819 >       Can Run CO2: ✅ YES
+21:18:03.819 > 🔄 RESET: CO2 cycle state reset for new command
+21:18:03.824 > 🌱 CO2 Cycle Debug:
+21:18:03.830 >    - Interval: 10s (10000ms)
+21:18:03.830 >    - Duration: 20s (20000ms)
+21:18:03.835 >    - Current Time: 15853ms
+21:18:03.835 >    - Cycle Active: NO
+21:18:03.835 >    - Waiting for Next: NO
+21:18:03.841 >    - CO2 State: ON
+21:18:03.841 > 🌱 CO2 Cycle Started - will run for 20 seconds
+21:18:03.846 > 🔌 Sent relay status command (10s interval): RELAY:10000001
+21:18:03.853 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=1 (CO2)
+21:18:03.858 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:03.864 >    CO2: 670.00 vs 670.00
+21:18:03.864 >    Light: 10829 vs 10829
+21:18:03.869 >    EC: 1656.30 vs 1656.30
+21:18:03.869 >    Voltage: 0.00 vs 0.00
+21:18:03.875 >    Flow1: 0.00 vs 0.00
+21:18:03.875 > 🔍 DEBUG: Source data in ESP32:
+21:18:03.880 >    voltage variable: 0.00
+21:18:03.880 >    current variable: 0.00
+21:18:03.880 >    power variable: 0.00
+21:18:03.886 >    flowRate1 variable: 0.00
+21:18:03.886 >    flowRate2 variable: 0.00
+21:18:03.890 >    flowRate3 variable: 0.00
+21:18:03.901 > ✅ Mega Internal Fan timing started
+21:18:03.902 >    🎯 Internal Fan will now cycle ON/OFF automatically
+21:18:03.912 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:03.912 >    CO2: 670.00 vs 670.00
+21:18:03.918 >    Light: 10829 vs 10829
+21:18:03.918 >    EC: 1656.30 vs 1656.30
+21:18:03.923 >    Voltage: 0.00 vs 0.00
+21:18:03.923 >    Flow1: 0.00 vs 0.00
+21:18:03.923 > 🔍 DEBUG: Source data in ESP32:
+21:18:03.928 >    voltage variable: 0.00
+21:18:03.928 >    current variable: 0.00
+21:18:03.934 >    power variable: 0.00
+21:18:03.934 >    flowRate1 variable: 0.00
+21:18:03.939 >    flowRate2 variable: 0.00
+21:18:03.939 >    flowRate3 variable: 0.00
+21:18:03.958 > ✅ Mega accepted relay command
+21:18:03.958 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:03.963 >    CO2: 670.00 vs 670.00
+21:18:03.963 >    Light: 10829 vs 10829
+21:18:03.969 >    EC: 1656.30 vs 1656.30
+21:18:03.969 >    Voltage: 0.00 vs 0.00
+21:18:03.969 >    Flow1: 0.00 vs 0.00
+21:18:03.974 > 🔍 DEBUG: Source data in ESP32:
+21:18:03.974 >    voltage variable: 0.00
+21:18:03.980 >    current variable: 0.00
+21:18:03.980 >    power variable: 0.00
+21:18:03.986 >    flowRate1 variable: 0.00
+21:18:03.986 >    flowRate2 variable: 0.00
+21:18:03.988 >    flowRate3 variable: 0.00
+21:18:03.995 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:18:04.006 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:04.006 >    CO2: 670.00 vs 670.00
+21:18:04.012 >    Light: 10829 vs 10829
+21:18:04.012 >    EC: 1656.30 vs 1656.30
+21:18:04.018 >    Voltage: 0.00 vs 0.00
+21:18:04.018 >    Flow1: 0.00 vs 0.00
+21:18:04.018 > 🔍 DEBUG: Source data in ESP32:
+21:18:04.022 >    voltage variable: 0.00
+21:18:04.022 >    current variable: 0.00
+21:18:04.029 >    power variable: 0.00
+21:18:04.029 >    flowRate1 variable: 0.00
+21:18:04.035 >    flowRate2 variable: 0.00
+21:18:04.035 >    flowRate3 variable: 0.00
+21:18:04.059 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:04.059 >    CO2: 670.00 vs 670.00
+21:18:04.064 >    Light: 10829 vs 10829
+21:18:04.064 >    EC: 1656.30 vs 1656.30
+21:18:04.070 >    Voltage: 0.00 vs 0.00
+21:18:04.070 >    Flow1: 0.00 vs 0.00
+21:18:04.070 > 🔍 DEBUG: Source data in ESP32:
+21:18:04.075 >    voltage variable: 0.00
+21:18:04.075 >    current variable: 0.00
+21:18:04.081 >    power variable: 0.00
+21:18:04.081 >    flowRate1 variable: 0.00
+21:18:04.087 >    flowRate2 variable: 0.00
+21:18:04.087 >    flowRate3 variable: 0.00
+21:18:04.106 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:04.106 >    CO2: 670.00 vs 670.00
+21:18:04.111 >    Light: 10829 vs 10829
+21:18:04.111 >    EC: 1656.30 vs 1656.30
+21:18:04.117 >    Voltage: 0.00 vs 0.00
+21:18:04.117 >    Flow1: 0.00 vs 0.00
+21:18:04.117 > 🔍 DEBUG: Source data in ESP32:
+21:18:04.123 >    voltage variable: 0.00
+21:18:04.123 >    current variable: 0.00
+21:18:04.128 >    power variable: 0.00
+21:18:04.128 >    flowRate1 variable: 0.00
+21:18:04.134 >    flowRate2 variable: 0.00
+21:18:04.134 >    flowRate3 variable: 0.00
+21:18:04.157 > ⏰ Received timestamp: 1758377885
+21:18:04.157 > ⏰ Received time only hour: 21
+21:18:04.162 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:04.162 >    CO2: 670.00 vs 670.00
+21:18:04.168 >    Light: 10829 vs 10829
+21:18:04.168 >    EC: 1656.30 vs 1656.30
+21:18:04.174 >    Voltage: 0.00 vs 0.00
+21:18:04.174 >    Flow1: 0.00 vs 0.00
+21:18:04.174 > 🔍 DEBUG: Source data in ESP32:
+21:18:04.179 >    voltage variable: 0.00
+21:18:04.179 >    current variable: 0.00
+21:18:04.185 >    power variable: 0.00
+21:18:04.185 >    flowRate1 variable: 0.00
+21:18:04.190 >    flowRate2 variable: 0.00
+21:18:04.190 >    flowRate3 variable: 0.00
+21:18:04.209 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:04.209 >    CO2: 670.00 vs 670.00
+21:18:04.215 >    Light: 10829 vs 10829
+21:18:04.215 >    EC: 1656.30 vs 1656.30
+21:18:04.221 >    Voltage: 0.00 vs 0.00
+21:18:04.221 >    Flow1: 0.00 vs 0.00
+21:18:04.221 > 🔍 DEBUG: Source data in ESP32:
+21:18:04.226 >    voltage variable: 0.00
+21:18:04.226 >    current variable: 0.00
+21:18:04.232 >    power variable: 0.00
+21:18:04.232 >    flowRate1 variable: 0.00
+21:18:04.237 >    flowRate2 variable: 0.00
+21:18:04.237 >    flowRate3 variable: 0.00
+21:18:04.259 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:04.260 >    CO2: 670.00 vs 670.00
+21:18:04.265 >    Light: 10829 vs 10829
+21:18:04.265 >    EC: 1656.30 vs 1656.30
+21:18:04.271 >    Voltage: 0.00 vs 0.00
+21:18:04.271 >    Flow1: 0.00 vs 0.00
+21:18:04.271 > 🔍 DEBUG: Source data in ESP32:
+21:18:04.276 >    voltage variable: 0.00
+21:18:04.276 >    current variable: 0.00
+21:18:04.282 >    power variable: 0.00
+21:18:04.282 >    flowRate1 variable: 0.00
+21:18:04.287 >    flowRate2 variable: 0.00
+21:18:04.287 >    flowRate3 variable: 0.00
+21:18:04.309 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:04.309 >    CO2: 670.00 vs 670.00
+21:18:04.315 >    Light: 10829 vs 10829
+21:18:04.315 >    EC: 1656.30 vs 1656.30
+21:18:04.321 >    Voltage: 0.00 vs 0.00
+21:18:04.321 >    Flow1: 0.00 vs 0.00
+21:18:04.321 > 🔍 DEBUG: Source data in ESP32:
+21:18:04.326 >    voltage variable: 0.00
+21:18:04.326 >    current variable: 0.00
+21:18:04.331 >    power variable: 0.00
+21:18:04.331 >    flowRate1 variable: 0.00
+21:18:04.337 >    flowRate2 variable: 0.00
+21:18:04.337 >    flowRate3 variable: 0.00
+21:18:04.366 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:04.366 >    CO2: 670.00 vs 670.00
+21:18:04.371 >    Light: 10829 vs 10829
+21:18:04.371 >    EC: 1656.30 vs 1656.30
+21:18:04.377 >    Voltage: 0.00 vs 0.00
+21:18:04.377 >    Flow1: 0.00 vs 0.00
+21:18:04.377 > 🔍 DEBUG: Source data in ESP32:
+21:18:04.383 >    voltage variable: 0.00
+21:18:04.383 >    current variable: 0.00
+21:18:04.388 >    power variable: 0.00
+21:18:04.388 >    flowRate1 variable: 0.00
+21:18:04.394 >    flowRate2 variable: 0.00
+21:18:04.394 >    flowRate3 variable: 0.00
+21:18:04.422 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:04.422 >    CO2: 670.00 vs 670.00
+21:18:04.428 >    Light: 10829 vs 10829
+21:18:04.428 >    EC: 1656.30 vs 1656.30
+21:18:04.434 >    Voltage: 0.00 vs 0.00
+21:18:04.434 >    Flow1: 0.00 vs 0.00
+21:18:04.434 > 🔍 DEBUG: Source data in ESP32:
+21:18:04.439 >    voltage variable: 0.00
+21:18:04.439 >    current variable: 0.00
+21:18:04.445 >    power variable: 0.00
+21:18:04.445 >    flowRate1 variable: 0.00
+21:18:04.450 >    flowRate2 variable: 0.00
+21:18:04.450 >    flowRate3 variable: 0.00
+21:18:04.479 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:04.480 >    CO2: 670.00 vs 670.00
+21:18:04.485 >    Light: 10829 vs 10829
+21:18:04.485 >    EC: 1656.30 vs 1656.30
+21:18:04.490 >    Voltage: 0.00 vs 0.00
+21:18:04.490 >    Flow1: 0.00 vs 0.00
+21:18:04.490 > 🔍 DEBUG: Source data in ESP32:
+21:18:04.496 >    voltage variable: 0.00
+21:18:04.496 >    current variable: 0.00
+21:18:04.501 >    power variable: 0.00
+21:18:04.501 >    flowRate1 variable: 0.00
+21:18:04.508 >    flowRate2 variable: 0.00
+21:18:04.508 >    flowRate3 variable: 0.00
+21:18:04.529 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:04.529 >    CO2: 670.00 vs 670.00
+21:18:04.535 >    Light: 10829 vs 10829
+21:18:04.535 >    EC: 1656.30 vs 1656.30
+21:18:04.541 >    Voltage: 0.00 vs 0.00
+21:18:04.541 >    Flow1: 0.00 vs 0.00
+21:18:04.541 > 🔍 DEBUG: Source data in ESP32:
+21:18:04.546 >    voltage variable: 0.00
+21:18:04.546 >    current variable: 0.00
+21:18:04.551 >    power variable: 0.00
+21:18:04.551 >    flowRate1 variable: 0.00
+21:18:04.557 >    flowRate2 variable: 0.00
+21:18:04.557 >    flowRate3 variable: 0.00
+21:18:04.581 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:04.581 >    CO2: 670.00 vs 670.00
+21:18:04.587 >    Light: 10829 vs 10829
+21:18:04.587 >    EC: 1656.30 vs 1656.30
+21:18:04.591 >    Voltage: 0.00 vs 0.00
+21:18:04.591 >    Flow1: 0.00 vs 0.00
+21:18:04.591 > 🔍 DEBUG: Source data in ESP32:
+21:18:04.597 >    voltage variable: 0.00
+21:18:04.597 >    current variable: 0.00
+21:18:04.603 >    power variable: 0.00
+21:18:04.603 >    flowRate1 variable: 0.00
+21:18:04.608 >    flowRate2 variable: 0.00
+21:18:04.608 >    flowRate3 variable: 0.00
+21:18:04.630 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:04.632 >    CO2: 670.00 vs 670.00
+21:18:04.637 >    Light: 10829 vs 10829
+21:18:04.637 >    EC: 1656.30 vs 1656.30
+21:18:04.642 >    Voltage: 0.00 vs 0.00
+21:18:04.642 >    Flow1: 0.00 vs 0.00
+21:18:04.642 > 🔍 DEBUG: Source data in ESP32:
+21:18:04.648 >    voltage variable: 0.00
+21:18:04.648 >    current variable: 0.00
+21:18:04.653 >    power variable: 0.00
+21:18:04.653 >    flowRate1 variable: 0.00
+21:18:04.659 >    flowRate2 variable: 0.00
+21:18:04.659 >    flowRate3 variable: 0.00
+21:18:04.684 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:04.685 >    CO2: 670.00 vs 670.00
+21:18:04.690 >    Light: 10829 vs 10829
+21:18:04.690 >    EC: 1656.30 vs 1656.30
+21:18:04.696 >    Voltage: 0.00 vs 0.00
+21:18:04.696 >    Flow1: 0.00 vs 0.00
+21:18:04.696 > 🔍 DEBUG: Source data in ESP32:
+21:18:04.702 >    voltage variable: 0.00
+21:18:04.702 >    current variable: 0.00
+21:18:04.707 >    power variable: 0.00
+21:18:04.707 >    flowRate1 variable: 0.00
+21:18:04.713 >    flowRate2 variable: 0.00
+21:18:04.713 >    flowRate3 variable: 0.00
+21:18:04.725 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+21:18:04.725 > 🔍 DEBUG: fanTimingSentTime = 0
+21:18:04.731 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+21:18:04.736 > Internal fan enabled - Status: Command Sent
+21:18:04.741 > 🕐 Time Conversion Debug:
+21:18:04.741 >    ON: 8.00 → 8h 0m → 480.0 min
+21:18:04.747 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:18:04.747 > 🕐 Time Check: Current=1278.1min, ON=480.0min, OFF=1020.0min
+21:18:04.752 > 💡 Light Control Enabled
+21:18:04.758 >    Light ON: 17.00h, OFF: 6.00h
+21:18:04.758 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:18:04.764 >    Current hour: 21, Current light: 10829 lux
+21:18:04.769 > 🕐 Light Time Check: Current=1278.1min, ON=1020.0min, OFF=360.0min
+21:18:04.775 >    Time condition: 1
+21:18:04.775 >    💡 Light: HOLD - Within hysteresis band, keeping state (10829)
+21:18:04.780 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:18:04.786 >    CO2 ON when <= 1500 ppm
+21:18:04.791 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:18:04.797 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:18:04.802 >    Current CO2: 670 ppm
+21:18:04.808 >    Light State: ON, External fan: OFF
+21:18:04.808 >    🔍 CO2 Conditions Check:
+21:18:04.814 >       Light ON: ✅
+21:18:04.814 >       External Fan OFF: ✅
+21:18:04.814 >       CO2 Low (<= 1500): ✅
+21:18:04.819 >       Can Run CO2: ✅ YES
+21:18:04.826 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:04.826 >    CO2: 670.00 vs 670.00
+21:18:04.831 >    Light: 10829 vs 10829
+21:18:04.831 >    EC: 1656.30 vs 1656.30
+21:18:04.837 >    Voltage: 0.00 vs 0.00
+21:18:04.837 >    Flow1: 0.00 vs 0.00
+21:18:04.837 > 🔍 DEBUG: Source data in ESP32:
+21:18:04.843 >    voltage variable: 0.00
+21:18:04.843 >    current variable: 0.00
+21:18:04.848 >    power variable: 0.00
+21:18:04.848 >    flowRate1 variable: 0.00
+21:18:04.854 >    flowRate2 variable: 0.00
+21:18:04.854 >    flowRate3 variable: 0.00
+21:18:04.876 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:04.876 >    CO2: 670.00 vs 670.00
+21:18:04.882 >    Light: 10829 vs 10829
+21:18:04.882 >    EC: 1656.30 vs 1656.30
+21:18:04.887 >    Voltage: 0.00 vs 0.00
+21:18:04.887 >    Flow1: 0.00 vs 0.00
+21:18:04.887 > 🔍 DEBUG: Source data in ESP32:
+21:18:04.893 >    voltage variable: 0.00
+21:18:04.893 >    current variable: 0.00
+21:18:04.898 >    power variable: 0.00
+21:18:04.898 >    flowRate1 variable: 0.00
+21:18:04.904 >    flowRate2 variable: 0.00
+21:18:04.904 >    flowRate3 variable: 0.00
+21:18:04.929 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:04.929 >    CO2: 670.00 vs 670.00
+21:18:04.935 >    Light: 10829 vs 10829
+21:18:04.935 >    EC: 1656.30 vs 1656.30
+21:18:04.941 >    Voltage: 0.00 vs 0.00
+21:18:04.941 >    Flow1: 0.00 vs 0.00
+21:18:04.941 > 🔍 DEBUG: Source data in ESP32:
+21:18:04.946 >    voltage variable: 0.00
+21:18:04.946 >    current variable: 0.00
+21:18:04.951 >    power variable: 0.00
+21:18:04.951 >    flowRate1 variable: 0.00
+21:18:04.957 >    flowRate2 variable: 0.00
+21:18:04.957 >    flowRate3 variable: 0.00
+21:18:04.972 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:18:04.972 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:04.979 >    CO2: 670.00 vs 670.00
+21:18:04.979 >    Light: 10829 vs 10829
+21:18:04.983 >    EC: 1656.30 vs 1656.30
+21:18:04.983 >    Voltage: 0.00 vs 0.00
+21:18:04.989 >    Flow1: 0.00 vs 0.00
+21:18:04.989 > 🔍 DEBUG: Source data in ESP32:
+21:18:04.995 >    voltage variable: 0.00
+21:18:04.995 >    current variable: 0.00
+21:18:04.995 >    power variable: 0.00
+21:18:05.001 >    flowRate1 variable: 0.00
+21:18:05.001 >    flowRate2 variable: 0.00
+21:18:05.006 >    flowRate3 variable: 0.00
+21:18:05.027 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:05.027 >    CO2: 670.00 vs 670.00
+21:18:05.033 >    Light: 10829 vs 10829
+21:18:05.033 >    EC: 1656.30 vs 1656.30
+21:18:05.038 >    Voltage: 0.00 vs 0.00
+21:18:05.038 >    Flow1: 0.00 vs 0.00
+21:18:05.038 > 🔍 DEBUG: Source data in ESP32:
+21:18:05.044 >    voltage variable: 0.00
+21:18:05.044 >    current variable: 0.00
+21:18:05.049 >    power variable: 0.00
+21:18:05.049 >    flowRate1 variable: 0.00
+21:18:05.055 >    flowRate2 variable: 0.00
+21:18:05.055 >    flowRate3 variable: 0.00
+21:18:05.077 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:05.077 >    CO2: 670.00 vs 670.00
+21:18:05.082 >    Light: 10829 vs 10829
+21:18:05.082 >    EC: 1656.30 vs 1656.30
+21:18:05.089 >    Voltage: 0.00 vs 0.00
+21:18:05.089 >    Flow1: 0.00 vs 0.00
+21:18:05.089 > 🔍 DEBUG: Source data in ESP32:
+21:18:05.094 >    voltage variable: 0.00
+21:18:05.094 >    current variable: 0.00
+21:18:05.100 >    power variable: 0.00
+21:18:05.100 >    flowRate1 variable: 0.00
+21:18:05.105 >    flowRate2 variable: 0.00
+21:18:05.105 >    flowRate3 variable: 0.00
+21:18:05.127 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:05.127 >    CO2: 670.00 vs 670.00
+21:18:05.133 >    Light: 10829 vs 10829
+21:18:05.133 >    EC: 1656.30 vs 1656.30
+21:18:05.138 >    Voltage: 0.00 vs 0.00
+21:18:05.138 >    Flow1: 0.00 vs 0.00
+21:18:05.138 > 🔍 DEBUG: Source data in ESP32:
+21:18:05.143 >    voltage variable: 0.00
+21:18:05.143 >    current variable: 0.00
+21:18:05.150 >    power variable: 0.00
+21:18:05.150 >    flowRate1 variable: 0.00
+21:18:05.155 >    flowRate2 variable: 0.00
+21:18:05.155 >    flowRate3 variable: 0.00
+21:18:05.188 > ⏰ Received timestamp: 1758377886
+21:18:05.188 > ⏰ Received time only hour: 21
+21:18:05.194 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:05.194 >    CO2: 670.00 vs 670.00
+21:18:05.199 >    Light: 10829 vs 10829
+21:18:05.199 >    EC: 1656.30 vs 1656.30
+21:18:05.205 >    Voltage: 0.00 vs 0.00
+21:18:05.205 >    Flow1: 0.00 vs 0.00
+21:18:05.205 > 🔍 DEBUG: Source data in ESP32:
+21:18:05.210 >    voltage variable: 0.00
+21:18:05.210 >    current variable: 0.00
+21:18:05.216 >    power variable: 0.00
+21:18:05.216 >    flowRate1 variable: 0.00
+21:18:05.221 >    flowRate2 variable: 0.00
+21:18:05.221 >    flowRate3 variable: 0.00
+21:18:05.244 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:05.244 >    CO2: 670.00 vs 670.00
+21:18:05.250 >    Light: 10829 vs 10829
+21:18:05.250 >    EC: 1656.30 vs 1656.30
+21:18:05.256 >    Voltage: 0.00 vs 0.00
+21:18:05.256 >    Flow1: 0.00 vs 0.00
+21:18:05.256 > 🔍 DEBUG: Source data in ESP32:
+21:18:05.262 >    voltage variable: 0.00
+21:18:05.262 >    current variable: 0.00
+21:18:05.267 >    power variable: 0.00
+21:18:05.267 >    flowRate1 variable: 0.00
+21:18:05.273 >    flowRate2 variable: 0.00
+21:18:05.273 >    flowRate3 variable: 0.00
+21:18:05.299 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:05.300 >    CO2: 670.00 vs 670.00
+21:18:05.305 >    Light: 10829 vs 10829
+21:18:05.305 >    EC: 1656.30 vs 1656.30
+21:18:05.311 >    Voltage: 0.00 vs 0.00
+21:18:05.311 >    Flow1: 0.00 vs 0.00
+21:18:05.311 > 🔍 DEBUG: Source data in ESP32:
+21:18:05.316 >    voltage variable: 0.00
+21:18:05.316 >    current variable: 0.00
+21:18:05.321 >    power variable: 0.00
+21:18:05.321 >    flowRate1 variable: 0.00
+21:18:05.328 >    flowRate2 variable: 0.00
+21:18:05.328 >    flowRate3 variable: 0.00
+21:18:05.350 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:05.350 >    CO2: 670.00 vs 670.00
+21:18:05.356 >    Light: 10829 vs 10829
+21:18:05.356 >    EC: 1656.30 vs 1656.30
+21:18:05.361 >    Voltage: 0.00 vs 0.00
+21:18:05.361 >    Flow1: 0.00 vs 0.00
+21:18:05.361 > 🔍 DEBUG: Source data in ESP32:
+21:18:05.367 >    voltage variable: 0.00
+21:18:05.367 >    current variable: 0.00
+21:18:05.372 >    power variable: 0.00
+21:18:05.372 >    flowRate1 variable: 0.00
+21:18:05.377 >    flowRate2 variable: 0.00
+21:18:05.377 >    flowRate3 variable: 0.00
+21:18:05.396 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:05.397 >    CO2: 670.00 vs 670.00
+21:18:05.402 >    Light: 10829 vs 10829
+21:18:05.402 >    EC: 1656.30 vs 1656.30
+21:18:05.407 >    Voltage: 0.00 vs 0.00
+21:18:05.407 >    Flow1: 0.00 vs 0.00
+21:18:05.407 > 🔍 DEBUG: Source data in ESP32:
+21:18:05.413 >    voltage variable: 0.00
+21:18:05.413 >    current variable: 0.00
+21:18:05.418 >    power variable: 0.00
+21:18:05.418 >    flowRate1 variable: 0.00
+21:18:05.424 >    flowRate2 variable: 0.00
+21:18:05.424 >    flowRate3 variable: 0.00
+21:18:05.447 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:05.448 >    CO2: 670.00 vs 670.00
+21:18:05.453 >    Light: 10829 vs 10829
+21:18:05.453 >    EC: 1656.30 vs 1656.30
+21:18:05.459 >    Voltage: 0.00 vs 0.00
+21:18:05.459 >    Flow1: 0.00 vs 0.00
+21:18:05.459 > 🔍 DEBUG: Source data in ESP32:
+21:18:05.464 >    voltage variable: 0.00
+21:18:05.464 >    current variable: 0.00
+21:18:05.470 >    power variable: 0.00
+21:18:05.470 >    flowRate1 variable: 0.00
+21:18:05.475 >    flowRate2 variable: 0.00
+21:18:05.475 >    flowRate3 variable: 0.00
+21:18:05.497 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:05.498 >    CO2: 670.00 vs 670.00
+21:18:05.503 >    Light: 10829 vs 10829
+21:18:05.503 >    EC: 1656.30 vs 1656.30
+21:18:05.508 >    Voltage: 0.00 vs 0.00
+21:18:05.508 >    Flow1: 0.00 vs 0.00
+21:18:05.508 > 🔍 DEBUG: Source data in ESP32:
+21:18:05.514 >    voltage variable: 0.00
+21:18:05.514 >    current variable: 0.00
+21:18:05.520 >    power variable: 0.00
+21:18:05.520 >    flowRate1 variable: 0.00
+21:18:05.525 >    flowRate2 variable: 0.00
+21:18:05.525 >    flowRate3 variable: 0.00
+21:18:05.547 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:05.547 >    CO2: 670.00 vs 670.00
+21:18:05.553 >    Light: 10829 vs 10829
+21:18:05.553 >    EC: 1656.30 vs 1656.30
+21:18:05.559 >    Voltage: 0.00 vs 0.00
+21:18:05.559 >    Flow1: 0.00 vs 0.00
+21:18:05.559 > 🔍 DEBUG: Source data in ESP32:
+21:18:05.564 >    voltage variable: 0.00
+21:18:05.564 >    current variable: 0.00
+21:18:05.570 >    power variable: 0.00
+21:18:05.570 >    flowRate1 variable: 0.00
+21:18:05.575 >    flowRate2 variable: 0.00
+21:18:05.575 >    flowRate3 variable: 0.00
+21:18:05.597 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:05.597 >    CO2: 670.00 vs 670.00
+21:18:05.603 >    Light: 10829 vs 10829
+21:18:05.603 >    EC: 1656.30 vs 1656.30
+21:18:05.608 >    Voltage: 0.00 vs 0.00
+21:18:05.608 >    Flow1: 0.00 vs 0.00
+21:18:05.608 > 🔍 DEBUG: Source data in ESP32:
+21:18:05.613 >    voltage variable: 0.00
+21:18:05.613 >    current variable: 0.00
+21:18:05.619 >    power variable: 0.00
+21:18:05.619 >    flowRate1 variable: 0.00
+21:18:05.625 >    flowRate2 variable: 0.00
+21:18:05.625 >    flowRate3 variable: 0.00
+21:18:05.643 > 🔍 DEBUG: Data received from Mega2560
+21:18:05.643 >    CO2: 669
+21:18:05.643 >    Air Temp: 25.00
+21:18:05.649 >    Air Humidity: 45.20
+21:18:05.649 >    Light: 10829
+21:18:05.649 >    EC: 1656.30
+21:18:05.654 >    PH: 4.20
+21:18:05.654 >    Water Temp: 23.70
+21:18:05.654 >    Water Level: 0
+21:18:05.654 >    Voltage: 0.00
+21:18:05.659 >    Current: 0.00
+21:18:05.659 >    Power: 0.00
+21:18:05.659 >    Flow1: 0.00
+21:18:05.659 >    Flow2: 0.00
+21:18:05.665 >    Flow3: 0.00
+21:18:05.665 > 🔍 DEBUG: Raw JSON from Mega2560:
+21:18:05.670 > {"msgType":"SENSOR_DATA","co2":669,"airTemp":25,"airHumidity":45.2,"light":10829,"ec":1656.3,"ph":4.2,"waterTemp":23.7}
+21:18:05.676 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:05.681 >    CO2: 669.00 vs 669.00
+21:18:05.687 >    Light: 10829 vs 10829
+21:18:05.687 >    EC: 1656.30 vs 1656.30
+21:18:05.687 >    Voltage: 0.00 vs 0.00
+21:18:05.693 >    Flow1: 0.00 vs 0.00
+21:18:05.693 > 🔍 DEBUG: Source data in ESP32:
+21:18:05.698 >    voltage variable: 0.00
+21:18:05.698 >    current variable: 0.00
+21:18:05.704 >    power variable: 0.00
+21:18:05.704 >    flowRate1 variable: 0.00
+21:18:05.704 >    flowRate2 variable: 0.00
+21:18:05.709 >    flowRate3 variable: 0.00
+21:18:05.722 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:05.722 >    CO2: 669.00 vs 669.00
+21:18:05.728 >    Light: 10829 vs 10829
+21:18:05.728 >    EC: 1656.30 vs 1656.30
+21:18:05.734 >    Voltage: 0.00 vs 0.00
+21:18:05.734 >    Flow1: 0.00 vs 0.00
+21:18:05.734 > 🔍 DEBUG: Source data in ESP32:
+21:18:05.739 >    voltage variable: 0.00
+21:18:05.739 >    current variable: 0.00
+21:18:05.744 >    power variable: 0.00
+21:18:05.744 >    flowRate1 variable: 0.00
+21:18:05.751 >    flowRate2 variable: 0.00
+21:18:05.751 >    flowRate3 variable: 0.00
+21:18:05.760 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+21:18:05.760 > 🔍 DEBUG: fanTimingSentTime = 0
+21:18:05.766 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+21:18:05.771 > Internal fan enabled - Status: Command Sent
+21:18:05.777 > 🕐 Time Conversion Debug:
+21:18:05.777 >    ON: 8.00 → 8h 0m → 480.0 min
+21:18:05.783 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:18:05.783 > 🕐 Time Check: Current=1278.1min, ON=480.0min, OFF=1020.0min
+21:18:05.788 > 💡 Light Control Enabled
+21:18:05.794 >    Light ON: 17.00h, OFF: 6.00h
+21:18:05.794 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:18:05.799 >    Current hour: 21, Current light: 10829 lux
+21:18:05.805 > 🕐 Light Time Check: Current=1278.1min, ON=1020.0min, OFF=360.0min
+21:18:05.811 >    Time condition: 1
+21:18:05.811 >    💡 Light: HOLD - Within hysteresis band, keeping state (10829)
+21:18:05.816 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:18:05.821 >    CO2 ON when <= 1500 ppm
+21:18:05.827 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:18:05.833 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:18:05.838 >    Current CO2: 669 ppm
+21:18:05.844 >    Light State: ON, External fan: OFF
+21:18:05.844 >    🔍 CO2 Conditions Check:
+21:18:05.849 >       Light ON: ✅
+21:18:05.849 >       External Fan OFF: ✅
+21:18:05.849 >       CO2 Low (<= 1500): ✅
+21:18:05.854 >       Can Run CO2: ✅ YES
+21:18:05.859 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:05.860 >    CO2: 669.00 vs 669.00
+21:18:05.866 >    Light: 10829 vs 10829
+21:18:05.866 >    EC: 1656.30 vs 1656.30
+21:18:05.871 >    Voltage: 0.00 vs 0.00
+21:18:05.871 >    Flow1: 0.00 vs 0.00
+21:18:05.871 > 🔍 DEBUG: Source data in ESP32:
+21:18:05.877 >    voltage variable: 0.00
+21:18:05.877 >    current variable: 0.00
+21:18:05.882 >    power variable: 0.00
+21:18:05.882 >    flowRate1 variable: 0.00
+21:18:05.888 >    flowRate2 variable: 0.00
+21:18:05.888 >    flowRate3 variable: 0.00
+21:18:05.913 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:05.913 >    CO2: 669.00 vs 669.00
+21:18:05.919 >    Light: 10829 vs 10829
+21:18:05.919 >    EC: 1656.30 vs 1656.30
+21:18:05.923 >    Voltage: 0.00 vs 0.00
+21:18:05.923 >    Flow1: 0.00 vs 0.00
+21:18:05.923 > 🔍 DEBUG: Source data in ESP32:
+21:18:05.930 >    voltage variable: 0.00
+21:18:05.930 >    current variable: 0.00
+21:18:05.935 >    power variable: 0.00
+21:18:05.935 >    flowRate1 variable: 0.00
+21:18:05.941 >    flowRate2 variable: 0.00
+21:18:05.941 >    flowRate3 variable: 0.00
+21:18:05.970 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:18:05.970 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:05.976 >    CO2: 669.00 vs 669.00
+21:18:05.976 >    Light: 10829 vs 10829
+21:18:05.982 >    EC: 1656.30 vs 1656.30
+21:18:05.982 >    Voltage: 0.00 vs 0.00
+21:18:05.987 >    Flow1: 0.00 vs 0.00
+21:18:05.987 > 🔍 DEBUG: Source data in ESP32:
+21:18:05.992 >    voltage variable: 0.00
+21:18:05.992 >    current variable: 0.00
+21:18:05.992 >    power variable: 0.00
+21:18:05.998 >    flowRate1 variable: 0.00
+21:18:05.998 >    flowRate2 variable: 0.00
+21:18:06.002 >    flowRate3 variable: 0.00
+21:18:06.021 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:06.021 >    CO2: 669.00 vs 669.00
+21:18:06.027 >    Light: 10829 vs 10829
+21:18:06.027 >    EC: 1656.30 vs 1656.30
+21:18:06.033 >    Voltage: 0.00 vs 0.00
+21:18:06.033 >    Flow1: 0.00 vs 0.00
+21:18:06.033 > 🔍 DEBUG: Source data in ESP32:
+21:18:06.038 >    voltage variable: 0.00
+21:18:06.038 >    current variable: 0.00
+21:18:06.044 >    power variable: 0.00
+21:18:06.044 >    flowRate1 variable: 0.00
+21:18:06.049 >    flowRate2 variable: 0.00
+21:18:06.049 >    flowRate3 variable: 0.00
+21:18:06.073 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:06.073 >    CO2: 669.00 vs 669.00
+21:18:06.078 >    Light: 10829 vs 10829
+21:18:06.078 >    EC: 1656.30 vs 1656.30
+21:18:06.084 >    Voltage: 0.00 vs 0.00
+21:18:06.084 >    Flow1: 0.00 vs 0.00
+21:18:06.084 > 🔍 DEBUG: Source data in ESP32:
+21:18:06.089 >    voltage variable: 0.00
+21:18:06.089 >    current variable: 0.00
+21:18:06.095 >    power variable: 0.00
+21:18:06.095 >    flowRate1 variable: 0.00
+21:18:06.100 >    flowRate2 variable: 0.00
+21:18:06.100 >    flowRate3 variable: 0.00
+21:18:06.118 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:06.118 >    CO2: 669.00 vs 669.00
+21:18:06.124 >    Light: 10829 vs 10829
+21:18:06.124 >    EC: 1656.30 vs 1656.30
+21:18:06.129 >    Voltage: 0.00 vs 0.00
+21:18:06.129 >    Flow1: 0.00 vs 0.00
+21:18:06.129 > 🔍 DEBUG: Source data in ESP32:
+21:18:06.135 >    voltage variable: 0.00
+21:18:06.135 >    current variable: 0.00
+21:18:06.140 >    power variable: 0.00
+21:18:06.140 >    flowRate1 variable: 0.00
+21:18:06.146 >    flowRate2 variable: 0.00
+21:18:06.146 >    flowRate3 variable: 0.00
+21:18:06.168 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:06.168 >    CO2: 669.00 vs 669.00
+21:18:06.173 >    Light: 10829 vs 10829
+21:18:06.173 >    EC: 1656.30 vs 1656.30
+21:18:06.179 >    Voltage: 0.00 vs 0.00
+21:18:06.179 >    Flow1: 0.00 vs 0.00
+21:18:06.179 > 🔍 DEBUG: Source data in ESP32:
+21:18:06.185 >    voltage variable: 0.00
+21:18:06.185 >    current variable: 0.00
+21:18:06.191 >    power variable: 0.00
+21:18:06.191 >    flowRate1 variable: 0.00
+21:18:06.196 >    flowRate2 variable: 0.00
+21:18:06.196 >    flowRate3 variable: 0.00
+21:18:06.211 > ⏰ Received timestamp: 1758377887
+21:18:06.211 > ⏰ Received time only hour: 21
+21:18:06.223 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:06.223 >    CO2: 669.00 vs 669.00
+21:18:06.228 >    Light: 10829 vs 10829
+21:18:06.228 >    EC: 1656.30 vs 1656.30
+21:18:06.234 >    Voltage: 0.00 vs 0.00
+21:18:06.234 >    Flow1: 0.00 vs 0.00
+21:18:06.234 > 🔍 DEBUG: Source data in ESP32:
+21:18:06.240 >    voltage variable: 0.00
+21:18:06.240 >    current variable: 0.00
+21:18:06.245 >    power variable: 0.00
+21:18:06.245 >    flowRate1 variable: 0.00
+21:18:06.251 >    flowRate2 variable: 0.00
+21:18:06.251 >    flowRate3 variable: 0.00
+21:18:06.274 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:06.274 >    CO2: 669.00 vs 669.00
+21:18:06.280 >    Light: 10829 vs 10829
+21:18:06.280 >    EC: 1656.30 vs 1656.30
+21:18:06.285 >    Voltage: 0.00 vs 0.00
+21:18:06.285 >    Flow1: 0.00 vs 0.00
+21:18:06.285 > 🔍 DEBUG: Source data in ESP32:
+21:18:06.291 >    voltage variable: 0.00
+21:18:06.291 >    current variable: 0.00
+21:18:06.296 >    power variable: 0.00
+21:18:06.296 >    flowRate1 variable: 0.00
+21:18:06.302 >    flowRate2 variable: 0.00
+21:18:06.302 >    flowRate3 variable: 0.00
+21:18:06.406 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:06.406 >    CO2: 669.00 vs 669.00
+21:18:06.411 >    Light: 10829 vs 10829
+21:18:06.411 >    EC: 1656.30 vs 1656.30
+21:18:06.417 >    Voltage: 0.00 vs 0.00
+21:18:06.417 >    Flow1: 0.00 vs 0.00
+21:18:06.417 > 🔍 DEBUG: Source data in ESP32:
+21:18:06.423 >    voltage variable: 0.00
+21:18:06.423 >    current variable: 0.00
+21:18:06.428 >    power variable: 0.00
+21:18:06.428 >    flowRate1 variable: 0.00
+21:18:06.434 >    flowRate2 variable: 0.00
+21:18:06.434 >    flowRate3 variable: 0.00
+21:18:06.443 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:06.444 >    CO2: 669.00 vs 669.00
+21:18:06.448 >    Light: 10829 vs 10829
+21:18:06.448 >    EC: 1656.30 vs 1656.30
+21:18:06.455 >    Voltage: 0.00 vs 0.00
+21:18:06.455 >    Flow1: 0.00 vs 0.00
+21:18:06.455 > 🔍 DEBUG: Source data in ESP32:
+21:18:06.460 >    voltage variable: 0.00
+21:18:06.460 >    current variable: 0.00
+21:18:06.465 >    power variable: 0.00
+21:18:06.465 >    flowRate1 variable: 0.00
+21:18:06.471 >    flowRate2 variable: 0.00
+21:18:06.471 >    flowRate3 variable: 0.00
+21:18:06.493 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:06.493 >    CO2: 669.00 vs 669.00
+21:18:06.499 >    Light: 10829 vs 10829
+21:18:06.499 >    EC: 1656.30 vs 1656.30
+21:18:06.504 >    Voltage: 0.00 vs 0.00
+21:18:06.504 >    Flow1: 0.00 vs 0.00
+21:18:06.504 > 🔍 DEBUG: Source data in ESP32:
+21:18:06.510 >    voltage variable: 0.00
+21:18:06.510 >    current variable: 0.00
+21:18:06.516 >    power variable: 0.00
+21:18:06.516 >    flowRate1 variable: 0.00
+21:18:06.521 >    flowRate2 variable: 0.00
+21:18:06.521 >    flowRate3 variable: 0.00
+21:18:06.544 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:06.544 >    CO2: 669.00 vs 669.00
+21:18:06.549 >    Light: 10829 vs 10829
+21:18:06.549 >    EC: 1656.30 vs 1656.30
+21:18:06.555 >    Voltage: 0.00 vs 0.00
+21:18:06.555 >    Flow1: 0.00 vs 0.00
+21:18:06.555 > 🔍 DEBUG: Source data in ESP32:
+21:18:06.560 >    voltage variable: 0.00
+21:18:06.560 >    current variable: 0.00
+21:18:06.566 >    power variable: 0.00
+21:18:06.566 >    flowRate1 variable: 0.00
+21:18:06.571 >    flowRate2 variable: 0.00
+21:18:06.571 >    flowRate3 variable: 0.00
+21:18:06.593 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:06.594 >    CO2: 669.00 vs 669.00
+21:18:06.599 >    Light: 10829 vs 10829
+21:18:06.599 >    EC: 1656.30 vs 1656.30
+21:18:06.605 >    Voltage: 0.00 vs 0.00
+21:18:06.605 >    Flow1: 0.00 vs 0.00
+21:18:06.605 > 🔍 DEBUG: Source data in ESP32:
+21:18:06.610 >    voltage variable: 0.00
+21:18:06.610 >    current variable: 0.00
+21:18:06.616 >    power variable: 0.00
+21:18:06.616 >    flowRate1 variable: 0.00
+21:18:06.621 >    flowRate2 variable: 0.00
+21:18:06.621 >    flowRate3 variable: 0.00
+21:18:06.641 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:06.642 >    CO2: 669.00 vs 669.00
+21:18:06.647 >    Light: 10829 vs 10829
+21:18:06.647 >    EC: 1656.30 vs 1656.30
+21:18:06.653 >    Voltage: 0.00 vs 0.00
+21:18:06.653 >    Flow1: 0.00 vs 0.00
+21:18:06.653 > 🔍 DEBUG: Source data in ESP32:
+21:18:06.658 >    voltage variable: 0.00
+21:18:06.658 >    current variable: 0.00
+21:18:06.664 >    power variable: 0.00
+21:18:06.664 >    flowRate1 variable: 0.00
+21:18:06.669 >    flowRate2 variable: 0.00
+21:18:06.669 >    flowRate3 variable: 0.00
+21:18:06.691 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:06.692 >    CO2: 669.00 vs 669.00
+21:18:06.697 >    Light: 10829 vs 10829
+21:18:06.697 >    EC: 1656.30 vs 1656.30
+21:18:06.703 >    Voltage: 0.00 vs 0.00
+21:18:06.703 >    Flow1: 0.00 vs 0.00
+21:18:06.703 > 🔍 DEBUG: Source data in ESP32:
+21:18:06.708 >    voltage variable: 0.00
+21:18:06.708 >    current variable: 0.00
+21:18:06.714 >    power variable: 0.00
+21:18:06.714 >    flowRate1 variable: 0.00
+21:18:06.720 >    flowRate2 variable: 0.00
+21:18:06.720 >    flowRate3 variable: 0.00
+21:18:06.746 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:06.746 >    CO2: 669.00 vs 669.00
+21:18:06.752 >    Light: 10829 vs 10829
+21:18:06.752 >    EC: 1656.30 vs 1656.30
+21:18:06.757 >    Voltage: 0.00 vs 0.00
+21:18:06.757 >    Flow1: 0.00 vs 0.00
+21:18:06.757 > 🔍 DEBUG: Source data in ESP32:
+21:18:06.763 >    voltage variable: 0.00
+21:18:06.763 >    current variable: 0.00
+21:18:06.769 >    power variable: 0.00
+21:18:06.769 >    flowRate1 variable: 0.00
+21:18:06.774 >    flowRate2 variable: 0.00
+21:18:06.774 >    flowRate3 variable: 0.00
+21:18:06.783 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+21:18:06.784 > 🔍 DEBUG: fanTimingSentTime = 0
+21:18:06.789 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+21:18:06.794 > Internal fan enabled - Status: Command Sent
+21:18:06.800 > 🕐 Time Conversion Debug:
+21:18:06.800 >    ON: 8.00 → 8h 0m → 480.0 min
+21:18:06.806 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:18:06.806 > 🕐 Time Check: Current=1278.1min, ON=480.0min, OFF=1020.0min
+21:18:06.811 > 💡 Light Control Enabled
+21:18:06.817 >    Light ON: 17.00h, OFF: 6.00h
+21:18:06.817 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:18:06.823 >    Current hour: 21, Current light: 10829 lux
+21:18:06.828 > 🕐 Light Time Check: Current=1278.1min, ON=1020.0min, OFF=360.0min
+21:18:06.833 >    Time condition: 1
+21:18:06.833 >    💡 Light: HOLD - Within hysteresis band, keeping state (10829)
+21:18:06.839 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:18:06.844 >    CO2 ON when <= 1500 ppm
+21:18:06.850 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:18:06.855 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:18:06.861 >    Current CO2: 669 ppm
+21:18:06.866 >    Light State: ON, External fan: OFF
+21:18:06.866 >    🔍 CO2 Conditions Check:
+21:18:06.872 >       Light ON: ✅
+21:18:06.872 >       External Fan OFF: ✅
+21:18:06.872 >       CO2 Low (<= 1500): ✅
+21:18:06.878 >       Can Run CO2: ✅ YES
+21:18:06.878 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:06.883 >    CO2: 669.00 vs 669.00
+21:18:06.889 >    Light: 10829 vs 10829
+21:18:06.889 >    EC: 1656.30 vs 1656.30
+21:18:06.889 >    Voltage: 0.00 vs 0.00
+21:18:06.895 >    Flow1: 0.00 vs 0.00
+21:18:06.895 > 🔍 DEBUG: Source data in ESP32:
+21:18:06.900 >    voltage variable: 0.00
+21:18:06.900 >    current variable: 0.00
+21:18:06.906 >    power variable: 0.00
+21:18:06.906 >    flowRate1 variable: 0.00
+21:18:06.906 >    flowRate2 variable: 0.00
+21:18:06.910 >    flowRate3 variable: 0.00
+21:18:06.934 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:06.934 >    CO2: 669.00 vs 669.00
+21:18:06.940 >    Light: 10829 vs 10829
+21:18:06.940 >    EC: 1656.30 vs 1656.30
+21:18:06.945 >    Voltage: 0.00 vs 0.00
+21:18:06.945 >    Flow1: 0.00 vs 0.00
+21:18:06.945 > 🔍 DEBUG: Source data in ESP32:
+21:18:06.950 >    voltage variable: 0.00
+21:18:06.950 >    current variable: 0.00
+21:18:06.957 >    power variable: 0.00
+21:18:06.957 >    flowRate1 variable: 0.00
+21:18:06.962 >    flowRate2 variable: 0.00
+21:18:06.962 >    flowRate3 variable: 0.00
+21:18:06.997 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:06.998 >    CO2: 669.00 vs 669.00
+21:18:07.004 >    Light: 10829 vs 10829
+21:18:07.004 >    EC: 1656.30 vs 1656.30
+21:18:07.009 >    Voltage: 0.00 vs 0.00
+21:18:07.009 >    Flow1: 0.00 vs 0.00
+21:18:07.009 > 🔍 DEBUG: Source data in ESP32:
+21:18:07.015 >    voltage variable: 0.00
+21:18:07.015 >    current variable: 0.00
+21:18:07.020 >    power variable: 0.00
+21:18:07.020 >    flowRate1 variable: 0.00
+21:18:07.025 >    flowRate2 variable: 0.00
+21:18:07.025 >    flowRate3 variable: 0.00
+21:18:07.035 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:18:07.035 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:07.040 >    CO2: 669.00 vs 669.00
+21:18:07.040 >    Light: 10829 vs 10829
+21:18:07.046 >    EC: 1656.30 vs 1656.30
+21:18:07.046 >    Voltage: 0.00 vs 0.00
+21:18:07.051 >    Flow1: 0.00 vs 0.00
+21:18:07.051 > 🔍 DEBUG: Source data in ESP32:
+21:18:07.057 >    voltage variable: 0.00
+21:18:07.057 >    current variable: 0.00
+21:18:07.057 >    power variable: 0.00
+21:18:07.062 >    flowRate1 variable: 0.00
+21:18:07.062 >    flowRate2 variable: 0.00
+21:18:07.067 >    flowRate3 variable: 0.00
+21:18:07.087 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:07.087 >    CO2: 669.00 vs 669.00
+21:18:07.092 >    Light: 10829 vs 10829
+21:18:07.092 >    EC: 1656.30 vs 1656.30
+21:18:07.099 >    Voltage: 0.00 vs 0.00
+21:18:07.099 >    Flow1: 0.00 vs 0.00
+21:18:07.099 > 🔍 DEBUG: Source data in ESP32:
+21:18:07.105 >    voltage variable: 0.00
+21:18:07.105 >    current variable: 0.00
+21:18:07.110 >    power variable: 0.00
+21:18:07.110 >    flowRate1 variable: 0.00
+21:18:07.115 >    flowRate2 variable: 0.00
+21:18:07.115 >    flowRate3 variable: 0.00
+21:18:07.136 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:07.136 >    CO2: 669.00 vs 669.00
+21:18:07.140 >    Light: 10829 vs 10829
+21:18:07.140 >    EC: 1656.30 vs 1656.30
+21:18:07.147 >    Voltage: 0.00 vs 0.00
+21:18:07.147 >    Flow1: 0.00 vs 0.00
+21:18:07.147 > 🔍 DEBUG: Source data in ESP32:
+21:18:07.152 >    voltage variable: 0.00
+21:18:07.152 >    current variable: 0.00
+21:18:07.158 >    power variable: 0.00
+21:18:07.158 >    flowRate1 variable: 0.00
+21:18:07.163 >    flowRate2 variable: 0.00
+21:18:07.163 >    flowRate3 variable: 0.00
+21:18:07.185 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:07.186 >    CO2: 669.00 vs 669.00
+21:18:07.191 >    Light: 10829 vs 10829
+21:18:07.191 >    EC: 1656.30 vs 1656.30
+21:18:07.196 >    Voltage: 0.00 vs 0.00
+21:18:07.196 >    Flow1: 0.00 vs 0.00
+21:18:07.196 > 🔍 DEBUG: Source data in ESP32:
+21:18:07.202 >    voltage variable: 0.00
+21:18:07.202 >    current variable: 0.00
+21:18:07.207 >    power variable: 0.00
+21:18:07.207 >    flowRate1 variable: 0.00
+21:18:07.213 >    flowRate2 variable: 0.00
+21:18:07.213 >    flowRate3 variable: 0.00
+21:18:07.232 > ⏰ Received timestamp: 1758377888
+21:18:07.233 > ⏰ Received time only hour: 21
+21:18:07.240 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:07.241 >    CO2: 669.00 vs 669.00
+21:18:07.246 >    Light: 10829 vs 10829
+21:18:07.246 >    EC: 1656.30 vs 1656.30
+21:18:07.252 >    Voltage: 0.00 vs 0.00
+21:18:07.252 >    Flow1: 0.00 vs 0.00
+21:18:07.252 > 🔍 DEBUG: Source data in ESP32:
+21:18:07.257 >    voltage variable: 0.00
+21:18:07.257 >    current variable: 0.00
+21:18:07.263 >    power variable: 0.00
+21:18:07.263 >    flowRate1 variable: 0.00
+21:18:07.268 >    flowRate2 variable: 0.00
+21:18:07.268 >    flowRate3 variable: 0.00
+21:18:07.295 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:07.295 >    CO2: 669.00 vs 669.00
+21:18:07.301 >    Light: 10829 vs 10829
+21:18:07.301 >    EC: 1656.30 vs 1656.30
+21:18:07.306 >    Voltage: 0.00 vs 0.00
+21:18:07.306 >    Flow1: 0.00 vs 0.00
+21:18:07.306 > 🔍 DEBUG: Source data in ESP32:
+21:18:07.312 >    voltage variable: 0.00
+21:18:07.312 >    current variable: 0.00
+21:18:07.318 >    power variable: 0.00
+21:18:07.318 >    flowRate1 variable: 0.00
+21:18:07.323 >    flowRate2 variable: 0.00
+21:18:07.323 >    flowRate3 variable: 0.00
+21:18:07.429 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:07.429 >    CO2: 669.00 vs 669.00
+21:18:07.435 >    Light: 10829 vs 10829
+21:18:07.435 >    EC: 1656.30 vs 1656.30
+21:18:07.440 >    Voltage: 0.00 vs 0.00
+21:18:07.440 >    Flow1: 0.00 vs 0.00
+21:18:07.440 > 🔍 DEBUG: Source data in ESP32:
+21:18:07.445 >    voltage variable: 0.00
+21:18:07.445 >    current variable: 0.00
+21:18:07.451 >    power variable: 0.00
+21:18:07.451 >    flowRate1 variable: 0.00
+21:18:07.456 >    flowRate2 variable: 0.00
+21:18:07.456 >    flowRate3 variable: 0.00
+21:18:07.465 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:07.466 >    CO2: 669.00 vs 669.00
+21:18:07.471 >    Light: 10829 vs 10829
+21:18:07.471 >    EC: 1656.30 vs 1656.30
+21:18:07.477 >    Voltage: 0.00 vs 0.00
+21:18:07.477 >    Flow1: 0.00 vs 0.00
+21:18:07.477 > 🔍 DEBUG: Source data in ESP32:
+21:18:07.483 >    voltage variable: 0.00
+21:18:07.483 >    current variable: 0.00
+21:18:07.488 >    power variable: 0.00
+21:18:07.488 >    flowRate1 variable: 0.00
+21:18:07.494 >    flowRate2 variable: 0.00
+21:18:07.494 >    flowRate3 variable: 0.00
+21:18:07.516 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:07.516 >    CO2: 669.00 vs 669.00
+21:18:07.522 >    Light: 10829 vs 10829
+21:18:07.522 >    EC: 1656.30 vs 1656.30
+21:18:07.527 >    Voltage: 0.00 vs 0.00
+21:18:07.527 >    Flow1: 0.00 vs 0.00
+21:18:07.527 > 🔍 DEBUG: Source data in ESP32:
+21:18:07.533 >    voltage variable: 0.00
+21:18:07.533 >    current variable: 0.00
+21:18:07.538 >    power variable: 0.00
+21:18:07.538 >    flowRate1 variable: 0.00
+21:18:07.544 >    flowRate2 variable: 0.00
+21:18:07.544 >    flowRate3 variable: 0.00
+21:18:07.567 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:07.567 >    CO2: 669.00 vs 669.00
+21:18:07.573 >    Light: 10829 vs 10829
+21:18:07.573 >    EC: 1656.30 vs 1656.30
+21:18:07.578 >    Voltage: 0.00 vs 0.00
+21:18:07.578 >    Flow1: 0.00 vs 0.00
+21:18:07.578 > 🔍 DEBUG: Source data in ESP32:
+21:18:07.584 >    voltage variable: 0.00
+21:18:07.584 >    current variable: 0.00
+21:18:07.589 >    power variable: 0.00
+21:18:07.589 >    flowRate1 variable: 0.00
+21:18:07.595 >    flowRate2 variable: 0.00
+21:18:07.595 >    flowRate3 variable: 0.00
+21:18:07.619 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:07.621 >    CO2: 669.00 vs 669.00
+21:18:07.626 >    Light: 10829 vs 10829
+21:18:07.626 >    EC: 1656.30 vs 1656.30
+21:18:07.632 >    Voltage: 0.00 vs 0.00
+21:18:07.632 >    Flow1: 0.00 vs 0.00
+21:18:07.632 > 🔍 DEBUG: Source data in ESP32:
+21:18:07.637 >    voltage variable: 0.00
+21:18:07.637 >    current variable: 0.00
+21:18:07.643 >    power variable: 0.00
+21:18:07.643 >    flowRate1 variable: 0.00
+21:18:07.648 >    flowRate2 variable: 0.00
+21:18:07.648 >    flowRate3 variable: 0.00
+21:18:07.659 > 🔍 DEBUG: Data received from Mega2560
+21:18:07.659 >    CO2: 669
+21:18:07.659 >    Air Temp: 25.00
+21:18:07.664 >    Air Humidity: 45.20
+21:18:07.664 >    Light: 10837
+21:18:07.664 >    EC: 1656.30
+21:18:07.669 >    PH: 4.20
+21:18:07.669 >    Water Temp: 23.70
+21:18:07.669 >    Water Level: 0
+21:18:07.669 >    Voltage: 0.00
+21:18:07.675 >    Current: 0.00
+21:18:07.675 >    Power: 0.00
+21:18:07.675 >    Flow1: 0.00
+21:18:07.675 >    Flow2: 0.00
+21:18:07.680 >    Flow3: 0.00
+21:18:07.680 > 🔍 DEBUG: Raw JSON from Mega2560:
+21:18:07.686 > {"msgType":"SENSOR_DATA","co2":669,"airTemp":25,"airHumidity":45.2,"light":10837,"ec":1656.3,"ph":4.2,"waterTemp":23.7}
+21:18:07.692 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:07.698 >    CO2: 669.00 vs 669.00
+21:18:07.702 >    Light: 10837 vs 10837
+21:18:07.702 >    EC: 1656.30 vs 1656.30
+21:18:07.702 >    Voltage: 0.00 vs 0.00
+21:18:07.708 >    Flow1: 0.00 vs 0.00
+21:18:07.708 > 🔍 DEBUG: Source data in ESP32:
+21:18:07.714 >    voltage variable: 0.00
+21:18:07.714 >    current variable: 0.00
+21:18:07.720 >    power variable: 0.00
+21:18:07.720 >    flowRate1 variable: 0.00
+21:18:07.720 >    flowRate2 variable: 0.00
+21:18:07.724 >    flowRate3 variable: 0.00
+21:18:07.739 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:07.739 >    CO2: 669.00 vs 669.00
+21:18:07.745 >    Light: 10837 vs 10837
+21:18:07.745 >    EC: 1656.30 vs 1656.30
+21:18:07.750 >    Voltage: 0.00 vs 0.00
+21:18:07.750 >    Flow1: 0.00 vs 0.00
+21:18:07.750 > 🔍 DEBUG: Source data in ESP32:
+21:18:07.756 >    voltage variable: 0.00
+21:18:07.756 >    current variable: 0.00
+21:18:07.761 >    power variable: 0.00
+21:18:07.761 >    flowRate1 variable: 0.00
+21:18:07.767 >    flowRate2 variable: 0.00
+21:18:07.767 >    flowRate3 variable: 0.00
+21:18:07.767 > 📺 BeeNeXT: Optimized data sent - CO2:669.00, EC:1656.30, PH:4.20, Temp:25.0°C
+21:18:07.783 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+21:18:07.784 > 🔍 DEBUG: fanTimingSentTime = 0
+21:18:07.789 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+21:18:07.795 > Internal fan enabled - Status: Command Sent
+21:18:07.801 > 🕐 Time Conversion Debug:
+21:18:07.801 >    ON: 8.00 → 8h 0m → 480.0 min
+21:18:07.806 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:18:07.806 > 🕐 Time Check: Current=1278.1min, ON=480.0min, OFF=1020.0min
+21:18:07.812 > 💡 Light Control Enabled
+21:18:07.817 >    Light ON: 17.00h, OFF: 6.00h
+21:18:07.817 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:18:07.823 >    Current hour: 21, Current light: 10837 lux
+21:18:07.829 > 🕐 Light Time Check: Current=1278.1min, ON=1020.0min, OFF=360.0min
+21:18:07.834 >    Time condition: 1
+21:18:07.834 >    💡 Light: HOLD - Within hysteresis band, keeping state (10837)
+21:18:07.840 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:18:07.846 >    CO2 ON when <= 1500 ppm
+21:18:07.851 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:18:07.856 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:18:07.861 >    Current CO2: 669 ppm
+21:18:07.868 >    Light State: ON, External fan: OFF
+21:18:07.868 >    🔍 CO2 Conditions Check:
+21:18:07.873 >       Light ON: ✅
+21:18:07.873 >       External Fan OFF: ✅
+21:18:07.873 >       CO2 Low (<= 1500): ✅
+21:18:07.879 >       Can Run CO2: ✅ YES
+21:18:07.879 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:07.884 >    CO2: 669.00 vs 669.00
+21:18:07.889 >    Light: 10837 vs 10837
+21:18:07.889 >    EC: 1656.30 vs 1656.30
+21:18:07.889 >    Voltage: 0.00 vs 0.00
+21:18:07.895 >    Flow1: 0.00 vs 0.00
+21:18:07.895 > 🔍 DEBUG: Source data in ESP32:
+21:18:07.900 >    voltage variable: 0.00
+21:18:07.900 >    current variable: 0.00
+21:18:07.906 >    power variable: 0.00
+21:18:07.906 >    flowRate1 variable: 0.00
+21:18:07.906 >    flowRate2 variable: 0.00
+21:18:07.911 >    flowRate3 variable: 0.00
+21:18:07.911 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:07.917 >    CO2: 669.00 vs 669.00
+21:18:07.917 >    Light: 10837 vs 10837
+21:18:07.923 >    EC: 1656.30 vs 1656.30
+21:18:07.923 >    Voltage: 0.00 vs 0.00
+21:18:07.928 >    Flow1: 0.00 vs 0.00
+21:18:07.928 > 🔍 DEBUG: Source data in ESP32:
+21:18:07.934 >    voltage variable: 0.00
+21:18:07.934 >    current variable: 0.00
+21:18:07.934 >    power variable: 0.00
+21:18:07.940 >    flowRate1 variable: 0.00
+21:18:07.940 >    flowRate2 variable: 0.00
+21:18:07.944 >    flowRate3 variable: 0.00
+21:18:07.968 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:07.968 >    CO2: 669.00 vs 669.00
+21:18:07.974 >    Light: 10837 vs 10837
+21:18:07.974 >    EC: 1656.30 vs 1656.30
+21:18:07.979 >    Voltage: 0.00 vs 0.00
+21:18:07.979 >    Flow1: 0.00 vs 0.00
+21:18:07.979 > 🔍 DEBUG: Source data in ESP32:
+21:18:07.985 >    voltage variable: 0.00
+21:18:07.985 >    current variable: 0.00
+21:18:07.990 >    power variable: 0.00
+21:18:07.990 >    flowRate1 variable: 0.00
+21:18:07.997 >    flowRate2 variable: 0.00
+21:18:07.997 >    flowRate3 variable: 0.00
+21:18:08.024 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:08.024 >    CO2: 669.00 vs 669.00
+21:18:08.029 >    Light: 10837 vs 10837
+21:18:08.029 >    EC: 1656.30 vs 1656.30
+21:18:08.035 >    Voltage: 0.00 vs 0.00
+21:18:08.035 >    Flow1: 0.00 vs 0.00
+21:18:08.035 > 🔍 DEBUG: Source data in ESP32:
+21:18:08.040 >    voltage variable: 0.00
+21:18:08.040 >    current variable: 0.00
+21:18:08.046 >    power variable: 0.00
+21:18:08.046 >    flowRate1 variable: 0.00
+21:18:08.051 >    flowRate2 variable: 0.00
+21:18:08.051 >    flowRate3 variable: 0.00
+21:18:08.061 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:18:08.074 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:08.074 >    CO2: 669.00 vs 669.00
+21:18:08.080 >    Light: 10837 vs 10837
+21:18:08.080 >    EC: 1656.30 vs 1656.30
+21:18:08.085 >    Voltage: 0.00 vs 0.00
+21:18:08.085 >    Flow1: 0.00 vs 0.00
+21:18:08.085 > 🔍 DEBUG: Source data in ESP32:
+21:18:08.091 >    voltage variable: 0.00
+21:18:08.091 >    current variable: 0.00
+21:18:08.096 >    power variable: 0.00
+21:18:08.096 >    flowRate1 variable: 0.00
+21:18:08.102 >    flowRate2 variable: 0.00
+21:18:08.102 >    flowRate3 variable: 0.00
+21:18:08.128 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:08.128 >    CO2: 669.00 vs 669.00
+21:18:08.134 >    Light: 10837 vs 10837
+21:18:08.134 >    EC: 1656.30 vs 1656.30
+21:18:08.139 >    Voltage: 0.00 vs 0.00
+21:18:08.139 >    Flow1: 0.00 vs 0.00
+21:18:08.139 > 🔍 DEBUG: Source data in ESP32:
+21:18:08.145 >    voltage variable: 0.00
+21:18:08.145 >    current variable: 0.00
+21:18:08.150 >    power variable: 0.00
+21:18:08.150 >    flowRate1 variable: 0.00
+21:18:08.156 >    flowRate2 variable: 0.00
+21:18:08.156 >    flowRate3 variable: 0.00
+21:18:08.167 > ⏰ Received timestamp: 1758377889
+21:18:08.167 > ⏰ Received time only hour: 21
+21:18:08.173 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:08.173 >    CO2: 669.00 vs 669.00
+21:18:08.180 >    Light: 10837 vs 10837
+21:18:08.180 >    EC: 1656.30 vs 1656.30
+21:18:08.185 >    Voltage: 0.00 vs 0.00
+21:18:08.185 >    Flow1: 0.00 vs 0.00
+21:18:08.185 > 🔍 DEBUG: Source data in ESP32:
+21:18:08.191 >    voltage variable: 0.00
+21:18:08.191 >    current variable: 0.00
+21:18:08.196 >    power variable: 0.00
+21:18:08.196 >    flowRate1 variable: 0.00
+21:18:08.201 >    flowRate2 variable: 0.00
+21:18:08.201 >    flowRate3 variable: 0.00
+21:18:08.224 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:08.224 >    CO2: 669.00 vs 669.00
+21:18:08.230 >    Light: 10837 vs 10837
+21:18:08.230 >    EC: 1656.30 vs 1656.30
+21:18:08.236 >    Voltage: 0.00 vs 0.00
+21:18:08.236 >    Flow1: 0.00 vs 0.00
+21:18:08.236 > 🔍 DEBUG: Source data in ESP32:
+21:18:08.240 >    voltage variable: 0.00
+21:18:08.240 >    current variable: 0.00
+21:18:08.246 >    power variable: 0.00
+21:18:08.246 >    flowRate1 variable: 0.00
+21:18:08.252 >    flowRate2 variable: 0.00
+21:18:08.252 >    flowRate3 variable: 0.00
+21:18:08.279 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:08.279 >    CO2: 669.00 vs 669.00
+21:18:08.284 >    Light: 10837 vs 10837
+21:18:08.284 >    EC: 1656.30 vs 1656.30
+21:18:08.290 >    Voltage: 0.00 vs 0.00
+21:18:08.290 >    Flow1: 0.00 vs 0.00
+21:18:08.290 > 🔍 DEBUG: Source data in ESP32:
+21:18:08.296 >    voltage variable: 0.00
+21:18:08.296 >    current variable: 0.00
+21:18:08.301 >    power variable: 0.00
+21:18:08.301 >    flowRate1 variable: 0.00
+21:18:08.307 >    flowRate2 variable: 0.00
+21:18:08.307 >    flowRate3 variable: 0.00
+21:18:08.330 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:08.330 >    CO2: 669.00 vs 669.00
+21:18:08.335 >    Light: 10837 vs 10837
+21:18:08.335 >    EC: 1656.30 vs 1656.30
+21:18:08.341 >    Voltage: 0.00 vs 0.00
+21:18:08.341 >    Flow1: 0.00 vs 0.00
+21:18:08.341 > 🔍 DEBUG: Source data in ESP32:
+21:18:08.347 >    voltage variable: 0.00
+21:18:08.347 >    current variable: 0.00
+21:18:08.352 >    power variable: 0.00
+21:18:08.352 >    flowRate1 variable: 0.00
+21:18:08.358 >    flowRate2 variable: 0.00
+21:18:08.358 >    flowRate3 variable: 0.00
+21:18:08.460 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:08.460 >    CO2: 669.00 vs 669.00
+21:18:08.466 >    Light: 10837 vs 10837
+21:18:08.466 >    EC: 1656.30 vs 1656.30
+21:18:08.471 >    Voltage: 0.00 vs 0.00
+21:18:08.471 >    Flow1: 0.00 vs 0.00
+21:18:08.471 > 🔍 DEBUG: Source data in ESP32:
+21:18:08.477 >    voltage variable: 0.00
+21:18:08.477 >    current variable: 0.00
+21:18:08.482 >    power variable: 0.00
+21:18:08.482 >    flowRate1 variable: 0.00
+21:18:08.488 >    flowRate2 variable: 0.00
+21:18:08.488 >    flowRate3 variable: 0.00
+21:18:08.519 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:08.519 >    CO2: 669.00 vs 669.00
+21:18:08.525 >    Light: 10837 vs 10837
+21:18:08.525 >    EC: 1656.30 vs 1656.30
+21:18:08.530 >    Voltage: 0.00 vs 0.00
+21:18:08.530 >    Flow1: 0.00 vs 0.00
+21:18:08.530 > 🔍 DEBUG: Source data in ESP32:
+21:18:08.536 >    voltage variable: 0.00
+21:18:08.536 >    current variable: 0.00
+21:18:08.541 >    power variable: 0.00
+21:18:08.541 >    flowRate1 variable: 0.00
+21:18:08.548 >    flowRate2 variable: 0.00
+21:18:08.548 >    flowRate3 variable: 0.00
+21:18:08.569 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:08.569 >    CO2: 669.00 vs 669.00
+21:18:08.575 >    Light: 10837 vs 10837
+21:18:08.575 >    EC: 1656.30 vs 1656.30
+21:18:08.581 >    Voltage: 0.00 vs 0.00
+21:18:08.581 >    Flow1: 0.00 vs 0.00
+21:18:08.581 > 🔍 DEBUG: Source data in ESP32:
+21:18:08.586 >    voltage variable: 0.00
+21:18:08.586 >    current variable: 0.00
+21:18:08.592 >    power variable: 0.00
+21:18:08.592 >    flowRate1 variable: 0.00
+21:18:08.597 >    flowRate2 variable: 0.00
+21:18:08.597 >    flowRate3 variable: 0.00
+21:18:08.619 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:08.619 >    CO2: 669.00 vs 669.00
+21:18:08.624 >    Light: 10837 vs 10837
+21:18:08.624 >    EC: 1656.30 vs 1656.30
+21:18:08.630 >    Voltage: 0.00 vs 0.00
+21:18:08.630 >    Flow1: 0.00 vs 0.00
+21:18:08.630 > 🔍 DEBUG: Source data in ESP32:
+21:18:08.636 >    voltage variable: 0.00
+21:18:08.636 >    current variable: 0.00
+21:18:08.641 >    power variable: 0.00
+21:18:08.641 >    flowRate1 variable: 0.00
+21:18:08.647 >    flowRate2 variable: 0.00
+21:18:08.647 >    flowRate3 variable: 0.00
+21:18:08.671 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:08.671 >    CO2: 669.00 vs 669.00
+21:18:08.677 >    Light: 10837 vs 10837
+21:18:08.677 >    EC: 1656.30 vs 1656.30
+21:18:08.682 >    Voltage: 0.00 vs 0.00
+21:18:08.682 >    Flow1: 0.00 vs 0.00
+21:18:08.682 > 🔍 DEBUG: Source data in ESP32:
+21:18:08.687 >    voltage variable: 0.00
+21:18:08.687 >    current variable: 0.00
+21:18:08.693 >    power variable: 0.00
+21:18:08.693 >    flowRate1 variable: 0.00
+21:18:08.699 >    flowRate2 variable: 0.00
+21:18:08.699 >    flowRate3 variable: 0.00
+21:18:08.728 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:08.728 >    CO2: 669.00 vs 669.00
+21:18:08.734 >    Light: 10837 vs 10837
+21:18:08.734 >    EC: 1656.30 vs 1656.30
+21:18:08.739 >    Voltage: 0.00 vs 0.00
+21:18:08.739 >    Flow1: 0.00 vs 0.00
+21:18:08.739 > 🔍 DEBUG: Source data in ESP32:
+21:18:08.745 >    voltage variable: 0.00
+21:18:08.745 >    current variable: 0.00
+21:18:08.750 >    power variable: 0.00
+21:18:08.750 >    flowRate1 variable: 0.00
+21:18:08.756 >    flowRate2 variable: 0.00
+21:18:08.756 >    flowRate3 variable: 0.00
+21:18:08.784 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+21:18:08.784 > 🔍 DEBUG: fanTimingSentTime = 0
+21:18:08.790 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+21:18:08.795 > Internal fan enabled - Status: Command Sent
+21:18:08.801 > 🕐 Time Conversion Debug:
+21:18:08.801 >    ON: 8.00 → 8h 0m → 480.0 min
+21:18:08.806 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:18:08.806 > 🕐 Time Check: Current=1278.2min, ON=480.0min, OFF=1020.0min
+21:18:08.812 > 💡 Light Control Enabled
+21:18:08.818 >    Light ON: 17.00h, OFF: 6.00h
+21:18:08.818 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:18:08.823 >    Current hour: 21, Current light: 10837 lux
+21:18:08.828 > 🕐 Light Time Check: Current=1278.2min, ON=1020.0min, OFF=360.0min
+21:18:08.834 >    Time condition: 1
+21:18:08.834 >    💡 Light: HOLD - Within hysteresis band, keeping state (10837)
+21:18:08.840 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:18:08.846 >    CO2 ON when <= 1500 ppm
+21:18:08.851 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:18:08.857 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:18:08.862 >    Current CO2: 669 ppm
+21:18:08.867 >    Light State: ON, External fan: OFF
+21:18:08.867 >    🔍 CO2 Conditions Check:
+21:18:08.873 >       Light ON: ✅
+21:18:08.873 >       External Fan OFF: ✅
+21:18:08.873 >       CO2 Low (<= 1500): ✅
+21:18:08.879 >       Can Run CO2: ✅ YES
+21:18:08.879 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:08.885 >    CO2: 669.00 vs 669.00
+21:18:08.890 >    Light: 10837 vs 10837
+21:18:08.890 >    EC: 1656.30 vs 1656.30
+21:18:08.890 >    Voltage: 0.00 vs 0.00
+21:18:08.895 >    Flow1: 0.00 vs 0.00
+21:18:08.895 > 🔍 DEBUG: Source data in ESP32:
+21:18:08.901 >    voltage variable: 0.00
+21:18:08.901 >    current variable: 0.00
+21:18:08.906 >    power variable: 0.00
+21:18:08.906 >    flowRate1 variable: 0.00
+21:18:08.906 >    flowRate2 variable: 0.00
+21:18:08.912 >    flowRate3 variable: 0.00
+21:18:08.912 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:08.918 >    CO2: 669.00 vs 669.00
+21:18:08.918 >    Light: 10837 vs 10837
+21:18:08.924 >    EC: 1656.30 vs 1656.30
+21:18:08.924 >    Voltage: 0.00 vs 0.00
+21:18:08.928 >    Flow1: 0.00 vs 0.00
+21:18:08.928 > 🔍 DEBUG: Source data in ESP32:
+21:18:08.934 >    voltage variable: 0.00
+21:18:08.934 >    current variable: 0.00
+21:18:08.934 >    power variable: 0.00
+21:18:08.939 >    flowRate1 variable: 0.00
+21:18:08.939 >    flowRate2 variable: 0.00
+21:18:08.945 >    flowRate3 variable: 0.00
+21:18:08.966 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:08.966 >    CO2: 669.00 vs 669.00
+21:18:08.972 >    Light: 10837 vs 10837
+21:18:08.972 >    EC: 1656.30 vs 1656.30
+21:18:08.978 >    Voltage: 0.00 vs 0.00
+21:18:08.978 >    Flow1: 0.00 vs 0.00
+21:18:08.978 > 🔍 DEBUG: Source data in ESP32:
+21:18:08.982 >    voltage variable: 0.00
+21:18:08.982 >    current variable: 0.00
+21:18:08.988 >    power variable: 0.00
+21:18:08.988 >    flowRate1 variable: 0.00
+21:18:08.994 >    flowRate2 variable: 0.00
+21:18:08.994 >    flowRate3 variable: 0.00
+21:18:09.019 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:09.019 >    CO2: 669.00 vs 669.00
+21:18:09.025 >    Light: 10837 vs 10837
+21:18:09.025 >    EC: 1656.30 vs 1656.30
+21:18:09.031 >    Voltage: 0.00 vs 0.00
+21:18:09.031 >    Flow1: 0.00 vs 0.00
+21:18:09.031 > 🔍 DEBUG: Source data in ESP32:
+21:18:09.036 >    voltage variable: 0.00
+21:18:09.036 >    current variable: 0.00
+21:18:09.042 >    power variable: 0.00
+21:18:09.042 >    flowRate1 variable: 0.00
+21:18:09.048 >    flowRate2 variable: 0.00
+21:18:09.048 >    flowRate3 variable: 0.00
+21:18:09.055 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:18:09.070 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:09.070 >    CO2: 669.00 vs 669.00
+21:18:09.076 >    Light: 10837 vs 10837
+21:18:09.076 >    EC: 1656.30 vs 1656.30
+21:18:09.082 >    Voltage: 0.00 vs 0.00
+21:18:09.082 >    Flow1: 0.00 vs 0.00
+21:18:09.082 > 🔍 DEBUG: Source data in ESP32:
+21:18:09.087 >    voltage variable: 0.00
+21:18:09.087 >    current variable: 0.00
+21:18:09.093 >    power variable: 0.00
+21:18:09.093 >    flowRate1 variable: 0.00
+21:18:09.098 >    flowRate2 variable: 0.00
+21:18:09.098 >    flowRate3 variable: 0.00
+21:18:09.120 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:09.120 >    CO2: 669.00 vs 669.00
+21:18:09.126 >    Light: 10837 vs 10837
+21:18:09.126 >    EC: 1656.30 vs 1656.30
+21:18:09.131 >    Voltage: 0.00 vs 0.00
+21:18:09.131 >    Flow1: 0.00 vs 0.00
+21:18:09.131 > 🔍 DEBUG: Source data in ESP32:
+21:18:09.137 >    voltage variable: 0.00
+21:18:09.137 >    current variable: 0.00
+21:18:09.142 >    power variable: 0.00
+21:18:09.142 >    flowRate1 variable: 0.00
+21:18:09.148 >    flowRate2 variable: 0.00
+21:18:09.148 >    flowRate3 variable: 0.00
+21:18:09.169 > ⏰ Received timestamp: 1758377890
+21:18:09.169 > ⏰ Received time only hour: 21
+21:18:09.175 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:09.175 >    CO2: 669.00 vs 669.00
+21:18:09.181 >    Light: 10837 vs 10837
+21:18:09.181 >    EC: 1656.30 vs 1656.30
+21:18:09.186 >    Voltage: 0.00 vs 0.00
+21:18:09.186 >    Flow1: 0.00 vs 0.00
+21:18:09.186 > 🔍 DEBUG: Source data in ESP32:
+21:18:09.192 >    voltage variable: 0.00
+21:18:09.192 >    current variable: 0.00
+21:18:09.197 >    power variable: 0.00
+21:18:09.197 >    flowRate1 variable: 0.00
+21:18:09.203 >    flowRate2 variable: 0.00
+21:18:09.203 >    flowRate3 variable: 0.00
+21:18:09.229 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:09.230 >    CO2: 669.00 vs 669.00
+21:18:09.235 >    Light: 10837 vs 10837
+21:18:09.235 >    EC: 1656.30 vs 1656.30
+21:18:09.240 >    Voltage: 0.00 vs 0.00
+21:18:09.240 >    Flow1: 0.00 vs 0.00
+21:18:09.240 > 🔍 DEBUG: Source data in ESP32:
+21:18:09.246 >    voltage variable: 0.00
+21:18:09.246 >    current variable: 0.00
+21:18:09.251 >    power variable: 0.00
+21:18:09.251 >    flowRate1 variable: 0.00
+21:18:09.257 >    flowRate2 variable: 0.00
+21:18:09.257 >    flowRate3 variable: 0.00
+21:18:09.285 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:09.285 >    CO2: 669.00 vs 669.00
+21:18:09.290 >    Light: 10837 vs 10837
+21:18:09.290 >    EC: 1656.30 vs 1656.30
+21:18:09.296 >    Voltage: 0.00 vs 0.00
+21:18:09.296 >    Flow1: 0.00 vs 0.00
+21:18:09.296 > 🔍 DEBUG: Source data in ESP32:
+21:18:09.302 >    voltage variable: 0.00
+21:18:09.302 >    current variable: 0.00
+21:18:09.307 >    power variable: 0.00
+21:18:09.307 >    flowRate1 variable: 0.00
+21:18:09.313 >    flowRate2 variable: 0.00
+21:18:09.313 >    flowRate3 variable: 0.00
+21:18:09.334 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:09.335 >    CO2: 669.00 vs 669.00
+21:18:09.341 >    Light: 10837 vs 10837
+21:18:09.341 >    EC: 1656.30 vs 1656.30
+21:18:09.346 >    Voltage: 0.00 vs 0.00
+21:18:09.346 >    Flow1: 0.00 vs 0.00
+21:18:09.346 > 🔍 DEBUG: Source data in ESP32:
+21:18:09.352 >    voltage variable: 0.00
+21:18:09.352 >    current variable: 0.00
+21:18:09.357 >    power variable: 0.00
+21:18:09.357 >    flowRate1 variable: 0.00
+21:18:09.363 >    flowRate2 variable: 0.00
+21:18:09.363 >    flowRate3 variable: 0.00
+21:18:09.383 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:09.384 >    CO2: 669.00 vs 669.00
+21:18:09.389 >    Light: 10837 vs 10837
+21:18:09.389 >    EC: 1656.30 vs 1656.30
+21:18:09.395 >    Voltage: 0.00 vs 0.00
+21:18:09.395 >    Flow1: 0.00 vs 0.00
+21:18:09.395 > 🔍 DEBUG: Source data in ESP32:
+21:18:09.400 >    voltage variable: 0.00
+21:18:09.400 >    current variable: 0.00
+21:18:09.406 >    power variable: 0.00
+21:18:09.406 >    flowRate1 variable: 0.00
+21:18:09.411 >    flowRate2 variable: 0.00
+21:18:09.411 >    flowRate3 variable: 0.00
+21:18:09.432 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:09.433 >    CO2: 669.00 vs 669.00
+21:18:09.438 >    Light: 10837 vs 10837
+21:18:09.438 >    EC: 1656.30 vs 1656.30
+21:18:09.444 >    Voltage: 0.00 vs 0.00
+21:18:09.444 >    Flow1: 0.00 vs 0.00
+21:18:09.444 > 🔍 DEBUG: Source data in ESP32:
+21:18:09.450 >    voltage variable: 0.00
+21:18:09.450 >    current variable: 0.00
+21:18:09.456 >    power variable: 0.00
+21:18:09.456 >    flowRate1 variable: 0.00
+21:18:09.461 >    flowRate2 variable: 0.00
+21:18:09.461 >    flowRate3 variable: 0.00
+21:18:09.483 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:09.483 >    CO2: 669.00 vs 669.00
+21:18:09.489 >    Light: 10837 vs 10837
+21:18:09.489 >    EC: 1656.30 vs 1656.30
+21:18:09.494 >    Voltage: 0.00 vs 0.00
+21:18:09.494 >    Flow1: 0.00 vs 0.00
+21:18:09.494 > 🔍 DEBUG: Source data in ESP32:
+21:18:09.500 >    voltage variable: 0.00
+21:18:09.500 >    current variable: 0.00
+21:18:09.505 >    power variable: 0.00
+21:18:09.505 >    flowRate1 variable: 0.00
+21:18:09.511 >    flowRate2 variable: 0.00
+21:18:09.511 >    flowRate3 variable: 0.00
+21:18:09.533 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:09.533 >    CO2: 669.00 vs 669.00
+21:18:09.539 >    Light: 10837 vs 10837
+21:18:09.539 >    EC: 1656.30 vs 1656.30
+21:18:09.544 >    Voltage: 0.00 vs 0.00
+21:18:09.544 >    Flow1: 0.00 vs 0.00
+21:18:09.544 > 🔍 DEBUG: Source data in ESP32:
+21:18:09.550 >    voltage variable: 0.00
+21:18:09.550 >    current variable: 0.00
+21:18:09.556 >    power variable: 0.00
+21:18:09.556 >    flowRate1 variable: 0.00
+21:18:09.561 >    flowRate2 variable: 0.00
+21:18:09.561 >    flowRate3 variable: 0.00
+21:18:09.584 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:09.584 >    CO2: 669.00 vs 669.00
+21:18:09.590 >    Light: 10837 vs 10837
+21:18:09.590 >    EC: 1656.30 vs 1656.30
+21:18:09.595 >    Voltage: 0.00 vs 0.00
+21:18:09.595 >    Flow1: 0.00 vs 0.00
+21:18:09.595 > 🔍 DEBUG: Source data in ESP32:
+21:18:09.601 >    voltage variable: 0.00
+21:18:09.601 >    current variable: 0.00
+21:18:09.606 >    power variable: 0.00
+21:18:09.606 >    flowRate1 variable: 0.00
+21:18:09.612 >    flowRate2 variable: 0.00
+21:18:09.612 >    flowRate3 variable: 0.00
+21:18:09.633 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:09.634 >    CO2: 669.00 vs 669.00
+21:18:09.640 >    Light: 10837 vs 10837
+21:18:09.640 >    EC: 1656.30 vs 1656.30
+21:18:09.645 >    Voltage: 0.00 vs 0.00
+21:18:09.645 >    Flow1: 0.00 vs 0.00
+21:18:09.645 > 🔍 DEBUG: Source data in ESP32:
+21:18:09.650 >    voltage variable: 0.00
+21:18:09.650 >    current variable: 0.00
+21:18:09.656 >    power variable: 0.00
+21:18:09.656 >    flowRate1 variable: 0.00
+21:18:09.661 >    flowRate2 variable: 0.00
+21:18:09.661 >    flowRate3 variable: 0.00
+21:18:09.682 > 🔍 DEBUG: Data received from Mega2560
+21:18:09.682 >    CO2: 669
+21:18:09.682 >    Air Temp: 25.00
+21:18:09.688 >    Air Humidity: 45.30
+21:18:09.688 >    Light: 10832
+21:18:09.688 >    EC: 1656.30
+21:18:09.693 >    PH: 4.20
+21:18:09.693 >    Water Temp: 23.70
+21:18:09.693 >    Water Level: 0
+21:18:09.693 >    Voltage: 0.00
+21:18:09.699 >    Current: 0.00
+21:18:09.699 >    Power: 0.00
+21:18:09.699 >    Flow1: 0.00
+21:18:09.699 >    Flow2: 0.00
+21:18:09.704 >    Flow3: 0.00
+21:18:09.704 > 🔍 DEBUG: Raw JSON from Mega2560:
+21:18:09.709 > {"msgType":"SENSOR_DATA","co2":669,"airTemp":25,"airHumidity":45.3,"light":10832,"ec":1656.3,"ph":4.2,"waterTemp":23.7}
+21:18:09.715 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:09.721 >    CO2: 669.00 vs 669.00
+21:18:09.725 >    Light: 10832 vs 10832
+21:18:09.725 >    EC: 1656.30 vs 1656.30
+21:18:09.725 >    Voltage: 0.00 vs 0.00
+21:18:09.731 >    Flow1: 0.00 vs 0.00
+21:18:09.731 > 🔍 DEBUG: Source data in ESP32:
+21:18:09.737 >    voltage variable: 0.00
+21:18:09.737 >    current variable: 0.00
+21:18:09.743 >    power variable: 0.00
+21:18:09.743 >    flowRate1 variable: 0.00
+21:18:09.743 >    flowRate2 variable: 0.00
+21:18:09.748 >    flowRate3 variable: 0.00
+21:18:09.759 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:09.759 >    CO2: 669.00 vs 669.00
+21:18:09.765 >    Light: 10832 vs 10832
+21:18:09.765 >    EC: 1656.30 vs 1656.30
+21:18:09.770 >    Voltage: 0.00 vs 0.00
+21:18:09.770 >    Flow1: 0.00 vs 0.00
+21:18:09.770 > 🔍 DEBUG: Source data in ESP32:
+21:18:09.777 >    voltage variable: 0.00
+21:18:09.777 >    current variable: 0.00
+21:18:09.782 >    power variable: 0.00
+21:18:09.782 >    flowRate1 variable: 0.00
+21:18:09.788 >    flowRate2 variable: 0.00
+21:18:09.788 >    flowRate3 variable: 0.00
+21:18:09.797 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+21:18:09.797 > 🔍 DEBUG: fanTimingSentTime = 0
+21:18:09.803 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+21:18:09.808 > Internal fan enabled - Status: Command Sent
+21:18:09.814 > 🕐 Time Conversion Debug:
+21:18:09.814 >    ON: 8.00 → 8h 0m → 480.0 min
+21:18:09.819 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:18:09.819 > 🕐 Time Check: Current=1278.2min, ON=480.0min, OFF=1020.0min
+21:18:09.825 > 💡 Light Control Enabled
+21:18:09.830 >    Light ON: 17.00h, OFF: 6.00h
+21:18:09.830 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:18:09.835 >    Current hour: 21, Current light: 10832 lux
+21:18:09.841 > 🕐 Light Time Check: Current=1278.2min, ON=1020.0min, OFF=360.0min
+21:18:09.847 >    Time condition: 1
+21:18:09.847 >    💡 Light: HOLD - Within hysteresis band, keeping state (10832)
+21:18:09.852 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:18:09.858 >    CO2 ON when <= 1500 ppm
+21:18:09.863 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:18:09.869 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:18:09.875 >    Current CO2: 669 ppm
+21:18:09.880 >    Light State: ON, External fan: OFF
+21:18:09.880 >    🔍 CO2 Conditions Check:
+21:18:09.886 >       Light ON: ✅
+21:18:09.886 >       External Fan OFF: ✅
+21:18:09.886 >       CO2 Low (<= 1500): ✅
+21:18:09.891 >       Can Run CO2: ✅ YES
+21:18:09.897 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:09.897 >    CO2: 669.00 vs 669.00
+21:18:09.903 >    Light: 10832 vs 10832
+21:18:09.903 >    EC: 1656.30 vs 1656.30
+21:18:09.908 >    Voltage: 0.00 vs 0.00
+21:18:09.908 >    Flow1: 0.00 vs 0.00
+21:18:09.908 > 🔍 DEBUG: Source data in ESP32:
+21:18:09.914 >    voltage variable: 0.00
+21:18:09.914 >    current variable: 0.00
+21:18:09.920 >    power variable: 0.00
+21:18:09.920 >    flowRate1 variable: 0.00
+21:18:09.925 >    flowRate2 variable: 0.00
+21:18:09.925 >    flowRate3 variable: 0.00
+21:18:09.950 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:09.950 >    CO2: 669.00 vs 669.00
+21:18:09.956 >    Light: 10832 vs 10832
+21:18:09.956 >    EC: 1656.30 vs 1656.30
+21:18:09.961 >    Voltage: 0.00 vs 0.00
+21:18:09.961 >    Flow1: 0.00 vs 0.00
+21:18:09.961 > 🔍 DEBUG: Source data in ESP32:
+21:18:09.967 >    voltage variable: 0.00
+21:18:09.967 >    current variable: 0.00
+21:18:09.972 >    power variable: 0.00
+21:18:09.972 >    flowRate1 variable: 0.00
+21:18:09.978 >    flowRate2 variable: 0.00
+21:18:09.978 >    flowRate3 variable: 0.00
+21:18:10.003 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:10.003 >    CO2: 669.00 vs 669.00
+21:18:10.009 >    Light: 10832 vs 10832
+21:18:10.009 >    EC: 1656.30 vs 1656.30
+21:18:10.014 >    Voltage: 0.00 vs 0.00
+21:18:10.014 >    Flow1: 0.00 vs 0.00
+21:18:10.014 > 🔍 DEBUG: Source data in ESP32:
+21:18:10.020 >    voltage variable: 0.00
+21:18:10.020 >    current variable: 0.00
+21:18:10.025 >    power variable: 0.00
+21:18:10.025 >    flowRate1 variable: 0.00
+21:18:10.031 >    flowRate2 variable: 0.00
+21:18:10.031 >    flowRate3 variable: 0.00
+21:18:10.059 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:18:10.059 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:10.064 >    CO2: 669.00 vs 669.00
+21:18:10.064 >    Light: 10832 vs 10832
+21:18:10.070 >    EC: 1656.30 vs 1656.30
+21:18:10.070 >    Voltage: 0.00 vs 0.00
+21:18:10.075 >    Flow1: 0.00 vs 0.00
+21:18:10.075 > 🔍 DEBUG: Source data in ESP32:
+21:18:10.081 >    voltage variable: 0.00
+21:18:10.081 >    current variable: 0.00
+21:18:10.081 >    power variable: 0.00
+21:18:10.087 >    flowRate1 variable: 0.00
+21:18:10.087 >    flowRate2 variable: 0.00
+21:18:10.092 >    flowRate3 variable: 0.00
+21:18:10.104 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:10.104 >    CO2: 669.00 vs 669.00
+21:18:10.110 >    Light: 10832 vs 10832
+21:18:10.110 >    EC: 1656.30 vs 1656.30
+21:18:10.115 >    Voltage: 0.00 vs 0.00
+21:18:10.115 >    Flow1: 0.00 vs 0.00
+21:18:10.115 > 🔍 DEBUG: Source data in ESP32:
+21:18:10.121 >    voltage variable: 0.00
+21:18:10.121 >    current variable: 0.00
+21:18:10.127 >    power variable: 0.00
+21:18:10.127 >    flowRate1 variable: 0.00
+21:18:10.132 >    flowRate2 variable: 0.00
+21:18:10.132 >    flowRate3 variable: 0.00
+21:18:10.154 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:10.154 >    CO2: 669.00 vs 669.00
+21:18:10.160 >    Light: 10832 vs 10832
+21:18:10.160 >    EC: 1656.30 vs 1656.30
+21:18:10.165 >    Voltage: 0.00 vs 0.00
+21:18:10.165 >    Flow1: 0.00 vs 0.00
+21:18:10.165 > 🔍 DEBUG: Source data in ESP32:
+21:18:10.170 >    voltage variable: 0.00
+21:18:10.170 >    current variable: 0.00
+21:18:10.176 >    power variable: 0.00
+21:18:10.176 >    flowRate1 variable: 0.00
+21:18:10.181 >    flowRate2 variable: 0.00
+21:18:10.181 >    flowRate3 variable: 0.00
+21:18:10.203 > ⏰ Received timestamp: 1758377891
+21:18:10.204 > ⏰ Received time only hour: 21
+21:18:10.209 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:10.209 >    CO2: 669.00 vs 669.00
+21:18:10.214 >    Light: 10832 vs 10832
+21:18:10.214 >    EC: 1656.30 vs 1656.30
+21:18:10.221 >    Voltage: 0.00 vs 0.00
+21:18:10.221 >    Flow1: 0.00 vs 0.00
+21:18:10.221 > 🔍 DEBUG: Source data in ESP32:
+21:18:10.226 >    voltage variable: 0.00
+21:18:10.226 >    current variable: 0.00
+21:18:10.232 >    power variable: 0.00
+21:18:10.232 >    flowRate1 variable: 0.00
+21:18:10.237 >    flowRate2 variable: 0.00
+21:18:10.237 >    flowRate3 variable: 0.00
+21:18:10.263 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:10.263 >    CO2: 669.00 vs 669.00
+21:18:10.269 >    Light: 10832 vs 10832
+21:18:10.269 >    EC: 1656.30 vs 1656.30
+21:18:10.274 >    Voltage: 0.00 vs 0.00
+21:18:10.274 >    Flow1: 0.00 vs 0.00
+21:18:10.274 > 🔍 DEBUG: Source data in ESP32:
+21:18:10.280 >    voltage variable: 0.00
+21:18:10.280 >    current variable: 0.00
+21:18:10.285 >    power variable: 0.00
+21:18:10.285 >    flowRate1 variable: 0.00
+21:18:10.290 >    flowRate2 variable: 0.00
+21:18:10.290 >    flowRate3 variable: 0.00
+21:18:10.319 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:10.319 >    CO2: 669.00 vs 669.00
+21:18:10.324 >    Light: 10832 vs 10832
+21:18:10.324 >    EC: 1656.30 vs 1656.30
+21:18:10.330 >    Voltage: 0.00 vs 0.00
+21:18:10.330 >    Flow1: 0.00 vs 0.00
+21:18:10.330 > 🔍 DEBUG: Source data in ESP32:
+21:18:10.335 >    voltage variable: 0.00
+21:18:10.335 >    current variable: 0.00
+21:18:10.342 >    power variable: 0.00
+21:18:10.342 >    flowRate1 variable: 0.00
+21:18:10.347 >    flowRate2 variable: 0.00
+21:18:10.347 >    flowRate3 variable: 0.00
+21:18:10.368 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:10.369 >    CO2: 669.00 vs 669.00
+21:18:10.374 >    Light: 10832 vs 10832
+21:18:10.374 >    EC: 1656.30 vs 1656.30
+21:18:10.381 >    Voltage: 0.00 vs 0.00
+21:18:10.381 >    Flow1: 0.00 vs 0.00
+21:18:10.381 > 🔍 DEBUG: Source data in ESP32:
+21:18:10.386 >    voltage variable: 0.00
+21:18:10.386 >    current variable: 0.00
+21:18:10.391 >    power variable: 0.00
+21:18:10.391 >    flowRate1 variable: 0.00
+21:18:10.397 >    flowRate2 variable: 0.00
+21:18:10.397 >    flowRate3 variable: 0.00
+21:18:10.417 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:10.417 >    CO2: 669.00 vs 669.00
+21:18:10.423 >    Light: 10832 vs 10832
+21:18:10.423 >    EC: 1656.30 vs 1656.30
+21:18:10.428 >    Voltage: 0.00 vs 0.00
+21:18:10.428 >    Flow1: 0.00 vs 0.00
+21:18:10.428 > 🔍 DEBUG: Source data in ESP32:
+21:18:10.433 >    voltage variable: 0.00
+21:18:10.433 >    current variable: 0.00
+21:18:10.440 >    power variable: 0.00
+21:18:10.440 >    flowRate1 variable: 0.00
+21:18:10.445 >    flowRate2 variable: 0.00
+21:18:10.445 >    flowRate3 variable: 0.00
+21:18:10.468 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:10.468 >    CO2: 669.00 vs 669.00
+21:18:10.473 >    Light: 10832 vs 10832
+21:18:10.473 >    EC: 1656.30 vs 1656.30
+21:18:10.478 >    Voltage: 0.00 vs 0.00
+21:18:10.478 >    Flow1: 0.00 vs 0.00
+21:18:10.478 > 🔍 DEBUG: Source data in ESP32:
+21:18:10.484 >    voltage variable: 0.00
+21:18:10.484 >    current variable: 0.00
+21:18:10.490 >    power variable: 0.00
+21:18:10.490 >    flowRate1 variable: 0.00
+21:18:10.495 >    flowRate2 variable: 0.00
+21:18:10.495 >    flowRate3 variable: 0.00
+21:18:10.517 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:10.517 >    CO2: 669.00 vs 669.00
+21:18:10.523 >    Light: 10832 vs 10832
+21:18:10.523 >    EC: 1656.30 vs 1656.30
+21:18:10.528 >    Voltage: 0.00 vs 0.00
+21:18:10.528 >    Flow1: 0.00 vs 0.00
+21:18:10.528 > 🔍 DEBUG: Source data in ESP32:
+21:18:10.533 >    voltage variable: 0.00
+21:18:10.533 >    current variable: 0.00
+21:18:10.539 >    power variable: 0.00
+21:18:10.539 >    flowRate1 variable: 0.00
+21:18:10.545 >    flowRate2 variable: 0.00
+21:18:10.545 >    flowRate3 variable: 0.00
+21:18:10.571 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:10.571 >    CO2: 669.00 vs 669.00
+21:18:10.576 >    Light: 10832 vs 10832
+21:18:10.576 >    EC: 1656.30 vs 1656.30
+21:18:10.582 >    Voltage: 0.00 vs 0.00
+21:18:10.582 >    Flow1: 0.00 vs 0.00
+21:18:10.582 > 🔍 DEBUG: Source data in ESP32:
+21:18:10.587 >    voltage variable: 0.00
+21:18:10.587 >    current variable: 0.00
+21:18:10.593 >    power variable: 0.00
+21:18:10.593 >    flowRate1 variable: 0.00
+21:18:10.599 >    flowRate2 variable: 0.00
+21:18:10.599 >    flowRate3 variable: 0.00
+21:18:10.621 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:10.621 >    CO2: 669.00 vs 669.00
+21:18:10.626 >    Light: 10832 vs 10832
+21:18:10.626 >    EC: 1656.30 vs 1656.30
+21:18:10.632 >    Voltage: 0.00 vs 0.00
+21:18:10.632 >    Flow1: 0.00 vs 0.00
+21:18:10.632 > 🔍 DEBUG: Source data in ESP32:
+21:18:10.638 >    voltage variable: 0.00
+21:18:10.638 >    current variable: 0.00
+21:18:10.643 >    power variable: 0.00
+21:18:10.643 >    flowRate1 variable: 0.00
+21:18:10.649 >    flowRate2 variable: 0.00
+21:18:10.649 >    flowRate3 variable: 0.00
+21:18:10.671 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:10.672 >    CO2: 669.00 vs 669.00
+21:18:10.677 >    Light: 10832 vs 10832
+21:18:10.677 >    EC: 1656.30 vs 1656.30
+21:18:10.682 >    Voltage: 0.00 vs 0.00
+21:18:10.682 >    Flow1: 0.00 vs 0.00
+21:18:10.682 > 🔍 DEBUG: Source data in ESP32:
+21:18:10.687 >    voltage variable: 0.00
+21:18:10.687 >    current variable: 0.00
+21:18:10.693 >    power variable: 0.00
+21:18:10.693 >    flowRate1 variable: 0.00
+21:18:10.699 >    flowRate2 variable: 0.00
+21:18:10.699 >    flowRate3 variable: 0.00
+21:18:10.721 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:10.721 >    CO2: 669.00 vs 669.00
+21:18:10.727 >    Light: 10832 vs 10832
+21:18:10.727 >    EC: 1656.30 vs 1656.30
+21:18:10.732 >    Voltage: 0.00 vs 0.00
+21:18:10.732 >    Flow1: 0.00 vs 0.00
+21:18:10.732 > 🔍 DEBUG: Source data in ESP32:
+21:18:10.737 >    voltage variable: 0.00
+21:18:10.737 >    current variable: 0.00
+21:18:10.743 >    power variable: 0.00
+21:18:10.743 >    flowRate1 variable: 0.00
+21:18:10.749 >    flowRate2 variable: 0.00
+21:18:10.749 >    flowRate3 variable: 0.00
+21:18:10.778 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:10.778 >    CO2: 669.00 vs 669.00
+21:18:10.784 >    Light: 10832 vs 10832
+21:18:10.784 >    EC: 1656.30 vs 1656.30
+21:18:10.789 >    Voltage: 0.00 vs 0.00
+21:18:10.789 >    Flow1: 0.00 vs 0.00
+21:18:10.789 > 🔍 DEBUG: Source data in ESP32:
+21:18:10.795 >    voltage variable: 0.00
+21:18:10.795 >    current variable: 0.00
+21:18:10.800 >    power variable: 0.00
+21:18:10.800 >    flowRate1 variable: 0.00
+21:18:10.806 >    flowRate2 variable: 0.00
+21:18:10.806 >    flowRate3 variable: 0.00
+21:18:10.818 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+21:18:10.818 > 🔍 DEBUG: fanTimingSentTime = 0
+21:18:10.823 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+21:18:10.830 > Internal fan enabled - Status: Command Sent
+21:18:10.835 > 🕐 Time Conversion Debug:
+21:18:10.835 >    ON: 8.00 → 8h 0m → 480.0 min
+21:18:10.841 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:18:10.841 > 🕐 Time Check: Current=1278.2min, ON=480.0min, OFF=1020.0min
+21:18:10.846 > 💡 Light Control Enabled
+21:18:10.852 >    Light ON: 17.00h, OFF: 6.00h
+21:18:10.852 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:18:10.858 >    Current hour: 21, Current light: 10832 lux
+21:18:10.863 > 🕐 Light Time Check: Current=1278.2min, ON=1020.0min, OFF=360.0min
+21:18:10.868 >    Time condition: 1
+21:18:10.868 >    💡 Light: HOLD - Within hysteresis band, keeping state (10832)
+21:18:10.874 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:18:10.879 >    CO2 ON when <= 1500 ppm
+21:18:10.885 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:18:10.890 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:18:10.896 >    Current CO2: 669 ppm
+21:18:10.901 >    Light State: ON, External fan: OFF
+21:18:10.901 >    🔍 CO2 Conditions Check:
+21:18:10.907 >       Light ON: ✅
+21:18:10.907 >       External Fan OFF: ✅
+21:18:10.907 >       CO2 Low (<= 1500): ✅
+21:18:10.912 >       Can Run CO2: ✅ YES
+21:18:10.920 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:10.920 >    CO2: 669.00 vs 669.00
+21:18:10.925 >    Light: 10832 vs 10832
+21:18:10.925 >    EC: 1656.30 vs 1656.30
+21:18:10.930 >    Voltage: 0.00 vs 0.00
+21:18:10.930 >    Flow1: 0.00 vs 0.00
+21:18:10.930 > 🔍 DEBUG: Source data in ESP32:
+21:18:10.936 >    voltage variable: 0.00
+21:18:10.936 >    current variable: 0.00
+21:18:10.942 >    power variable: 0.00
+21:18:10.942 >    flowRate1 variable: 0.00
+21:18:10.948 >    flowRate2 variable: 0.00
+21:18:10.948 >    flowRate3 variable: 0.00
+21:18:10.973 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:10.973 >    CO2: 669.00 vs 669.00
+21:18:10.980 >    Light: 10832 vs 10832
+21:18:10.980 >    EC: 1656.30 vs 1656.30
+21:18:10.984 >    Voltage: 0.00 vs 0.00
+21:18:10.984 >    Flow1: 0.00 vs 0.00
+21:18:10.984 > 🔍 DEBUG: Source data in ESP32:
+21:18:10.990 >    voltage variable: 0.00
+21:18:10.990 >    current variable: 0.00
+21:18:10.996 >    power variable: 0.00
+21:18:10.996 >    flowRate1 variable: 0.00
+21:18:11.001 >    flowRate2 variable: 0.00
+21:18:11.001 >    flowRate3 variable: 0.00
+21:18:11.024 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:11.024 >    CO2: 669.00 vs 669.00
+21:18:11.030 >    Light: 10832 vs 10832
+21:18:11.030 >    EC: 1656.30 vs 1656.30
+21:18:11.034 >    Voltage: 0.00 vs 0.00
+21:18:11.034 >    Flow1: 0.00 vs 0.00
+21:18:11.034 > 🔍 DEBUG: Source data in ESP32:
+21:18:11.041 >    voltage variable: 0.00
+21:18:11.041 >    current variable: 0.00
+21:18:11.046 >    power variable: 0.00
+21:18:11.046 >    flowRate1 variable: 0.00
+21:18:11.052 >    flowRate2 variable: 0.00
+21:18:11.052 >    flowRate3 variable: 0.00
+21:18:11.070 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:11.070 >    CO2: 669.00 vs 669.00
+21:18:11.076 >    Light: 10832 vs 10832
+21:18:11.076 >    EC: 1656.30 vs 1656.30
+21:18:11.082 >    Voltage: 0.00 vs 0.00
+21:18:11.082 >    Flow1: 0.00 vs 0.00
+21:18:11.082 > 🔍 DEBUG: Source data in ESP32:
+21:18:11.087 >    voltage variable: 0.00
+21:18:11.087 >    current variable: 0.00
+21:18:11.092 >    power variable: 0.00
+21:18:11.092 >    flowRate1 variable: 0.00
+21:18:11.098 >    flowRate2 variable: 0.00
+21:18:11.098 >    flowRate3 variable: 0.00
+21:18:11.106 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:18:11.121 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:11.121 >    CO2: 669.00 vs 669.00
+21:18:11.126 >    Light: 10832 vs 10832
+21:18:11.126 >    EC: 1656.30 vs 1656.30
+21:18:11.132 >    Voltage: 0.00 vs 0.00
+21:18:11.132 >    Flow1: 0.00 vs 0.00
+21:18:11.132 > 🔍 DEBUG: Source data in ESP32:
+21:18:11.138 >    voltage variable: 0.00
+21:18:11.138 >    current variable: 0.00
+21:18:11.143 >    power variable: 0.00
+21:18:11.143 >    flowRate1 variable: 0.00
+21:18:11.148 >    flowRate2 variable: 0.00
+21:18:11.148 >    flowRate3 variable: 0.00
+21:18:11.171 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:11.171 >    CO2: 669.00 vs 669.00
+21:18:11.176 >    Light: 10832 vs 10832
+21:18:11.176 >    EC: 1656.30 vs 1656.30
+21:18:11.183 >    Voltage: 0.00 vs 0.00
+21:18:11.183 >    Flow1: 0.00 vs 0.00
+21:18:11.183 > 🔍 DEBUG: Source data in ESP32:
+21:18:11.188 >    voltage variable: 0.00
+21:18:11.188 >    current variable: 0.00
+21:18:11.194 >    power variable: 0.00
+21:18:11.194 >    flowRate1 variable: 0.00
+21:18:11.199 >    flowRate2 variable: 0.00
+21:18:11.199 >    flowRate3 variable: 0.00
+21:18:11.221 > ⏰ Received timestamp: 1758377892
+21:18:11.221 > ⏰ Received time only hour: 21
+21:18:11.226 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:11.226 >    CO2: 669.00 vs 669.00
+21:18:11.232 >    Light: 10832 vs 10832
+21:18:11.232 >    EC: 1656.30 vs 1656.30
+21:18:11.237 >    Voltage: 0.00 vs 0.00
+21:18:11.237 >    Flow1: 0.00 vs 0.00
+21:18:11.237 > 🔍 DEBUG: Source data in ESP32:
+21:18:11.242 >    voltage variable: 0.00
+21:18:11.242 >    current variable: 0.00
+21:18:11.248 >    power variable: 0.00
+21:18:11.248 >    flowRate1 variable: 0.00
+21:18:11.254 >    flowRate2 variable: 0.00
+21:18:11.254 >    flowRate3 variable: 0.00
+21:18:11.280 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:11.280 >    CO2: 669.00 vs 669.00
+21:18:11.286 >    Light: 10832 vs 10832
+21:18:11.286 >    EC: 1656.30 vs 1656.30
+21:18:11.291 >    Voltage: 0.00 vs 0.00
+21:18:11.291 >    Flow1: 0.00 vs 0.00
+21:18:11.291 > 🔍 DEBUG: Source data in ESP32:
+21:18:11.297 >    voltage variable: 0.00
+21:18:11.297 >    current variable: 0.00
+21:18:11.302 >    power variable: 0.00
+21:18:11.302 >    flowRate1 variable: 0.00
+21:18:11.308 >    flowRate2 variable: 0.00
+21:18:11.308 >    flowRate3 variable: 0.00
+21:18:11.336 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:11.336 >    CO2: 669.00 vs 669.00
+21:18:11.342 >    Light: 10832 vs 10832
+21:18:11.342 >    EC: 1656.30 vs 1656.30
+21:18:11.348 >    Voltage: 0.00 vs 0.00
+21:18:11.348 >    Flow1: 0.00 vs 0.00
+21:18:11.348 > 🔍 DEBUG: Source data in ESP32:
+21:18:11.353 >    voltage variable: 0.00
+21:18:11.353 >    current variable: 0.00
+21:18:11.358 >    power variable: 0.00
+21:18:11.358 >    flowRate1 variable: 0.00
+21:18:11.364 >    flowRate2 variable: 0.00
+21:18:11.364 >    flowRate3 variable: 0.00
+21:18:11.386 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:11.387 >    CO2: 669.00 vs 669.00
+21:18:11.392 >    Light: 10832 vs 10832
+21:18:11.392 >    EC: 1656.30 vs 1656.30
+21:18:11.397 >    Voltage: 0.00 vs 0.00
+21:18:11.397 >    Flow1: 0.00 vs 0.00
+21:18:11.397 > 🔍 DEBUG: Source data in ESP32:
+21:18:11.403 >    voltage variable: 0.00
+21:18:11.403 >    current variable: 0.00
+21:18:11.408 >    power variable: 0.00
+21:18:11.408 >    flowRate1 variable: 0.00
+21:18:11.413 >    flowRate2 variable: 0.00
+21:18:11.413 >    flowRate3 variable: 0.00
+21:18:11.434 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:11.435 >    CO2: 669.00 vs 669.00
+21:18:11.440 >    Light: 10832 vs 10832
+21:18:11.440 >    EC: 1656.30 vs 1656.30
+21:18:11.446 >    Voltage: 0.00 vs 0.00
+21:18:11.446 >    Flow1: 0.00 vs 0.00
+21:18:11.446 > 🔍 DEBUG: Source data in ESP32:
+21:18:11.451 >    voltage variable: 0.00
+21:18:11.451 >    current variable: 0.00
+21:18:11.456 >    power variable: 0.00
+21:18:11.456 >    flowRate1 variable: 0.00
+21:18:11.462 >    flowRate2 variable: 0.00
+21:18:11.462 >    flowRate3 variable: 0.00
+21:18:11.484 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:11.484 >    CO2: 669.00 vs 669.00
+21:18:11.489 >    Light: 10832 vs 10832
+21:18:11.489 >    EC: 1656.30 vs 1656.30
+21:18:11.496 >    Voltage: 0.00 vs 0.00
+21:18:11.496 >    Flow1: 0.00 vs 0.00
+21:18:11.496 > 🔍 DEBUG: Source data in ESP32:
+21:18:11.501 >    voltage variable: 0.00
+21:18:11.501 >    current variable: 0.00
+21:18:11.506 >    power variable: 0.00
+21:18:11.506 >    flowRate1 variable: 0.00
+21:18:11.512 >    flowRate2 variable: 0.00
+21:18:11.512 >    flowRate3 variable: 0.00
+21:18:11.534 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:11.534 >    CO2: 669.00 vs 669.00
+21:18:11.540 >    Light: 10832 vs 10832
+21:18:11.540 >    EC: 1656.30 vs 1656.30
+21:18:11.546 >    Voltage: 0.00 vs 0.00
+21:18:11.546 >    Flow1: 0.00 vs 0.00
+21:18:11.546 > 🔍 DEBUG: Source data in ESP32:
+21:18:11.551 >    voltage variable: 0.00
+21:18:11.551 >    current variable: 0.00
+21:18:11.556 >    power variable: 0.00
+21:18:11.556 >    flowRate1 variable: 0.00
+21:18:11.561 >    flowRate2 variable: 0.00
+21:18:11.561 >    flowRate3 variable: 0.00
+21:18:11.585 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:11.585 >    CO2: 669.00 vs 669.00
+21:18:11.590 >    Light: 10832 vs 10832
+21:18:11.590 >    EC: 1656.30 vs 1656.30
+21:18:11.596 >    Voltage: 0.00 vs 0.00
+21:18:11.596 >    Flow1: 0.00 vs 0.00
+21:18:11.596 > 🔍 DEBUG: Source data in ESP32:
+21:18:11.602 >    voltage variable: 0.00
+21:18:11.602 >    current variable: 0.00
+21:18:11.607 >    power variable: 0.00
+21:18:11.607 >    flowRate1 variable: 0.00
+21:18:11.613 >    flowRate2 variable: 0.00
+21:18:11.613 >    flowRate3 variable: 0.00
+21:18:11.636 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:11.636 >    CO2: 669.00 vs 669.00
+21:18:11.642 >    Light: 10832 vs 10832
+21:18:11.642 >    EC: 1656.30 vs 1656.30
+21:18:11.647 >    Voltage: 0.00 vs 0.00
+21:18:11.647 >    Flow1: 0.00 vs 0.00
+21:18:11.647 > 🔍 DEBUG: Source data in ESP32:
+21:18:11.653 >    voltage variable: 0.00
+21:18:11.653 >    current variable: 0.00
+21:18:11.659 >    power variable: 0.00
+21:18:11.659 >    flowRate1 variable: 0.00
+21:18:11.664 >    flowRate2 variable: 0.00
+21:18:11.664 >    flowRate3 variable: 0.00
+21:18:11.686 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:11.686 >    CO2: 669.00 vs 669.00
+21:18:11.692 >    Light: 10832 vs 10832
+21:18:11.692 >    EC: 1656.30 vs 1656.30
+21:18:11.697 >    Voltage: 0.00 vs 0.00
+21:18:11.697 >    Flow1: 0.00 vs 0.00
+21:18:11.697 > 🔍 DEBUG: Source data in ESP32:
+21:18:11.703 >    voltage variable: 0.00
+21:18:11.703 >    current variable: 0.00
+21:18:11.709 >    power variable: 0.00
+21:18:11.709 >    flowRate1 variable: 0.00
+21:18:11.714 >    flowRate2 variable: 0.00
+21:18:11.714 >    flowRate3 variable: 0.00
+21:18:11.733 > 🔍 DEBUG: Data received from Mega2560
+21:18:11.733 >    CO2: 669
+21:18:11.733 >    Air Temp: 25.00
+21:18:11.738 >    Air Humidity: 45.30
+21:18:11.738 >    Light: 10829
+21:18:11.738 >    EC: 1656.30
+21:18:11.744 >    PH: 4.20
+21:18:11.744 >    Water Temp: 23.70
+21:18:11.744 >    Water Level: 0
+21:18:11.744 >    Voltage: 0.00
+21:18:11.750 >    Current: 0.00
+21:18:11.750 >    Power: 0.00
+21:18:11.750 >    Flow1: 0.00
+21:18:11.750 >    Flow2: 0.00
+21:18:11.755 >    Flow3: 0.00
+21:18:11.755 > 🔍 DEBUG: Raw JSON from Mega2560:
+21:18:11.761 > {"msgType":"SENSOR_DATA","co2":669,"airTemp":25,"airHumidity":45.3,"light":10829,"ec":1656.3,"ph":4.2,"waterTemp":23.7}
+21:18:11.767 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:11.773 >    CO2: 669.00 vs 669.00
+21:18:11.778 >    Light: 10829 vs 10829
+21:18:11.778 >    EC: 1656.30 vs 1656.30
+21:18:11.778 >    Voltage: 0.00 vs 0.00
+21:18:11.783 >    Flow1: 0.00 vs 0.00
+21:18:11.783 > 🔍 DEBUG: Source data in ESP32:
+21:18:11.789 >    voltage variable: 0.00
+21:18:11.789 >    current variable: 0.00
+21:18:11.795 >    power variable: 0.00
+21:18:11.795 >    flowRate1 variable: 0.00
+21:18:11.795 >    flowRate2 variable: 0.00
+21:18:11.800 >    flowRate3 variable: 0.00
+21:18:11.812 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:11.812 >    CO2: 669.00 vs 669.00
+21:18:11.818 >    Light: 10829 vs 10829
+21:18:11.818 >    EC: 1656.30 vs 1656.30
+21:18:11.824 >    Voltage: 0.00 vs 0.00
+21:18:11.824 >    Flow1: 0.00 vs 0.00
+21:18:11.824 > 🔍 DEBUG: Source data in ESP32:
+21:18:11.828 >    voltage variable: 0.00
+21:18:11.828 >    current variable: 0.00
+21:18:11.834 >    power variable: 0.00
+21:18:11.834 >    flowRate1 variable: 0.00
+21:18:11.840 >    flowRate2 variable: 0.00
+21:18:11.840 >    flowRate3 variable: 0.00
+21:18:11.850 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+21:18:11.850 > 🔍 DEBUG: fanTimingSentTime = 0
+21:18:11.855 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+21:18:11.861 > Internal fan enabled - Status: Command Sent
+21:18:11.866 > 🕐 Time Conversion Debug:
+21:18:11.866 >    ON: 8.00 → 8h 0m → 480.0 min
+21:18:11.873 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:18:11.873 > 🕐 Time Check: Current=1278.2min, ON=480.0min, OFF=1020.0min
+21:18:11.877 > 💡 Light Control Enabled
+21:18:11.883 >    Light ON: 17.00h, OFF: 6.00h
+21:18:11.883 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:18:11.888 >    Current hour: 21, Current light: 10829 lux
+21:18:11.895 > 🕐 Light Time Check: Current=1278.2min, ON=1020.0min, OFF=360.0min
+21:18:11.900 >    Time condition: 1
+21:18:11.900 >    💡 Light: HOLD - Within hysteresis band, keeping state (10829)
+21:18:11.906 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:18:11.912 >    CO2 ON when <= 1500 ppm
+21:18:11.917 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:18:11.922 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:18:11.928 >    Current CO2: 669 ppm
+21:18:11.933 >    Light State: ON, External fan: OFF
+21:18:11.933 >    🔍 CO2 Conditions Check:
+21:18:11.939 >       Light ON: ✅
+21:18:11.939 >       External Fan OFF: ✅
+21:18:11.939 >       CO2 Low (<= 1500): ✅
+21:18:11.944 >       Can Run CO2: ✅ YES
+21:18:11.950 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:11.950 >    CO2: 669.00 vs 669.00
+21:18:11.956 >    Light: 10829 vs 10829
+21:18:11.956 >    EC: 1656.30 vs 1656.30
+21:18:11.961 >    Voltage: 0.00 vs 0.00
+21:18:11.961 >    Flow1: 0.00 vs 0.00
+21:18:11.961 > 🔍 DEBUG: Source data in ESP32:
+21:18:11.967 >    voltage variable: 0.00
+21:18:11.967 >    current variable: 0.00
+21:18:11.973 >    power variable: 0.00
+21:18:11.973 >    flowRate1 variable: 0.00
+21:18:11.978 >    flowRate2 variable: 0.00
+21:18:11.978 >    flowRate3 variable: 0.00
+21:18:12.004 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:12.004 >    CO2: 669.00 vs 669.00
+21:18:12.010 >    Light: 10829 vs 10829
+21:18:12.010 >    EC: 1656.30 vs 1656.30
+21:18:12.016 >    Voltage: 0.00 vs 0.00
+21:18:12.016 >    Flow1: 0.00 vs 0.00
+21:18:12.016 > 🔍 DEBUG: Source data in ESP32:
+21:18:12.022 >    voltage variable: 0.00
+21:18:12.022 >    current variable: 0.00
+21:18:12.027 >    power variable: 0.00
+21:18:12.027 >    flowRate1 variable: 0.00
+21:18:12.032 >    flowRate2 variable: 0.00
+21:18:12.032 >    flowRate3 variable: 0.00
+21:18:12.057 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:12.057 >    CO2: 669.00 vs 669.00
+21:18:12.062 >    Light: 10829 vs 10829
+21:18:12.062 >    EC: 1656.30 vs 1656.30
+21:18:12.068 >    Voltage: 0.00 vs 0.00
+21:18:12.068 >    Flow1: 0.00 vs 0.00
+21:18:12.068 > 🔍 DEBUG: Source data in ESP32:
+21:18:12.073 >    voltage variable: 0.00
+21:18:12.073 >    current variable: 0.00
+21:18:12.079 >    power variable: 0.00
+21:18:12.079 >    flowRate1 variable: 0.00
+21:18:12.084 >    flowRate2 variable: 0.00
+21:18:12.084 >    flowRate3 variable: 0.00
+21:18:12.094 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:18:12.112 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:12.112 >    CO2: 669.00 vs 669.00
+21:18:12.118 >    Light: 10829 vs 10829
+21:18:12.118 >    EC: 1656.30 vs 1656.30
+21:18:12.123 >    Voltage: 0.00 vs 0.00
+21:18:12.123 >    Flow1: 0.00 vs 0.00
+21:18:12.123 > 🔍 DEBUG: Source data in ESP32:
+21:18:12.129 >    voltage variable: 0.00
+21:18:12.129 >    current variable: 0.00
+21:18:12.135 >    power variable: 0.00
+21:18:12.135 >    flowRate1 variable: 0.00
+21:18:12.140 >    flowRate2 variable: 0.00
+21:18:12.140 >    flowRate3 variable: 0.00
+21:18:12.162 > ⏰ Received timestamp: 1758377893
+21:18:12.162 > ⏰ Received time only hour: 21
+21:18:12.168 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:12.168 >    CO2: 669.00 vs 669.00
+21:18:12.173 >    Light: 10829 vs 10829
+21:18:12.173 >    EC: 1656.30 vs 1656.30
+21:18:12.179 >    Voltage: 0.00 vs 0.00
+21:18:12.179 >    Flow1: 0.00 vs 0.00
+21:18:12.179 > 🔍 DEBUG: Source data in ESP32:
+21:18:12.183 >    voltage variable: 0.00
+21:18:12.183 >    current variable: 0.00
+21:18:12.190 >    power variable: 0.00
+21:18:12.190 >    flowRate1 variable: 0.00
+21:18:12.195 >    flowRate2 variable: 0.00
+21:18:12.195 >    flowRate3 variable: 0.00
+21:18:12.210 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:12.210 >    CO2: 669.00 vs 669.00
+21:18:12.215 >    Light: 10829 vs 10829
+21:18:12.215 >    EC: 1656.30 vs 1656.30
+21:18:12.221 >    Voltage: 0.00 vs 0.00
+21:18:12.221 >    Flow1: 0.00 vs 0.00
+21:18:12.221 > 🔍 DEBUG: Source data in ESP32:
+21:18:12.227 >    voltage variable: 0.00
+21:18:12.227 >    current variable: 0.00
+21:18:12.232 >    power variable: 0.00
+21:18:12.232 >    flowRate1 variable: 0.00
+21:18:12.238 >    flowRate2 variable: 0.00
+21:18:12.238 >    flowRate3 variable: 0.00
+21:18:12.261 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:12.261 >    CO2: 669.00 vs 669.00
+21:18:12.266 >    Light: 10829 vs 10829
+21:18:12.266 >    EC: 1656.30 vs 1656.30
+21:18:12.272 >    Voltage: 0.00 vs 0.00
+21:18:12.272 >    Flow1: 0.00 vs 0.00
+21:18:12.272 > 🔍 DEBUG: Source data in ESP32:
+21:18:12.278 >    voltage variable: 0.00
+21:18:12.278 >    current variable: 0.00
+21:18:12.283 >    power variable: 0.00
+21:18:12.283 >    flowRate1 variable: 0.00
+21:18:12.289 >    flowRate2 variable: 0.00
+21:18:12.289 >    flowRate3 variable: 0.00
+21:18:12.317 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:12.318 >    CO2: 669.00 vs 669.00
+21:18:12.325 >    Light: 10829 vs 10829
+21:18:12.325 >    EC: 1656.30 vs 1656.30
+21:18:12.329 >    Voltage: 0.00 vs 0.00
+21:18:12.329 >    Flow1: 0.00 vs 0.00
+21:18:12.329 > 🔍 DEBUG: Source data in ESP32:
+21:18:12.335 >    voltage variable: 0.00
+21:18:12.335 >    current variable: 0.00
+21:18:12.340 >    power variable: 0.00
+21:18:12.340 >    flowRate1 variable: 0.00
+21:18:12.346 >    flowRate2 variable: 0.00
+21:18:12.346 >    flowRate3 variable: 0.00
+21:18:12.375 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:12.375 >    CO2: 669.00 vs 669.00
+21:18:12.380 >    Light: 10829 vs 10829
+21:18:12.380 >    EC: 1656.30 vs 1656.30
+21:18:12.387 >    Voltage: 0.00 vs 0.00
+21:18:12.387 >    Flow1: 0.00 vs 0.00
+21:18:12.387 > 🔍 DEBUG: Source data in ESP32:
+21:18:12.391 >    voltage variable: 0.00
+21:18:12.391 >    current variable: 0.00
+21:18:12.396 >    power variable: 0.00
+21:18:12.396 >    flowRate1 variable: 0.00
+21:18:12.401 >    flowRate2 variable: 0.00
+21:18:12.401 >    flowRate3 variable: 0.00
+21:18:12.424 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:12.425 >    CO2: 669.00 vs 669.00
+21:18:12.429 >    Light: 10829 vs 10829
+21:18:12.429 >    EC: 1656.30 vs 1656.30
+21:18:12.435 >    Voltage: 0.00 vs 0.00
+21:18:12.435 >    Flow1: 0.00 vs 0.00
+21:18:12.435 > 🔍 DEBUG: Source data in ESP32:
+21:18:12.440 >    voltage variable: 0.00
+21:18:12.440 >    current variable: 0.00
+21:18:12.447 >    power variable: 0.00
+21:18:12.447 >    flowRate1 variable: 0.00
+21:18:12.452 >    flowRate2 variable: 0.00
+21:18:12.452 >    flowRate3 variable: 0.00
+21:18:12.472 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:12.472 >    CO2: 669.00 vs 669.00
+21:18:12.478 >    Light: 10829 vs 10829
+21:18:12.478 >    EC: 1656.30 vs 1656.30
+21:18:12.483 >    Voltage: 0.00 vs 0.00
+21:18:12.483 >    Flow1: 0.00 vs 0.00
+21:18:12.483 > 🔍 DEBUG: Source data in ESP32:
+21:18:12.489 >    voltage variable: 0.00
+21:18:12.489 >    current variable: 0.00
+21:18:12.494 >    power variable: 0.00
+21:18:12.494 >    flowRate1 variable: 0.00
+21:18:12.500 >    flowRate2 variable: 0.00
+21:18:12.500 >    flowRate3 variable: 0.00
+21:18:12.521 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:12.522 >    CO2: 669.00 vs 669.00
+21:18:12.527 >    Light: 10829 vs 10829
+21:18:12.527 >    EC: 1656.30 vs 1656.30
+21:18:12.533 >    Voltage: 0.00 vs 0.00
+21:18:12.533 >    Flow1: 0.00 vs 0.00
+21:18:12.533 > 🔍 DEBUG: Source data in ESP32:
+21:18:12.539 >    voltage variable: 0.00
+21:18:12.539 >    current variable: 0.00
+21:18:12.544 >    power variable: 0.00
+21:18:12.544 >    flowRate1 variable: 0.00
+21:18:12.549 >    flowRate2 variable: 0.00
+21:18:12.549 >    flowRate3 variable: 0.00
+21:18:12.572 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:12.572 >    CO2: 669.00 vs 669.00
+21:18:12.577 >    Light: 10829 vs 10829
+21:18:12.577 >    EC: 1656.30 vs 1656.30
+21:18:12.583 >    Voltage: 0.00 vs 0.00
+21:18:12.583 >    Flow1: 0.00 vs 0.00
+21:18:12.583 > 🔍 DEBUG: Source data in ESP32:
+21:18:12.588 >    voltage variable: 0.00
+21:18:12.588 >    current variable: 0.00
+21:18:12.594 >    power variable: 0.00
+21:18:12.594 >    flowRate1 variable: 0.00
+21:18:12.599 >    flowRate2 variable: 0.00
+21:18:12.599 >    flowRate3 variable: 0.00
+21:18:12.625 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:12.625 >    CO2: 669.00 vs 669.00
+21:18:12.630 >    Light: 10829 vs 10829
+21:18:12.630 >    EC: 1656.30 vs 1656.30
+21:18:12.636 >    Voltage: 0.00 vs 0.00
+21:18:12.636 >    Flow1: 0.00 vs 0.00
+21:18:12.636 > 🔍 DEBUG: Source data in ESP32:
+21:18:12.642 >    voltage variable: 0.00
+21:18:12.642 >    current variable: 0.00
+21:18:12.648 >    power variable: 0.00
+21:18:12.648 >    flowRate1 variable: 0.00
+21:18:12.653 >    flowRate2 variable: 0.00
+21:18:12.653 >    flowRate3 variable: 0.00
+21:18:12.674 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:12.675 >    CO2: 669.00 vs 669.00
+21:18:12.680 >    Light: 10829 vs 10829
+21:18:12.680 >    EC: 1656.30 vs 1656.30
+21:18:12.686 >    Voltage: 0.00 vs 0.00
+21:18:12.686 >    Flow1: 0.00 vs 0.00
+21:18:12.686 > 🔍 DEBUG: Source data in ESP32:
+21:18:12.691 >    voltage variable: 0.00
+21:18:12.691 >    current variable: 0.00
+21:18:12.696 >    power variable: 0.00
+21:18:12.696 >    flowRate1 variable: 0.00
+21:18:12.702 >    flowRate2 variable: 0.00
+21:18:12.702 >    flowRate3 variable: 0.00
+21:18:12.726 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:12.726 >    CO2: 669.00 vs 669.00
+21:18:12.730 >    Light: 10829 vs 10829
+21:18:12.730 >    EC: 1656.30 vs 1656.30
+21:18:12.736 >    Voltage: 0.00 vs 0.00
+21:18:12.736 >    Flow1: 0.00 vs 0.00
+21:18:12.736 > 🔍 DEBUG: Source data in ESP32:
+21:18:12.742 >    voltage variable: 0.00
+21:18:12.742 >    current variable: 0.00
+21:18:12.747 >    power variable: 0.00
+21:18:12.747 >    flowRate1 variable: 0.00
+21:18:12.752 >    flowRate2 variable: 0.00
+21:18:12.752 >    flowRate3 variable: 0.00
+21:18:12.765 > 📺 BeeNeXT: Optimized data sent - CO2:669.00, EC:1656.30, PH:4.20, Temp:25.0°C
+21:18:12.773 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:12.773 >    CO2: 669.00 vs 669.00
+21:18:12.779 >    Light: 10829 vs 10829
+21:18:12.779 >    EC: 1656.30 vs 1656.30
+21:18:12.785 >    Voltage: 0.00 vs 0.00
+21:18:12.785 >    Flow1: 0.00 vs 0.00
+21:18:12.785 > 🔍 DEBUG: Source data in ESP32:
+21:18:12.791 >    voltage variable: 0.00
+21:18:12.791 >    current variable: 0.00
+21:18:12.797 >    power variable: 0.00
+21:18:12.797 >    flowRate1 variable: 0.00
+21:18:12.802 >    flowRate2 variable: 0.00
+21:18:12.802 >    flowRate3 variable: 0.00
+21:18:12.831 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:12.831 >    CO2: 669.00 vs 669.00
+21:18:12.836 >    Light: 10829 vs 10829
+21:18:12.836 >    EC: 1656.30 vs 1656.30
+21:18:12.842 >    Voltage: 0.00 vs 0.00
+21:18:12.842 >    Flow1: 0.00 vs 0.00
+21:18:12.842 > 🔍 DEBUG: Source data in ESP32:
+21:18:12.848 >    voltage variable: 0.00
+21:18:12.848 >    current variable: 0.00
+21:18:12.854 >    power variable: 0.00
+21:18:12.854 >    flowRate1 variable: 0.00
+21:18:12.859 >    flowRate2 variable: 0.00
+21:18:12.859 >    flowRate3 variable: 0.00
+21:18:12.872 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+21:18:12.872 > 🔍 DEBUG: fanTimingSentTime = 0
+21:18:12.877 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+21:18:12.883 > Internal fan enabled - Status: Command Sent
+21:18:12.888 > 🕐 Time Conversion Debug:
+21:18:12.888 >    ON: 8.00 → 8h 0m → 480.0 min
+21:18:12.894 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:18:12.894 > 🕐 Time Check: Current=1278.2min, ON=480.0min, OFF=1020.0min
+21:18:12.899 > 💡 Light Control Enabled
+21:18:12.905 >    Light ON: 17.00h, OFF: 6.00h
+21:18:12.905 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:18:12.910 >    Current hour: 21, Current light: 10829 lux
+21:18:12.916 > 🕐 Light Time Check: Current=1278.2min, ON=1020.0min, OFF=360.0min
+21:18:12.922 >    Time condition: 1
+21:18:12.922 >    💡 Light: HOLD - Within hysteresis band, keeping state (10829)
+21:18:12.926 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:18:12.932 >    CO2 ON when <= 1500 ppm
+21:18:12.938 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:18:12.943 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:18:12.948 >    Current CO2: 669 ppm
+21:18:12.954 >    Light State: ON, External fan: OFF
+21:18:12.954 >    🔍 CO2 Conditions Check:
+21:18:12.959 >       Light ON: ✅
+21:18:12.959 >       External Fan OFF: ✅
+21:18:12.959 >       CO2 Low (<= 1500): ✅
+21:18:12.966 >       Can Run CO2: ✅ YES
+21:18:12.973 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:12.973 >    CO2: 669.00 vs 669.00
+21:18:12.979 >    Light: 10829 vs 10829
+21:18:12.979 >    EC: 1656.30 vs 1656.30
+21:18:12.984 >    Voltage: 0.00 vs 0.00
+21:18:12.984 >    Flow1: 0.00 vs 0.00
+21:18:12.984 > 🔍 DEBUG: Source data in ESP32:
+21:18:12.990 >    voltage variable: 0.00
+21:18:12.990 >    current variable: 0.00
+21:18:12.995 >    power variable: 0.00
+21:18:12.995 >    flowRate1 variable: 0.00
+21:18:13.001 >    flowRate2 variable: 0.00
+21:18:13.001 >    flowRate3 variable: 0.00
+21:18:13.025 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:13.025 >    CO2: 669.00 vs 669.00
+21:18:13.030 >    Light: 10829 vs 10829
+21:18:13.030 >    EC: 1656.30 vs 1656.30
+21:18:13.036 >    Voltage: 0.00 vs 0.00
+21:18:13.036 >    Flow1: 0.00 vs 0.00
+21:18:13.036 > 🔍 DEBUG: Source data in ESP32:
+21:18:13.041 >    voltage variable: 0.00
+21:18:13.041 >    current variable: 0.00
+21:18:13.047 >    power variable: 0.00
+21:18:13.047 >    flowRate1 variable: 0.00
+21:18:13.052 >    flowRate2 variable: 0.00
+21:18:13.052 >    flowRate3 variable: 0.00
+21:18:13.075 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:13.075 >    CO2: 669.00 vs 669.00
+21:18:13.080 >    Light: 10829 vs 10829
+21:18:13.080 >    EC: 1656.30 vs 1656.30
+21:18:13.086 >    Voltage: 0.00 vs 0.00
+21:18:13.086 >    Flow1: 0.00 vs 0.00
+21:18:13.086 > 🔍 DEBUG: Source data in ESP32:
+21:18:13.092 >    voltage variable: 0.00
+21:18:13.092 >    current variable: 0.00
+21:18:13.097 >    power variable: 0.00
+21:18:13.097 >    flowRate1 variable: 0.00
+21:18:13.103 >    flowRate2 variable: 0.00
+21:18:13.103 >    flowRate3 variable: 0.00
+21:18:13.108 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:18:13.122 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:13.122 >    CO2: 669.00 vs 669.00
+21:18:13.127 >    Light: 10829 vs 10829
+21:18:13.127 >    EC: 1656.30 vs 1656.30
+21:18:13.133 >    Voltage: 0.00 vs 0.00
+21:18:13.133 >    Flow1: 0.00 vs 0.00
+21:18:13.133 > 🔍 DEBUG: Source data in ESP32:
+21:18:13.139 >    voltage variable: 0.00
+21:18:13.139 >    current variable: 0.00
+21:18:13.144 >    power variable: 0.00
+21:18:13.144 >    flowRate1 variable: 0.00
+21:18:13.150 >    flowRate2 variable: 0.00
+21:18:13.150 >    flowRate3 variable: 0.00
+21:18:13.174 > ⏰ Received timestamp: 1758377894
+21:18:13.175 > ⏰ Received time only hour: 21
+21:18:13.181 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:13.181 >    CO2: 669.00 vs 669.00
+21:18:13.186 >    Light: 10829 vs 10829
+21:18:13.186 >    EC: 1656.30 vs 1656.30
+21:18:13.192 >    Voltage: 0.00 vs 0.00
+21:18:13.192 >    Flow1: 0.00 vs 0.00
+21:18:13.192 > 🔍 DEBUG: Source data in ESP32:
+21:18:13.197 >    voltage variable: 0.00
+21:18:13.197 >    current variable: 0.00
+21:18:13.203 >    power variable: 0.00
+21:18:13.203 >    flowRate1 variable: 0.00
+21:18:13.208 >    flowRate2 variable: 0.00
+21:18:13.208 >    flowRate3 variable: 0.00
+21:18:13.223 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:13.223 >    CO2: 669.00 vs 669.00
+21:18:13.229 >    Light: 10829 vs 10829
+21:18:13.229 >    EC: 1656.30 vs 1656.30
+21:18:13.234 >    Voltage: 0.00 vs 0.00
+21:18:13.234 >    Flow1: 0.00 vs 0.00
+21:18:13.234 > 🔍 DEBUG: Source data in ESP32:
+21:18:13.240 >    voltage variable: 0.00
+21:18:13.240 >    current variable: 0.00
+21:18:13.245 >    power variable: 0.00
+21:18:13.245 >    flowRate1 variable: 0.00
+21:18:13.251 >    flowRate2 variable: 0.00
+21:18:13.251 >    flowRate3 variable: 0.00
+21:18:13.272 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:13.272 >    CO2: 669.00 vs 669.00
+21:18:13.279 >    Light: 10829 vs 10829
+21:18:13.279 >    EC: 1656.30 vs 1656.30
+21:18:13.284 >    Voltage: 0.00 vs 0.00
+21:18:13.284 >    Flow1: 0.00 vs 0.00
+21:18:13.284 > 🔍 DEBUG: Source data in ESP32:
+21:18:13.290 >    voltage variable: 0.00
+21:18:13.290 >    current variable: 0.00
+21:18:13.295 >    power variable: 0.00
+21:18:13.295 >    flowRate1 variable: 0.00
+21:18:13.301 >    flowRate2 variable: 0.00
+21:18:13.301 >    flowRate3 variable: 0.00
+21:18:13.328 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:13.328 >    CO2: 669.00 vs 669.00
+21:18:13.334 >    Light: 10829 vs 10829
+21:18:13.334 >    EC: 1656.30 vs 1656.30
+21:18:13.339 >    Voltage: 0.00 vs 0.00
+21:18:13.339 >    Flow1: 0.00 vs 0.00
+21:18:13.339 > 🔍 DEBUG: Source data in ESP32:
+21:18:13.344 >    voltage variable: 0.00
+21:18:13.344 >    current variable: 0.00
+21:18:13.349 >    power variable: 0.00
+21:18:13.349 >    flowRate1 variable: 0.00
+21:18:13.355 >    flowRate2 variable: 0.00
+21:18:13.355 >    flowRate3 variable: 0.00
+21:18:13.379 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:13.380 >    CO2: 669.00 vs 669.00
+21:18:13.385 >    Light: 10829 vs 10829
+21:18:13.385 >    EC: 1656.30 vs 1656.30
+21:18:13.391 >    Voltage: 0.00 vs 0.00
+21:18:13.391 >    Flow1: 0.00 vs 0.00
+21:18:13.391 > 🔍 DEBUG: Source data in ESP32:
+21:18:13.396 >    voltage variable: 0.00
+21:18:13.396 >    current variable: 0.00
+21:18:13.403 >    power variable: 0.00
+21:18:13.403 >    flowRate1 variable: 0.00
+21:18:13.408 >    flowRate2 variable: 0.00
+21:18:13.408 >    flowRate3 variable: 0.00
+21:18:13.434 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:13.434 >    CO2: 669.00 vs 669.00
+21:18:13.439 >    Light: 10829 vs 10829
+21:18:13.439 >    EC: 1656.30 vs 1656.30
+21:18:13.445 >    Voltage: 0.00 vs 0.00
+21:18:13.445 >    Flow1: 0.00 vs 0.00
+21:18:13.445 > 🔍 DEBUG: Source data in ESP32:
+21:18:13.450 >    voltage variable: 0.00
+21:18:13.450 >    current variable: 0.00
+21:18:13.456 >    power variable: 0.00
+21:18:13.456 >    flowRate1 variable: 0.00
+21:18:13.461 >    flowRate2 variable: 0.00
+21:18:13.461 >    flowRate3 variable: 0.00
+21:18:13.485 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:13.485 >    CO2: 669.00 vs 669.00
+21:18:13.491 >    Light: 10829 vs 10829
+21:18:13.491 >    EC: 1656.30 vs 1656.30
+21:18:13.496 >    Voltage: 0.00 vs 0.00
+21:18:13.496 >    Flow1: 0.00 vs 0.00
+21:18:13.496 > 🔍 DEBUG: Source data in ESP32:
+21:18:13.502 >    voltage variable: 0.00
+21:18:13.502 >    current variable: 0.00
+21:18:13.508 >    power variable: 0.00
+21:18:13.508 >    flowRate1 variable: 0.00
+21:18:13.513 >    flowRate2 variable: 0.00
+21:18:13.513 >    flowRate3 variable: 0.00
+21:18:13.531 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:13.531 >    CO2: 669.00 vs 669.00
+21:18:13.537 >    Light: 10829 vs 10829
+21:18:13.537 >    EC: 1656.30 vs 1656.30
+21:18:13.542 >    Voltage: 0.00 vs 0.00
+21:18:13.542 >    Flow1: 0.00 vs 0.00
+21:18:13.542 > 🔍 DEBUG: Source data in ESP32:
+21:18:13.548 >    voltage variable: 0.00
+21:18:13.548 >    current variable: 0.00
+21:18:13.553 >    power variable: 0.00
+21:18:13.553 >    flowRate1 variable: 0.00
+21:18:13.559 >    flowRate2 variable: 0.00
+21:18:13.559 >    flowRate3 variable: 0.00
+21:18:13.581 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:13.581 >    CO2: 669.00 vs 669.00
+21:18:13.586 >    Light: 10829 vs 10829
+21:18:13.586 >    EC: 1656.30 vs 1656.30
+21:18:13.592 >    Voltage: 0.00 vs 0.00
+21:18:13.592 >    Flow1: 0.00 vs 0.00
+21:18:13.592 > 🔍 DEBUG: Source data in ESP32:
+21:18:13.597 >    voltage variable: 0.00
+21:18:13.597 >    current variable: 0.00
+21:18:13.604 >    power variable: 0.00
+21:18:13.604 >    flowRate1 variable: 0.00
+21:18:13.610 >    flowRate2 variable: 0.00
+21:18:13.610 >    flowRate3 variable: 0.00
+21:18:13.632 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:13.632 >    CO2: 669.00 vs 669.00
+21:18:13.638 >    Light: 10829 vs 10829
+21:18:13.638 >    EC: 1656.30 vs 1656.30
+21:18:13.643 >    Voltage: 0.00 vs 0.00
+21:18:13.643 >    Flow1: 0.00 vs 0.00
+21:18:13.643 > 🔍 DEBUG: Source data in ESP32:
+21:18:13.648 >    voltage variable: 0.00
+21:18:13.648 >    current variable: 0.00
+21:18:13.654 >    power variable: 0.00
+21:18:13.654 >    flowRate1 variable: 0.00
+21:18:13.660 >    flowRate2 variable: 0.00
+21:18:13.660 >    flowRate3 variable: 0.00
+21:18:13.683 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:13.683 >    CO2: 669.00 vs 669.00
+21:18:13.688 >    Light: 10829 vs 10829
+21:18:13.688 >    EC: 1656.30 vs 1656.30
+21:18:13.694 >    Voltage: 0.00 vs 0.00
+21:18:13.694 >    Flow1: 0.00 vs 0.00
+21:18:13.694 > 🔍 DEBUG: Source data in ESP32:
+21:18:13.699 >    voltage variable: 0.00
+21:18:13.699 >    current variable: 0.00
+21:18:13.705 >    power variable: 0.00
+21:18:13.705 >    flowRate1 variable: 0.00
+21:18:13.711 >    flowRate2 variable: 0.00
+21:18:13.711 >    flowRate3 variable: 0.00
+21:18:13.721 > 🔍 DEBUG: Data received from Mega2560
+21:18:13.721 >    CO2: 669
+21:18:13.721 >    Air Temp: 25.00
+21:18:13.726 >    Air Humidity: 45.30
+21:18:13.726 >    Light: 10829
+21:18:13.726 >    EC: 1656.30
+21:18:13.733 >    PH: 4.20
+21:18:13.733 >    Water Temp: 23.70
+21:18:13.733 >    Water Level: 0
+21:18:13.733 >    Voltage: 0.00
+21:18:13.738 >    Current: 0.00
+21:18:13.738 >    Power: 0.00
+21:18:13.738 >    Flow1: 0.00
+21:18:13.738 >    Flow2: 0.00
+21:18:13.744 >    Flow3: 0.00
+21:18:13.744 > 🔍 DEBUG: Raw JSON from Mega2560:
+21:18:13.749 > {"msgType":"SENSOR_DATA","co2":669,"airTemp":25,"airHumidity":45.3,"light":10829,"ec":1656.3,"ph":4.2,"waterTemp":23.7}
+21:18:13.755 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:13.760 >    CO2: 669.00 vs 669.00
+21:18:13.765 >    Light: 10829 vs 10829
+21:18:13.765 >    EC: 1656.30 vs 1656.30
+21:18:13.765 >    Voltage: 0.00 vs 0.00
+21:18:13.771 >    Flow1: 0.00 vs 0.00
+21:18:13.771 > 🔍 DEBUG: Source data in ESP32:
+21:18:13.777 >    voltage variable: 0.00
+21:18:13.777 >    current variable: 0.00
+21:18:13.782 >    power variable: 0.00
+21:18:13.782 >    flowRate1 variable: 0.00
+21:18:13.782 >    flowRate2 variable: 0.00
+21:18:13.787 >    flowRate3 variable: 0.00
+21:18:13.796 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:13.796 >    CO2: 669.00 vs 669.00
+21:18:13.802 >    Light: 10829 vs 10829
+21:18:13.802 >    EC: 1656.30 vs 1656.30
+21:18:13.807 >    Voltage: 0.00 vs 0.00
+21:18:13.807 >    Flow1: 0.00 vs 0.00
+21:18:13.807 > 🔍 DEBUG: Source data in ESP32:
+21:18:13.812 >    voltage variable: 0.00
+21:18:13.812 >    current variable: 0.00
+21:18:13.819 >    power variable: 0.00
+21:18:13.819 >    flowRate1 variable: 0.00
+21:18:13.823 >    flowRate2 variable: 0.00
+21:18:13.823 >    flowRate3 variable: 0.00
+21:18:13.843 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:13.843 >    CO2: 669.00 vs 669.00
+21:18:13.849 >    Light: 10829 vs 10829
+21:18:13.849 >    EC: 1656.30 vs 1656.30
+21:18:13.854 >    Voltage: 0.00 vs 0.00
+21:18:13.854 >    Flow1: 0.00 vs 0.00
+21:18:13.854 > 🔍 DEBUG: Source data in ESP32:
+21:18:13.860 >    voltage variable: 0.00
+21:18:13.860 >    current variable: 0.00
+21:18:13.865 >    power variable: 0.00
+21:18:13.865 >    flowRate1 variable: 0.00
+21:18:13.870 >    flowRate2 variable: 0.00
+21:18:13.870 >    flowRate3 variable: 0.00
+21:18:13.881 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+21:18:13.881 > 🔍 DEBUG: fanTimingSentTime = 0
+21:18:13.886 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+21:18:13.892 > Internal fan enabled - Status: Command Sent
+21:18:13.897 > 🕐 Time Conversion Debug:
+21:18:13.897 >    ON: 8.00 → 8h 0m → 480.0 min
+21:18:13.903 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:18:13.903 > 🕐 Time Check: Current=1278.2min, ON=480.0min, OFF=1020.0min
+21:18:13.908 > 💡 Light Control Enabled
+21:18:13.914 >    Light ON: 17.00h, OFF: 6.00h
+21:18:13.914 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:18:13.919 >    Current hour: 21, Current light: 10829 lux
+21:18:13.925 > 🕐 Light Time Check: Current=1278.2min, ON=1020.0min, OFF=360.0min
+21:18:13.931 >    Time condition: 1
+21:18:13.931 >    💡 Light: HOLD - Within hysteresis band, keeping state (10829)
+21:18:13.936 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:18:13.942 >    CO2 ON when <= 1500 ppm
+21:18:13.948 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:18:13.953 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:18:13.958 >    Current CO2: 669 ppm
+21:18:13.964 >    Light State: ON, External fan: OFF
+21:18:13.964 >    🔍 CO2 Conditions Check:
+21:18:13.970 >       Light ON: ✅
+21:18:13.970 >       External Fan OFF: ✅
+21:18:13.970 >       CO2 Low (<= 1500): ✅
+21:18:13.975 >       Can Run CO2: ✅ YES
+21:18:13.975 > 🌱 CO2 Cycle Debug:
+21:18:13.980 >    - Interval: 10s (10000ms)
+21:18:13.980 >    - Duration: 20s (20000ms)
+21:18:13.986 >    - Current Time: 26003ms
+21:18:13.986 >    - Cycle Active: YES
+21:18:13.986 >    - Waiting for Next: NO
+21:18:13.992 >    - CO2 State: ON
+21:18:13.992 > 🔌 Sent relay status command (10s interval): RELAY:10000001
+21:18:13.997 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=1 (CO2)
+21:18:14.012 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:14.012 >    CO2: 669.00 vs 669.00
+21:18:14.017 >    Light: 10829 vs 10829
+21:18:14.017 >    EC: 1656.30 vs 1656.30
+21:18:14.023 >    Voltage: 0.00 vs 0.00
+21:18:14.023 >    Flow1: 0.00 vs 0.00
+21:18:14.023 > 🔍 DEBUG: Source data in ESP32:
+21:18:14.029 >    voltage variable: 0.00
+21:18:14.029 >    current variable: 0.00
+21:18:14.034 >    power variable: 0.00
+21:18:14.034 >    flowRate1 variable: 0.00
+21:18:14.040 >    flowRate2 variable: 0.00
+21:18:14.040 >    flowRate3 variable: 0.00
+21:18:14.048 > ✅ Mega accepted relay command
+21:18:14.066 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:14.066 >    CO2: 669.00 vs 669.00
+21:18:14.072 >    Light: 10829 vs 10829
+21:18:14.072 >    EC: 1656.30 vs 1656.30
+21:18:14.077 >    Voltage: 0.00 vs 0.00
+21:18:14.077 >    Flow1: 0.00 vs 0.00
+21:18:14.077 > 🔍 DEBUG: Source data in ESP32:
+21:18:14.084 >    voltage variable: 0.00
+21:18:14.084 >    current variable: 0.00
+21:18:14.089 >    power variable: 0.00
+21:18:14.089 >    flowRate1 variable: 0.00
+21:18:14.095 >    flowRate2 variable: 0.00
+21:18:14.095 >    flowRate3 variable: 0.00
+21:18:14.106 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:18:14.130 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:14.130 >    CO2: 669.00 vs 669.00
+21:18:14.135 >    Light: 10829 vs 10829
+21:18:14.135 >    EC: 1656.30 vs 1656.30
+21:18:14.141 >    Voltage: 0.00 vs 0.00
+21:18:14.141 >    Flow1: 0.00 vs 0.00
+21:18:14.141 > 🔍 DEBUG: Source data in ESP32:
+21:18:14.146 >    voltage variable: 0.00
+21:18:14.146 >    current variable: 0.00
+21:18:14.152 >    power variable: 0.00
+21:18:14.152 >    flowRate1 variable: 0.00
+21:18:14.158 >    flowRate2 variable: 0.00
+21:18:14.158 >    flowRate3 variable: 0.00
+21:18:14.174 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:14.174 >    CO2: 669.00 vs 669.00
+21:18:14.180 >    Light: 10829 vs 10829
+21:18:14.180 >    EC: 1656.30 vs 1656.30
+21:18:14.186 >    Voltage: 0.00 vs 0.00
+21:18:14.186 >    Flow1: 0.00 vs 0.00
+21:18:14.186 > 🔍 DEBUG: Source data in ESP32:
+21:18:14.191 >    voltage variable: 0.00
+21:18:14.191 >    current variable: 0.00
+21:18:14.196 >    power variable: 0.00
+21:18:14.196 >    flowRate1 variable: 0.00
+21:18:14.202 >    flowRate2 variable: 0.00
+21:18:14.202 >    flowRate3 variable: 0.00
+21:18:14.222 > ⏰ Received timestamp: 1758377895
+21:18:14.222 > ⏰ Received time only hour: 21
+21:18:14.228 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:14.228 >    CO2: 669.00 vs 669.00
+21:18:14.233 >    Light: 10829 vs 10829
+21:18:14.233 >    EC: 1656.30 vs 1656.30
+21:18:14.239 >    Voltage: 0.00 vs 0.00
+21:18:14.239 >    Flow1: 0.00 vs 0.00
+21:18:14.239 > 🔍 DEBUG: Source data in ESP32:
+21:18:14.244 >    voltage variable: 0.00
+21:18:14.244 >    current variable: 0.00
+21:18:14.250 >    power variable: 0.00
+21:18:14.250 >    flowRate1 variable: 0.00
+21:18:14.256 >    flowRate2 variable: 0.00
+21:18:14.256 >    flowRate3 variable: 0.00
+21:18:14.271 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:14.271 >    CO2: 669.00 vs 669.00
+21:18:14.277 >    Light: 10829 vs 10829
+21:18:14.277 >    EC: 1656.30 vs 1656.30
+21:18:14.282 >    Voltage: 0.00 vs 0.00
+21:18:14.282 >    Flow1: 0.00 vs 0.00
+21:18:14.282 > 🔍 DEBUG: Source data in ESP32:
+21:18:14.287 >    voltage variable: 0.00
+21:18:14.287 >    current variable: 0.00
+21:18:14.293 >    power variable: 0.00
+21:18:14.293 >    flowRate1 variable: 0.00
+21:18:14.298 >    flowRate2 variable: 0.00
+21:18:14.298 >    flowRate3 variable: 0.00
+21:18:14.320 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:14.321 >    CO2: 669.00 vs 669.00
+21:18:14.326 >    Light: 10829 vs 10829
+21:18:14.326 >    EC: 1656.30 vs 1656.30
+21:18:14.332 >    Voltage: 0.00 vs 0.00
+21:18:14.332 >    Flow1: 0.00 vs 0.00
+21:18:14.332 > 🔍 DEBUG: Source data in ESP32:
+21:18:14.338 >    voltage variable: 0.00
+21:18:14.338 >    current variable: 0.00
+21:18:14.343 >    power variable: 0.00
+21:18:14.343 >    flowRate1 variable: 0.00
+21:18:14.349 >    flowRate2 variable: 0.00
+21:18:14.349 >    flowRate3 variable: 0.00
+21:18:14.376 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:14.376 >    CO2: 669.00 vs 669.00
+21:18:14.381 >    Light: 10829 vs 10829
+21:18:14.381 >    EC: 1656.30 vs 1656.30
+21:18:14.388 >    Voltage: 0.00 vs 0.00
+21:18:14.388 >    Flow1: 0.00 vs 0.00
+21:18:14.388 > 🔍 DEBUG: Source data in ESP32:
+21:18:14.393 >    voltage variable: 0.00
+21:18:14.393 >    current variable: 0.00
+21:18:14.398 >    power variable: 0.00
+21:18:14.398 >    flowRate1 variable: 0.00
+21:18:14.403 >    flowRate2 variable: 0.00
+21:18:14.403 >    flowRate3 variable: 0.00
+21:18:14.427 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:14.427 >    CO2: 669.00 vs 669.00
+21:18:14.434 >    Light: 10829 vs 10829
+21:18:14.434 >    EC: 1656.30 vs 1656.30
+21:18:14.439 >    Voltage: 0.00 vs 0.00
+21:18:14.439 >    Flow1: 0.00 vs 0.00
+21:18:14.439 > 🔍 DEBUG: Source data in ESP32:
+21:18:14.445 >    voltage variable: 0.00
+21:18:14.445 >    current variable: 0.00
+21:18:14.449 >    power variable: 0.00
+21:18:14.449 >    flowRate1 variable: 0.00
+21:18:14.456 >    flowRate2 variable: 0.00
+21:18:14.456 >    flowRate3 variable: 0.00
+21:18:14.482 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:14.482 >    CO2: 669.00 vs 669.00
+21:18:14.487 >    Light: 10829 vs 10829
+21:18:14.487 >    EC: 1656.30 vs 1656.30
+21:18:14.493 >    Voltage: 0.00 vs 0.00
+21:18:14.493 >    Flow1: 0.00 vs 0.00
+21:18:14.493 > 🔍 DEBUG: Source data in ESP32:
+21:18:14.498 >    voltage variable: 0.00
+21:18:14.498 >    current variable: 0.00
+21:18:14.504 >    power variable: 0.00
+21:18:14.504 >    flowRate1 variable: 0.00
+21:18:14.509 >    flowRate2 variable: 0.00
+21:18:14.509 >    flowRate3 variable: 0.00
+21:18:14.532 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:14.532 >    CO2: 669.00 vs 669.00
+21:18:14.538 >    Light: 10829 vs 10829
+21:18:14.538 >    EC: 1656.30 vs 1656.30
+21:18:14.543 >    Voltage: 0.00 vs 0.00
+21:18:14.543 >    Flow1: 0.00 vs 0.00
+21:18:14.543 > 🔍 DEBUG: Source data in ESP32:
+21:18:14.549 >    voltage variable: 0.00
+21:18:14.549 >    current variable: 0.00
+21:18:14.554 >    power variable: 0.00
+21:18:14.554 >    flowRate1 variable: 0.00
+21:18:14.560 >    flowRate2 variable: 0.00
+21:18:14.560 >    flowRate3 variable: 0.00
+21:18:14.600 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:14.600 >    CO2: 669.00 vs 669.00
+21:18:14.605 >    Light: 10829 vs 10829
+21:18:14.605 >    EC: 1656.30 vs 1656.30
+21:18:14.611 >    Voltage: 0.00 vs 0.00
+21:18:14.611 >    Flow1: 0.00 vs 0.00
+21:18:14.611 > 🔍 DEBUG: Source data in ESP32:
+21:18:14.616 >    voltage variable: 0.00
+21:18:14.616 >    current variable: 0.00
+21:18:14.622 >    power variable: 0.00
+21:18:14.622 >    flowRate1 variable: 0.00
+21:18:14.627 >    flowRate2 variable: 0.00
+21:18:14.627 >    flowRate3 variable: 0.00
+21:18:14.650 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:14.650 >    CO2: 669.00 vs 669.00
+21:18:14.656 >    Light: 10829 vs 10829
+21:18:14.656 >    EC: 1656.30 vs 1656.30
+21:18:14.661 >    Voltage: 0.00 vs 0.00
+21:18:14.661 >    Flow1: 0.00 vs 0.00
+21:18:14.661 > 🔍 DEBUG: Source data in ESP32:
+21:18:14.667 >    voltage variable: 0.00
+21:18:14.667 >    current variable: 0.00
+21:18:14.673 >    power variable: 0.00
+21:18:14.673 >    flowRate1 variable: 0.00
+21:18:14.678 >    flowRate2 variable: 0.00
+21:18:14.678 >    flowRate3 variable: 0.00
+21:18:14.700 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:14.700 >    CO2: 669.00 vs 669.00
+21:18:14.706 >    Light: 10829 vs 10829
+21:18:14.706 >    EC: 1656.30 vs 1656.30
+21:18:14.712 >    Voltage: 0.00 vs 0.00
+21:18:14.712 >    Flow1: 0.00 vs 0.00
+21:18:14.712 > 🔍 DEBUG: Source data in ESP32:
+21:18:14.717 >    voltage variable: 0.00
+21:18:14.717 >    current variable: 0.00
+21:18:14.722 >    power variable: 0.00
+21:18:14.722 >    flowRate1 variable: 0.00
+21:18:14.728 >    flowRate2 variable: 0.00
+21:18:14.728 >    flowRate3 variable: 0.00
+21:18:14.750 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:14.750 >    CO2: 669.00 vs 669.00
+21:18:14.755 >    Light: 10829 vs 10829
+21:18:14.755 >    EC: 1656.30 vs 1656.30
+21:18:14.762 >    Voltage: 0.00 vs 0.00
+21:18:14.762 >    Flow1: 0.00 vs 0.00
+21:18:14.762 > 🔍 DEBUG: Source data in ESP32:
+21:18:14.767 >    voltage variable: 0.00
+21:18:14.767 >    current variable: 0.00
+21:18:14.772 >    power variable: 0.00
+21:18:14.772 >    flowRate1 variable: 0.00
+21:18:14.777 >    flowRate2 variable: 0.00
+21:18:14.777 >    flowRate3 variable: 0.00
+21:18:14.803 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:14.803 >    CO2: 669.00 vs 669.00
+21:18:14.808 >    Light: 10829 vs 10829
+21:18:14.808 >    EC: 1656.30 vs 1656.30
+21:18:14.814 >    Voltage: 0.00 vs 0.00
+21:18:14.814 >    Flow1: 0.00 vs 0.00
+21:18:14.814 > 🔍 DEBUG: Source data in ESP32:
+21:18:14.819 >    voltage variable: 0.00
+21:18:14.819 >    current variable: 0.00
+21:18:14.825 >    power variable: 0.00
+21:18:14.825 >    flowRate1 variable: 0.00
+21:18:14.830 >    flowRate2 variable: 0.00
+21:18:14.830 >    flowRate3 variable: 0.00
+21:18:14.853 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:14.854 >    CO2: 669.00 vs 669.00
+21:18:14.859 >    Light: 10829 vs 10829
+21:18:14.859 >    EC: 1656.30 vs 1656.30
+21:18:14.865 >    Voltage: 0.00 vs 0.00
+21:18:14.865 >    Flow1: 0.00 vs 0.00
+21:18:14.865 > 🔍 DEBUG: Source data in ESP32:
+21:18:14.871 >    voltage variable: 0.00
+21:18:14.871 >    current variable: 0.00
+21:18:14.875 >    power variable: 0.00
+21:18:14.875 >    flowRate1 variable: 0.00
+21:18:14.881 >    flowRate2 variable: 0.00
+21:18:14.881 >    flowRate3 variable: 0.00
+21:18:14.901 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+21:18:14.901 > 🔍 DEBUG: fanTimingSentTime = 0
+21:18:14.906 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+21:18:14.911 > Internal fan enabled - Status: Command Sent
+21:18:14.917 > 🕐 Time Conversion Debug:
+21:18:14.917 >    ON: 8.00 → 8h 0m → 480.0 min
+21:18:14.922 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:18:14.922 > 🕐 Time Check: Current=1278.2min, ON=480.0min, OFF=1020.0min
+21:18:14.928 > 💡 Light Control Enabled
+21:18:14.934 >    Light ON: 17.00h, OFF: 6.00h
+21:18:14.934 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:18:14.939 >    Current hour: 21, Current light: 10829 lux
+21:18:14.945 > 🕐 Light Time Check: Current=1278.2min, ON=1020.0min, OFF=360.0min
+21:18:14.951 >    Time condition: 1
+21:18:14.951 >    💡 Light: HOLD - Within hysteresis band, keeping state (10829)
+21:18:14.957 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:18:14.962 >    CO2 ON when <= 1500 ppm
+21:18:14.966 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:18:14.972 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:18:14.977 >    Current CO2: 669 ppm
+21:18:14.983 >    Light State: ON, External fan: OFF
+21:18:14.983 >    🔍 CO2 Conditions Check:
+21:18:14.989 >       Light ON: ✅
+21:18:14.989 >       External Fan OFF: ✅
+21:18:14.989 >       CO2 Low (<= 1500): ✅
+21:18:14.994 >       Can Run CO2: ✅ YES
+21:18:15.000 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:15.001 >    CO2: 669.00 vs 669.00
+21:18:15.006 >    Light: 10829 vs 10829
+21:18:15.006 >    EC: 1656.30 vs 1656.30
+21:18:15.012 >    Voltage: 0.00 vs 0.00
+21:18:15.012 >    Flow1: 0.00 vs 0.00
+21:18:15.012 > 🔍 DEBUG: Source data in ESP32:
+21:18:15.018 >    voltage variable: 0.00
+21:18:15.018 >    current variable: 0.00
+21:18:15.024 >    power variable: 0.00
+21:18:15.024 >    flowRate1 variable: 0.00
+21:18:15.029 >    flowRate2 variable: 0.00
+21:18:15.029 >    flowRate3 variable: 0.00
+21:18:15.056 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:15.057 >    CO2: 669.00 vs 669.00
+21:18:15.062 >    Light: 10829 vs 10829
+21:18:15.062 >    EC: 1656.30 vs 1656.30
+21:18:15.067 >    Voltage: 0.00 vs 0.00
+21:18:15.067 >    Flow1: 0.00 vs 0.00
+21:18:15.067 > 🔍 DEBUG: Source data in ESP32:
+21:18:15.073 >    voltage variable: 0.00
+21:18:15.073 >    current variable: 0.00
+21:18:15.079 >    power variable: 0.00
+21:18:15.079 >    flowRate1 variable: 0.00
+21:18:15.084 >    flowRate2 variable: 0.00
+21:18:15.084 >    flowRate3 variable: 0.00
+21:18:15.106 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:15.107 >    CO2: 669.00 vs 669.00
+21:18:15.112 >    Light: 10829 vs 10829
+21:18:15.112 >    EC: 1656.30 vs 1656.30
+21:18:15.118 >    Voltage: 0.00 vs 0.00
+21:18:15.118 >    Flow1: 0.00 vs 0.00
+21:18:15.118 > 🔍 DEBUG: Source data in ESP32:
+21:18:15.123 >    voltage variable: 0.00
+21:18:15.123 >    current variable: 0.00
+21:18:15.129 >    power variable: 0.00
+21:18:15.129 >    flowRate1 variable: 0.00
+21:18:15.134 >    flowRate2 variable: 0.00
+21:18:15.134 >    flowRate3 variable: 0.00
+21:18:15.144 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:18:15.161 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:15.162 >    CO2: 669.00 vs 669.00
+21:18:15.167 >    Light: 10829 vs 10829
+21:18:15.167 >    EC: 1656.30 vs 1656.30
+21:18:15.172 >    Voltage: 0.00 vs 0.00
+21:18:15.172 >    Flow1: 0.00 vs 0.00
+21:18:15.172 > 🔍 DEBUG: Source data in ESP32:
+21:18:15.178 >    voltage variable: 0.00
+21:18:15.178 >    current variable: 0.00
+21:18:15.184 >    power variable: 0.00
+21:18:15.184 >    flowRate1 variable: 0.00
+21:18:15.189 >    flowRate2 variable: 0.00
+21:18:15.189 >    flowRate3 variable: 0.00
+21:18:15.208 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:15.209 >    CO2: 669.00 vs 669.00
+21:18:15.214 >    Light: 10829 vs 10829
+21:18:15.214 >    EC: 1656.30 vs 1656.30
+21:18:15.220 >    Voltage: 0.00 vs 0.00
+21:18:15.220 >    Flow1: 0.00 vs 0.00
+21:18:15.220 > 🔍 DEBUG: Source data in ESP32:
+21:18:15.225 >    voltage variable: 0.00
+21:18:15.225 >    current variable: 0.00
+21:18:15.231 >    power variable: 0.00
+21:18:15.231 >    flowRate1 variable: 0.00
+21:18:15.237 >    flowRate2 variable: 0.00
+21:18:15.237 >    flowRate3 variable: 0.00
+21:18:15.258 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:15.259 >    CO2: 669.00 vs 669.00
+21:18:15.264 >    Light: 10829 vs 10829
+21:18:15.264 >    EC: 1656.30 vs 1656.30
+21:18:15.270 >    Voltage: 0.00 vs 0.00
+21:18:15.270 >    Flow1: 0.00 vs 0.00
+21:18:15.270 > 🔍 DEBUG: Source data in ESP32:
+21:18:15.275 >    voltage variable: 0.00
+21:18:15.275 >    current variable: 0.00
+21:18:15.281 >    power variable: 0.00
+21:18:15.281 >    flowRate1 variable: 0.00
+21:18:15.287 >    flowRate2 variable: 0.00
+21:18:15.287 >    flowRate3 variable: 0.00
+21:18:15.309 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:15.309 >    CO2: 669.00 vs 669.00
+21:18:15.314 >    Light: 10829 vs 10829
+21:18:15.314 >    EC: 1656.30 vs 1656.30
+21:18:15.320 >    Voltage: 0.00 vs 0.00
+21:18:15.320 >    Flow1: 0.00 vs 0.00
+21:18:15.320 > 🔍 DEBUG: Source data in ESP32:
+21:18:15.325 >    voltage variable: 0.00
+21:18:15.325 >    current variable: 0.00
+21:18:15.331 >    power variable: 0.00
+21:18:15.331 >    flowRate1 variable: 0.00
+21:18:15.337 >    flowRate2 variable: 0.00
+21:18:15.337 >    flowRate3 variable: 0.00
+21:18:15.358 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:15.359 >    CO2: 669.00 vs 669.00
+21:18:15.364 >    Light: 10829 vs 10829
+21:18:15.364 >    EC: 1656.30 vs 1656.30
+21:18:15.371 >    Voltage: 0.00 vs 0.00
+21:18:15.371 >    Flow1: 0.00 vs 0.00
+21:18:15.371 > 🔍 DEBUG: Source data in ESP32:
+21:18:15.376 >    voltage variable: 0.00
+21:18:15.376 >    current variable: 0.00
+21:18:15.381 >    power variable: 0.00
+21:18:15.381 >    flowRate1 variable: 0.00
+21:18:15.387 >    flowRate2 variable: 0.00
+21:18:15.387 >    flowRate3 variable: 0.00
+21:18:15.410 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:15.410 >    CO2: 669.00 vs 669.00
+21:18:15.415 >    Light: 10829 vs 10829
+21:18:15.415 >    EC: 1656.30 vs 1656.30
+21:18:15.421 >    Voltage: 0.00 vs 0.00
+21:18:15.421 >    Flow1: 0.00 vs 0.00
+21:18:15.421 > 🔍 DEBUG: Source data in ESP32:
+21:18:15.427 >    voltage variable: 0.00
+21:18:15.427 >    current variable: 0.00
+21:18:15.433 >    power variable: 0.00
+21:18:15.433 >    flowRate1 variable: 0.00
+21:18:15.438 >    flowRate2 variable: 0.00
+21:18:15.438 >    flowRate3 variable: 0.00
+21:18:15.455 > ⏰ Received timestamp: 1758377896
+21:18:15.455 > ⏰ Received time only hour: 21
+21:18:15.463 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:15.463 >    CO2: 669.00 vs 669.00
+21:18:15.469 >    Light: 10829 vs 10829
+21:18:15.469 >    EC: 1656.30 vs 1656.30
+21:18:15.474 >    Voltage: 0.00 vs 0.00
+21:18:15.474 >    Flow1: 0.00 vs 0.00
+21:18:15.474 > 🔍 DEBUG: Source data in ESP32:
+21:18:15.480 >    voltage variable: 0.00
+21:18:15.480 >    current variable: 0.00
+21:18:15.485 >    power variable: 0.00
+21:18:15.485 >    flowRate1 variable: 0.00
+21:18:15.491 >    flowRate2 variable: 0.00
+21:18:15.491 >    flowRate3 variable: 0.00
+21:18:15.518 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:15.518 >    CO2: 669.00 vs 669.00
+21:18:15.524 >    Light: 10829 vs 10829
+21:18:15.524 >    EC: 1656.30 vs 1656.30
+21:18:15.530 >    Voltage: 0.00 vs 0.00
+21:18:15.530 >    Flow1: 0.00 vs 0.00
+21:18:15.530 > 🔍 DEBUG: Source data in ESP32:
+21:18:15.535 >    voltage variable: 0.00
+21:18:15.535 >    current variable: 0.00
+21:18:15.540 >    power variable: 0.00
+21:18:15.540 >    flowRate1 variable: 0.00
+21:18:15.546 >    flowRate2 variable: 0.00
+21:18:15.546 >    flowRate3 variable: 0.00
+21:18:15.620 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:15.621 >    CO2: 669.00 vs 669.00
+21:18:15.626 >    Light: 10829 vs 10829
+21:18:15.626 >    EC: 1656.30 vs 1656.30
+21:18:15.632 >    Voltage: 0.00 vs 0.00
+21:18:15.632 >    Flow1: 0.00 vs 0.00
+21:18:15.632 > 🔍 DEBUG: Source data in ESP32:
+21:18:15.637 >    voltage variable: 0.00
+21:18:15.637 >    current variable: 0.00
+21:18:15.643 >    power variable: 0.00
+21:18:15.643 >    flowRate1 variable: 0.00
+21:18:15.649 >    flowRate2 variable: 0.00
+21:18:15.649 >    flowRate3 variable: 0.00
+21:18:15.668 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:15.668 >    CO2: 669.00 vs 669.00
+21:18:15.673 >    Light: 10829 vs 10829
+21:18:15.673 >    EC: 1656.30 vs 1656.30
+21:18:15.679 >    Voltage: 0.00 vs 0.00
+21:18:15.679 >    Flow1: 0.00 vs 0.00
+21:18:15.679 > 🔍 DEBUG: Source data in ESP32:
+21:18:15.684 >    voltage variable: 0.00
+21:18:15.684 >    current variable: 0.00
+21:18:15.690 >    power variable: 0.00
+21:18:15.690 >    flowRate1 variable: 0.00
+21:18:15.695 >    flowRate2 variable: 0.00
+21:18:15.695 >    flowRate3 variable: 0.00
+21:18:15.708 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:15.708 >    CO2: 669.00 vs 669.00
+21:18:15.714 >    Light: 10829 vs 10829
+21:18:15.714 >    EC: 1656.30 vs 1656.30
+21:18:15.719 >    Voltage: 0.00 vs 0.00
+21:18:15.719 >    Flow1: 0.00 vs 0.00
+21:18:15.719 > 🔍 DEBUG: Source data in ESP32:
+21:18:15.724 >    voltage variable: 0.00
+21:18:15.724 >    current variable: 0.00
+21:18:15.730 >    power variable: 0.00
+21:18:15.730 >    flowRate1 variable: 0.00
+21:18:15.735 >    flowRate2 variable: 0.00
+21:18:15.735 >    flowRate3 variable: 0.00
+21:18:15.746 > 🔍 DEBUG: Data received from Mega2560
+21:18:15.746 >    CO2: 669
+21:18:15.746 >    Air Temp: 25.00
+21:18:15.752 >    Air Humidity: 45.30
+21:18:15.752 >    Light: 10829
+21:18:15.752 >    EC: 1656.30
+21:18:15.758 >    PH: 4.20
+21:18:15.758 >    Water Temp: 23.70
+21:18:15.758 >    Water Level: 0
+21:18:15.758 >    Voltage: 0.00
+21:18:15.763 >    Current: 0.00
+21:18:15.763 >    Power: 0.00
+21:18:15.763 >    Flow1: 0.00
+21:18:15.763 >    Flow2: 0.00
+21:18:15.769 >    Flow3: 0.00
+21:18:15.769 > 🔍 DEBUG: Raw JSON from Mega2560:
+21:18:15.775 > {"msgType":"SENSOR_DATA","co2":669,"airTemp":25,"airHumidity":45.3,"light":10829,"ec":1656.3,"ph":4.2,"waterTemp":23.7}
+21:18:15.781 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:15.786 >    CO2: 669.00 vs 669.00
+21:18:15.791 >    Light: 10829 vs 10829
+21:18:15.791 >    EC: 1656.30 vs 1656.30
+21:18:15.791 >    Voltage: 0.00 vs 0.00
+21:18:15.797 >    Flow1: 0.00 vs 0.00
+21:18:15.797 > 🔍 DEBUG: Source data in ESP32:
+21:18:15.802 >    voltage variable: 0.00
+21:18:15.802 >    current variable: 0.00
+21:18:15.808 >    power variable: 0.00
+21:18:15.808 >    flowRate1 variable: 0.00
+21:18:15.808 >    flowRate2 variable: 0.00
+21:18:15.814 >    flowRate3 variable: 0.00
+21:18:15.824 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:15.824 >    CO2: 669.00 vs 669.00
+21:18:15.830 >    Light: 10829 vs 10829
+21:18:15.830 >    EC: 1656.30 vs 1656.30
+21:18:15.835 >    Voltage: 0.00 vs 0.00
+21:18:15.835 >    Flow1: 0.00 vs 0.00
+21:18:15.835 > 🔍 DEBUG: Source data in ESP32:
+21:18:15.840 >    voltage variable: 0.00
+21:18:15.840 >    current variable: 0.00
+21:18:15.846 >    power variable: 0.00
+21:18:15.846 >    flowRate1 variable: 0.00
+21:18:15.851 >    flowRate2 variable: 0.00
+21:18:15.851 >    flowRate3 variable: 0.00
+21:18:15.870 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:18:15.870 >    CO2: 669.00 vs 669.00
+21:18:15.876 >    Light: 10829 vs 10829
+21:18:15.876 >    EC: 1656.30 vs 1656.30
+21:18:15.881 >    Voltage: 0.00 vs 0.00
+21:18:15.881 >    Flow1: 0.00 vs 0.00
+21:18:15.881 > 🔍 DEBUG: Source data in ESP32:
+21:18:15.887 >    voltage variable: 0.00
+21:18:15.887 >    current variable: 0.00
+21:18:15.892 >    power variable: 0.00
+21:18:15.892 >    flowRate1 variable: 0.00
+21:18:15.898 >    flowRate2 variable: 0.00
+21:18:15.898 >    flowRate3 variable: 0.00
+21:18:15.915 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+21:18:15.915 > 🔍 DEBUG: fanTimingSentTime = 0
+21:18:15.921 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+21:18:15.926 > Internal fan enabled - Status: Command Sent
+21:18:15.932 > 🕐 Time Conversion Debug:
+21:18:15.932 >    ON: 8.00 → 8h 0m → 480.0 min
+21:18:15.937 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:18:15.937 > 🕐 Time Check: Current=1278.3min, ON=480.0min, OFF=1020.0min
+21:18:15.943 > 💡 Light Control Enabled
+21:18:15.949 >    Light ON: 17.00h, OFF: 6.00h
+21:18:15.949 >    Light

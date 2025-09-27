@@ -1,0 +1,699 @@
+17:57:22.852 > ESP-ROM:esp32s3-20210327
+17:57:22.860 > Build:Mar 27 2021
+17:57:22.860 > rst:0x1 (POWERON),boot:0x2b (SPI_FAST_FLASH_BOOT)
+17:57:22.868 > SPIWP:0xee
+17:57:22.868 > mode:DIO, clock div:1
+17:57:22.868 > load:0x3fce3808,len:0x44c
+17:57:22.872 > load:0x403c9700,len:0xbe4
+17:57:22.872 > load:0x403cc700,len:0x2a68
+17:57:22.872 > entry 0x403c98d4
+17:57:24.135 > 
+17:57:24.136 > 
+17:57:24.136 > =================================
+17:57:24.136 > ESP32-S3-DevKitC-1 Hydroponics System
+17:57:24.141 > with BeeNeXT Display Integration
+17:57:24.141 > =================================
+17:57:24.144 > [LCD] inited.
+17:57:24.276 > [WiFi] connected.IP : 10.1.72.75
+17:57:24.376 > [MQTT] connecting... (1)
+17:57:24.834 > [MQTT] connected
+17:57:24.836 > [MQTT] subscribe...
+17:57:24.836 > .
+17:57:24.836 > ✅ WiFi Connected!
+17:57:24.836 > IP Address: 10.1.72.75
+17:57:30.845 > Connecting to MQTT...
+17:57:31.278 > ✅ Connected to MQTT!
+17:57:31.278 > 📡 Subscribed to control topic: cabinets/cab_tok_001/control
+17:57:31.283 > 📡 Subscribed to: timesync2
+17:57:31.283 > 📺 Subscribed to BeeNeXT data topic: cabinets/cab_tok_001/data
+17:57:31.289 > 📺 BeeNeXT: Ready to send data after MQTT connection
+17:57:31.298 > 
+17:57:31.298 > 🚀 System Ready - Monitoring MQTT Control Commands
+17:57:31.326 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":508,"airTemp":25.4,"airHumidity":41.4,"light":10927,"ec":1699.4,"ph":4.2,"waterTemp":24.8}
+17:57:31.336 > ✅ Valid SENSOR_DATA received from Mega
+17:57:31.341 > ✅ Valid sensor data received - will publish to MQTT
+17:57:31.347 > 🔄 === POWER RECOVERY SYSTEM ===
+17:57:31.347 > 📊 Sensor data received - executing Power Recovery...
+17:57:31.352 > 🔍 DEBUG: Power Recovery - Loading settings from NVS...
+17:57:31.359 > 📂 Loading control settings from NVS...
+17:57:31.359 > 🧹 NVS cleanup completed
+17:57:31.371 > 📂 NVS Loaded Values:
+17:57:31.371 >    EC/PH Enabled: 1
+17:57:31.371 >    Time Cycle: 180s
+17:57:31.376 >    Target EC: 1600.00
+17:57:31.376 >    Target PH: 7.00
+17:57:31.376 >    Kof EC: 0.25
+17:57:31.376 >    Kof PH: 100.00
+17:57:31.382 >    PH Pump Type: ACID
+17:57:31.382 >    Last EC/PH Cycle: 0
+17:57:31.388 > 🔍 DEBUG: All Loaded Control Settings:
+17:57:31.388 >    Internal Fan: ON
+17:57:31.393 >    External Fan: OFF
+17:57:31.394 >    Light: ON
+17:57:31.394 >    CO2: ON
+17:57:31.394 >    Cooling: OFF
+17:57:31.399 >    Circulation: OFF
+17:57:31.399 >    Water Level Check: OFF
+17:57:31.399 > [  8540][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: cooling_off_temp NOT_FOUND
+17:57:31.410 > ✅ Control settings loaded from NVS successfully
+17:57:31.415 >    Last saved: 623169 ms ago
+17:57:31.415 > 
+17:57:31.415 > 🔄 === POWER RECOVERY - ENABLING ALL PREVIOUSLY ACTIVE CONTROLS ===
+17:57:31.420 > ✅ Internal Fan: ENABLED (ON: 8.00h, OFF: 17.00h)
+17:57:31.433 > ✅ Light: ENABLED (ON: 17.00h, OFF: 6.00h)
+17:57:31.433 > ✅ CO2: ENABLED (ON: 17.00h, OFF: 6.00h)
+17:57:31.433 > ✅ EC/PH: ENABLED (Target EC: 1600.00, Target PH: 7.00)
+17:57:31.437 > 🚀 All recovered controls will work immediately in executeControlLogic()
+17:57:31.449 > ===============================================
+17:57:31.449 > 
+17:57:31.449 > ⚡ IMMEDIATE EXECUTION: Sending commands to Mega immediately after recovery...
+17:57:31.463 > 🔄 Power Recovery: fanTimingSent reset to false
+17:57:31.463 > 🔍 DEBUG: fanTimingSent = false
+17:57:31.465 > 🔍 DEBUG: fanTimingSentTime = 0
+17:57:31.470 > 📊 Internal Fan Settings Loaded:
+17:57:31.553 >    Enabled: YES
+17:57:31.553 >    Time: 8.00h - 17.00h
+17:57:31.553 >    Delays: ON=30s, OFF=90s
+17:57:31.553 > 🌀 Internal Fan: Power Recovery - Fan is enabled
+17:57:31.553 >    ⏱️ Settings: ON=30s, OFF=90s
+17:57:31.553 >    ⏰ Time: 8.00h - 17.00h
+17:57:31.553 > ⏳ Waiting for Mega2560 to be ready...
+17:57:34.484 > 🌀 Internal Fan: Ultra-Precise Timing sent to Mega2560 (Attempt 1/3)
+17:57:34.489 >    Command: FAN_TIMING:K5,30,90
+17:57:36.354 > ✅ Internal Fan: Mega confirmed command received successfully!
+17:57:36.362 > ✅ Internal Fan: Command sent successfully to Mega
+17:57:36.362 >    🎯 Internal Fan should start cycling automatically
+17:57:36.366 > 🧪 EC/PH: Executing immediately after recovery...
+17:57:36.372 > 🧪 EC Pump STOP: Ultra-Precise Timing sent to Mega2560
+17:57:36.382 >    Command: PUMP_TIMING:EC,0
+17:57:36.382 > 🧪 PH Acid STOP: Ultra-Precise Timing sent to Mega2560
+17:57:36.384 >    Command: PUMP_TIMING:PH_ACID,0
+17:57:36.389 > ✅ All recovered commands sent to Mega immediately!
+17:57:36.397 > 🔍 DEBUG: Power Recovery - Settings loaded successfully!
+17:57:36.399 > 📥 Received from Mega:
+17:57:36.399 >   CO2: 508
+17:57:36.399 >   EC: 1699.40
+17:57:36.405 >   PH: 4.20
+17:57:36.406 >   Water Level: 0
+17:57:36.406 >   Flow1: 0.00
+17:57:36.406 >   Voltage: 0.00
+17:57:36.410 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+17:57:36.410 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+17:57:36.416 >    - Next EC cycle will start in 180 seconds from last cycle start
+17:57:36.421 >    - Time Cycle is independent of pump completion
+17:57:36.427 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+17:57:36.432 > ✅ Mega PH Pump completed: PH_PUMP_STOPPED:0,0,100.0,0
+17:57:36.438 > ⏰ PH Time Cycle Started - Pump completed, next cycle in 180 seconds
+17:57:36.444 >    - ESP32 will count 180 seconds before sending next PH command
+17:57:36.450 >    - Mega will handle pump timing when command received
+17:57:36.455 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+17:57:36.460 > ⏰ Received timestamp: 1758365852
+17:57:36.466 > ⏰ Received time only hour: 17
+17:57:36.466 > 📤 Publishing fresh sensor data to MQTT...
+17:57:36.471 > 📤 Sending to MQTT:
+17:57:36.471 >   Water Level: 0
+17:57:36.477 >   CO2: 508
+17:57:36.477 >   EC: 1699.40
+17:57:36.477 >   Flow1: 0.00
+17:57:36.477 >   Voltage: 0.00
+17:57:36.483 > ⚠️ Skipping Water_Level - value is zero
+17:57:36.483 > 📤 Published CO2 = 508.00 to MQTT
+17:57:36.489 > 📤 Published Light = 10927.00 to MQTT
+17:57:36.489 > 📤 Published EC = 1699.40 to MQTT
+17:57:36.494 > 📤 Published Air_Humidity_Temperature to MQTT
+17:57:36.500 > 📤 Published Water_Temp_PH to MQTT
+17:57:36.500 > ⚠️ Skipping PowerMeter - all values are zero
+17:57:36.505 > ⚠️ Skipping FlowSensor1_LPM - value is zero
+17:57:36.511 > ⚠️ Skipping FlowSensor2_LPM - value is zero
+17:57:36.516 > ⚠️ Skipping FlowSensor3_LPM - value is zero
+17:57:36.516 > ⚠️ Skipping FlowSensor1_Liters - value is zero
+17:57:36.521 > ⚠️ Skipping FlowSensor2_Liters - value is zero
+17:57:36.527 > ⚠️ Skipping FlowSensor3_Liters - value is zero
+17:57:36.542 > 📺 BeeNeXT: Optimized data sent - CO2:508.00, EC:1699.40, PH:4.20, Temp:25.4°C
+17:57:36.548 > ⏰ Received timestamp: 1758365853
+17:57:36.548 > ⏰ Received time only hour: 17
+17:57:36.553 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+17:57:36.560 > ⏰ Received timestamp: 1758365854
+17:57:36.561 > ⏰ Received time only hour: 17
+17:57:36.567 > ⏰ Received timestamp: 1758365855
+17:57:36.567 > ⏰ Received time only hour: 17
+17:57:36.633 > ⏰ Received timestamp: 1758365856
+17:57:36.634 > ⏰ Received time only hour: 17
+17:57:36.848 > ⏰ Received timestamp: 1758365857
+17:57:36.849 > ⏰ Received time only hour: 17
+17:57:37.372 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":509,"airTemp":25.4,"airHumidity":41.5,"light":10922,"ec":1701,"ph":4.1,"waterTemp":24.8}
+17:57:37.383 > ✅ Valid SENSOR_DATA received from Mega
+17:57:37.383 > ✅ Valid sensor data received - will publish to MQTT
+17:57:37.389 > 📥 Received from Mega:
+17:57:37.394 >   CO2: 509
+17:57:37.394 >   EC: 1701.00
+17:57:37.394 >   PH: 4.10
+17:57:37.394 >   Water Level: 0
+17:57:37.399 >   Flow1: 0.00
+17:57:37.399 >   Voltage: 0.00
+17:57:37.399 > 📤 Publishing fresh sensor data to MQTT...
+17:57:37.409 > 📤 Sending to MQTT:
+17:57:37.409 >   Water Level: 0
+17:57:37.409 >   CO2: 509
+17:57:37.410 >   EC: 1701.00
+17:57:37.410 >   Flow1: 0.00
+17:57:37.410 >   Voltage: 0.00
+17:57:37.410 > ⚠️ Skipping Water_Level - value is zero
+17:57:37.416 > 📤 Published CO2 = 509.00 to MQTT
+17:57:37.421 > 📤 Published Light = 10922.00 to MQTT
+17:57:37.421 > 📤 Published EC = 1701.00 to MQTT
+17:57:37.428 > 📤 Published Air_Humidity_Temperature to MQTT
+17:57:37.435 > 📤 Published Water_Temp_PH to MQTT
+17:57:37.435 > ⚠️ Skipping PowerMeter - all values are zero
+17:57:37.440 > ⚠️ Skipping FlowSensor1_LPM - value is zero
+17:57:37.445 > ⚠️ Skipping FlowSensor2_LPM - value is zero
+17:57:37.449 > ⚠️ Skipping FlowSensor3_LPM - value is zero
+17:57:37.449 > ⚠️ Skipping FlowSensor1_Liters - value is zero
+17:57:37.455 > ⚠️ Skipping FlowSensor2_Liters - value is zero
+17:57:37.461 > ⚠️ Skipping FlowSensor3_Liters - value is zero
+17:57:37.467 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = false
+17:57:37.472 > 🔍 DEBUG: fanTimingSentTime = 0
+17:57:37.472 > 🌀 Internal Fan: Ultra-Precise Timing sent to Mega2560 (Power Recovery)
+17:57:37.478 >    Command: FAN_TIMING:K5,30,90
+17:57:37.483 >    ⏱️ Delay ON: 30s, Delay OFF: 90s
+17:57:37.492 > Internal fan enabled - Status: Command Sent
+17:57:37.492 > 🕐 Time Conversion Debug:
+17:57:37.494 >    ON: 8.00 → 8h 0m → 480.0 min
+17:57:37.494 >    OFF: 17.00 → 17h 0m → 1020.0 min
+17:57:37.499 > 🕐 Time Check: Current=1077.6min, ON=480.0min, OFF=1020.0min
+17:57:37.507 > 💡 Light Control Enabled
+17:57:37.507 >    Light ON: 17.00h, OFF: 6.00h
+17:57:37.511 >    Light ON when < 10000 lux, OFF when > 15000 lux
+17:57:37.516 >    Current hour: 17, Current light: 10922 lux
+17:57:37.516 > 🕐 Light Time Check: Current=1077.6min, ON=1020.0min, OFF=360.0min
+17:57:37.526 >    Time condition: 1
+17:57:37.528 >    💡 Light: HOLD - Within hysteresis band, keeping state (10922)
+17:57:37.535 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+17:57:37.538 >    CO2 ON when <= 1500 ppm
+17:57:37.538 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+17:57:37.543 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+17:57:37.555 >    Current CO2: 509 ppm
+17:57:37.555 >    Light State: ON, External fan: OFF
+17:57:37.565 >    🔍 CO2 Conditions Check:
+17:57:37.565 >       Light ON: ✅
+17:57:37.565 >       External Fan OFF: ✅
+17:57:37.566 >       CO2 Low (<= 1500): ✅
+17:57:37.566 >       Can Run CO2: ✅ YES
+17:57:37.572 > 🔄 RESET: CO2 cycle state reset for new command
+17:57:37.578 > 🌱 CO2 Cycle Debug:
+17:57:37.578 >    - Interval: 10s (10000ms)
+17:57:37.578 >    - Duration: 20s (20000ms)
+17:57:37.583 >    - Current Time: 14717ms
+17:57:37.583 >    - Cycle Active: NO
+17:57:37.589 >    - Waiting for Next: NO
+17:57:37.589 >    - CO2 State: ON
+17:57:37.594 > 🌱 CO2 Cycle Started - will run for 20 seconds
+17:57:37.594 > 🔌 Sent relay status command (10s interval): RELAY:10000001
+17:57:37.599 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=1 (CO2)
+17:57:37.611 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+17:57:37.611 > ✅ Mega Internal Fan timing started
+17:57:37.616 >    🎯 Internal Fan will now cycle ON/OFF automatically
+17:57:37.629 > ✅ Mega accepted relay command
+17:57:37.756 > ⏰ Received timestamp: 1758365858
+17:57:37.757 > ⏰ Received time only hour: 17
+17:57:38.467 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+17:57:38.467 > 🔍 DEBUG: fanTimingSentTime = 0
+17:57:38.474 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+17:57:38.478 > Internal fan enabled - Status: Command Sent
+17:57:38.485 > 🕐 Time Conversion Debug:
+17:57:38.485 >    ON: 8.00 → 8h 0m → 480.0 min
+17:57:38.489 >    OFF: 17.00 → 17h 0m → 1020.0 min
+17:57:38.489 > 🕐 Time Check: Current=1077.6min, ON=480.0min, OFF=1020.0min
+17:57:38.513 > 💡 Light Control Enabled
+17:57:38.513 >    Light ON: 17.00h, OFF: 6.00h
+17:57:38.513 >    Light ON when < 10000 lux, OFF when > 15000 lux
+17:57:38.513 >    Current hour: 17, Current light: 10922 lux
+17:57:38.513 > 🕐 Light Time Check: Current=1077.6min, ON=1020.0min, OFF=360.0min
+17:57:38.518 >    Time condition: 1
+17:57:38.518 >    💡 Light: HOLD - Within hysteresis band, keeping state (10922)
+17:57:38.523 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+17:57:38.535 >    CO2 ON when <= 1500 ppm
+17:57:38.535 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+17:57:38.540 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+17:57:38.545 >    Current CO2: 509 ppm
+17:57:38.551 >    Light State: ON, External fan: OFF
+17:57:38.551 >    🔍 CO2 Conditions Check:
+17:57:38.556 >       Light ON: ✅
+17:57:38.556 >       External Fan OFF: ✅
+17:57:38.556 >       CO2 Low (<= 1500): ✅
+17:57:38.562 >       Can Run CO2: ✅ YES
+17:57:38.562 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+17:57:38.647 > ⏰ Received timestamp: 1758365859
+17:57:38.647 > ⏰ Received time only hour: 17
+17:57:39.388 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":509,"airTemp":25.4,"airHumidity":41.5,"light":10925,"ec":1701,"ph":4.2,"waterTemp":24.9}
+17:57:39.399 > ✅ Valid SENSOR_DATA received from Mega
+17:57:39.399 > ✅ Valid sensor data received - will publish to MQTT
+17:57:39.406 > 📥 Received from Mega:
+17:57:39.430 >   CO2: 509
+17:57:39.430 >   EC: 1701.00
+17:57:39.430 >   PH: 4.20
+17:57:39.430 >   Water Level: 0
+17:57:39.430 >   Flow1: 0.00
+17:57:39.430 >   Voltage: 0.00
+17:57:39.430 > 📤 Publishing fresh sensor data to MQTT...
+17:57:39.430 > 📤 Sending to MQTT:
+17:57:39.430 >   Water Level: 0
+17:57:39.430 >   CO2: 509
+17:57:39.430 >   EC: 1701.00
+17:57:39.430 >   Flow1: 0.00
+17:57:39.430 >   Voltage: 0.00
+17:57:39.430 > ⚠️ Skipping Water_Level - value is zero
+17:57:39.434 > 📤 Published CO2 = 509.00 to MQTT
+17:57:39.439 > 📤 Published Light = 10925.00 to MQTT
+17:57:39.439 > 📤 Published EC = 1701.00 to MQTT
+17:57:39.444 > 📤 Published Air_Humidity_Temperature to MQTT
+17:57:39.450 > 📤 Published Water_Temp_PH to MQTT
+17:57:39.450 > ⚠️ Skipping PowerMeter - all values are zero
+17:57:39.455 > ⚠️ Skipping FlowSensor1_LPM - value is zero
+17:57:39.461 > ⚠️ Skipping FlowSensor2_LPM - value is zero
+17:57:39.466 > ⚠️ Skipping FlowSensor3_LPM - value is zero
+17:57:39.466 > ⚠️ Skipping FlowSensor1_Liters - value is zero
+17:57:39.476 > ⚠️ Skipping FlowSensor2_Liters - value is zero
+17:57:39.477 > ⚠️ Skipping FlowSensor3_Liters - value is zero
+17:57:39.486 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+17:57:39.495 > 🔍 DEBUG: fanTimingSentTime = 0
+17:57:39.495 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+17:57:39.495 > Internal fan enabled - Status: Command Sent
+17:57:39.499 > 🕐 Time Conversion Debug:
+17:57:39.499 >    ON: 8.00 → 8h 0m → 480.0 min
+17:57:39.505 >    OFF: 17.00 → 17h 0m → 1020.0 min
+17:57:39.511 > 🕐 Time Check: Current=1077.7min, ON=480.0min, OFF=1020.0min
+17:57:39.516 > 💡 Light Control Enabled
+17:57:39.516 >    Light ON: 17.00h, OFF: 6.00h
+17:57:39.522 >    Light ON when < 10000 lux, OFF when > 15000 lux
+17:57:39.522 >    Current hour: 17, Current light: 10925 lux
+17:57:39.528 > 🕐 Light Time Check: Current=1077.7min, ON=1020.0min, OFF=360.0min
+17:57:39.533 >    Time condition: 1
+17:57:39.538 >    💡 Light: HOLD - Within hysteresis band, keeping state (10925)
+17:57:39.544 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+17:57:39.549 >    CO2 ON when <= 1500 ppm
+17:57:39.549 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+17:57:39.555 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+17:57:39.561 >    Current CO2: 509 ppm
+17:57:39.566 >    Light State: ON, External fan: OFF
+17:57:39.566 >    🔍 CO2 Conditions Check:
+17:57:39.572 >       Light ON: ✅
+17:57:39.572 >       External Fan OFF: ✅
+17:57:39.578 >       CO2 Low (<= 1500): ✅
+17:57:39.578 >       Can Run CO2: ✅ YES
+17:57:39.585 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+17:57:39.804 > ⏰ Received timestamp: 1758365860
+17:57:39.805 > ⏰ Received time only hour: 17
+17:57:40.483 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+17:57:40.483 > 🔍 DEBUG: fanTimingSentTime = 0
+17:57:40.490 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+17:57:40.494 > Internal fan enabled - Status: Command Sent
+17:57:40.501 > 🕐 Time Conversion Debug:
+17:57:40.501 >    ON: 8.00 → 8h 0m → 480.0 min
+17:57:40.506 >    OFF: 17.00 → 17h 0m → 1020.0 min
+17:57:40.506 > 🕐 Time Check: Current=1077.7min, ON=480.0min, OFF=1020.0min
+17:57:40.512 > 💡 Light Control Enabled
+17:57:40.516 >    Light ON: 17.00h, OFF: 6.00h
+17:57:40.516 >    Light ON when < 10000 lux, OFF when > 15000 lux
+17:57:40.525 >    Current hour: 17, Current light: 10925 lux
+17:57:40.528 > 🕐 Light Time Check: Current=1077.7min, ON=1020.0min, OFF=360.0min
+17:57:40.535 >    Time condition: 1
+17:57:40.535 >    💡 Light: HOLD - Within hysteresis band, keeping state (10925)
+17:57:40.539 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+17:57:40.545 >    CO2 ON when <= 1500 ppm
+17:57:40.550 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+17:57:40.556 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+17:57:40.561 >    Current CO2: 509 ppm
+17:57:40.567 >    Light State: ON, External fan: OFF
+17:57:40.567 >    🔍 CO2 Conditions Check:
+17:57:40.572 >       Light ON: ✅
+17:57:40.572 >       External Fan OFF: ✅
+17:57:40.572 >       CO2 Low (<= 1500): ✅
+17:57:40.587 >       Can Run CO2: ✅ YES
+17:57:40.587 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+17:57:40.693 > ⏰ Received timestamp: 1758365861
+17:57:40.694 > ⏰ Received time only hour: 17
+17:57:41.405 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":509,"airTemp":25.3,"airHumidity":41.5,"light":10922,"ec":1699.4,"ph":4.1,"waterTemp":24.8}
+17:57:41.416 > ✅ Valid SENSOR_DATA received from Mega
+17:57:41.421 > ✅ Valid sensor data received - will publish to MQTT
+17:57:41.422 > 📥 Received from Mega:
+17:57:41.427 >   CO2: 509
+17:57:41.427 >   EC: 1699.40
+17:57:41.427 >   PH: 4.10
+17:57:41.427 >   Water Level: 0
+17:57:41.433 >   Flow1: 0.00
+17:57:41.433 >   Voltage: 0.00
+17:57:41.433 > 📤 Publishing fresh sensor data to MQTT...
+17:57:41.452 > 📤 Sending to MQTT:
+17:57:41.452 >   Water Level: 0
+17:57:41.452 >   CO2: 509
+17:57:41.452 >   EC: 1699.40
+17:57:41.452 >   Flow1: 0.00
+17:57:41.452 >   Voltage: 0.00
+17:57:41.452 > ⚠️ Skipping Water_Level - value is zero
+17:57:41.452 > 📤 Published CO2 = 509.00 to MQTT
+17:57:41.455 > 📤 Published Light = 10922.00 to MQTT
+17:57:41.455 > 📤 Published EC = 1699.40 to MQTT
+17:57:41.461 > 📤 Published Air_Humidity_Temperature to MQTT
+17:57:41.466 > 📤 Published Water_Temp_PH to MQTT
+17:57:41.466 > ⚠️ Skipping PowerMeter - all values are zero
+17:57:41.472 > ⚠️ Skipping FlowSensor1_LPM - value is zero
+17:57:41.477 > ⚠️ Skipping FlowSensor2_LPM - value is zero
+17:57:41.486 > ⚠️ Skipping FlowSensor3_LPM - value is zero
+17:57:41.486 > ⚠️ Skipping FlowSensor1_Liters - value is zero
+17:57:41.489 > ⚠️ Skipping FlowSensor2_Liters - value is zero
+17:57:41.494 > ⚠️ Skipping FlowSensor3_Liters - value is zero
+17:57:41.499 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+17:57:41.505 > 🔍 DEBUG: fanTimingSentTime = 0
+17:57:41.505 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+17:57:41.511 > Internal fan enabled - Status: Command Sent
+17:57:41.516 > 🕐 Time Conversion Debug:
+17:57:41.516 >    ON: 8.00 → 8h 0m → 480.0 min
+17:57:41.522 >    OFF: 17.00 → 17h 0m → 1020.0 min
+17:57:41.527 > 🕐 Time Check: Current=1077.7min, ON=480.0min, OFF=1020.0min
+17:57:41.538 > 💡 Light Control Enabled
+17:57:41.538 >    Light ON: 17.00h, OFF: 6.00h
+17:57:41.538 >    Light ON when < 10000 lux, OFF when > 15000 lux
+17:57:41.538 >    Current hour: 17, Current light: 10922 lux
+17:57:41.544 > 🕐 Light Time Check: Current=1077.7min, ON=1020.0min, OFF=360.0min
+17:57:41.549 >    Time condition: 1
+17:57:41.555 >    💡 Light: HOLD - Within hysteresis band, keeping state (10922)
+17:57:41.566 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+17:57:41.566 >    CO2 ON when <= 1500 ppm
+17:57:41.566 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+17:57:41.571 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+17:57:41.577 >    Current CO2: 509 ppm
+17:57:41.583 >    Light State: ON, External fan: OFF
+17:57:41.583 >    🔍 CO2 Conditions Check:
+17:57:41.588 >       Light ON: ✅
+17:57:41.588 >       External Fan OFF: ✅
+17:57:41.593 >       CO2 Low (<= 1500): ✅
+17:57:41.593 >       Can Run CO2: ✅ YES
+17:57:41.599 > 📺 BeeNeXT: Optimized data sent - CO2:509.00, EC:1699.40, PH:4.10, Temp:25.3°C
+17:57:41.607 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+17:57:41.750 > ⏰ Received timestamp: 1758365862
+17:57:41.751 > ⏰ Received time only hour: 17
+17:57:42.500 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+17:57:42.501 > 🔍 DEBUG: fanTimingSentTime = 0
+17:57:42.506 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+17:57:42.512 > Internal fan enabled - Status: Command Sent
+17:57:42.516 > 🕐 Time Conversion Debug:
+17:57:42.516 >    ON: 8.00 → 8h 0m → 480.0 min
+17:57:42.522 >    OFF: 17.00 → 17h 0m → 1020.0 min
+17:57:42.522 > 🕐 Time Check: Current=1077.7min, ON=480.0min, OFF=1020.0min
+17:57:42.527 > 💡 Light Control Enabled
+17:57:42.534 >    Light ON: 17.00h, OFF: 6.00h
+17:57:42.534 >    Light ON when < 10000 lux, OFF when > 15000 lux
+17:57:42.539 >    Current hour: 17, Current light: 10922 lux
+17:57:42.545 > 🕐 Light Time Check: Current=1077.7min, ON=1020.0min, OFF=360.0min
+17:57:42.551 >    Time condition: 1
+17:57:42.551 >    💡 Light: HOLD - Within hysteresis band, keeping state (10922)
+17:57:42.556 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+17:57:42.561 >    CO2 ON when <= 1500 ppm
+17:57:42.567 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+17:57:42.572 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+17:57:42.578 >    Current CO2: 509 ppm
+17:57:42.583 >    Light State: ON, External fan: OFF
+17:57:42.583 >    🔍 CO2 Conditions Check:
+17:57:42.589 >       Light ON: ✅
+17:57:42.589 >       External Fan OFF: ✅
+17:57:42.589 >       CO2 Low (<= 1500): ✅
+17:57:42.594 >       Can Run CO2: ✅ YES
+17:57:42.594 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+17:57:42.649 > ⏰ Received timestamp: 1758365863
+17:57:42.649 > ⏰ Received time only hour: 17
+17:57:43.421 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":509,"airTemp":25.3,"airHumidity":41.5,"light":10917,"ec":1699.4,"ph":4.2,"waterTemp":24.9}
+17:57:43.432 > ✅ Valid SENSOR_DATA received from Mega
+17:57:43.438 > ✅ Valid sensor data received - will publish to MQTT
+17:57:43.444 > 📥 Received from Mega:
+17:57:43.444 >   CO2: 509
+17:57:43.444 >   EC: 1699.40
+17:57:43.444 >   PH: 4.20
+17:57:43.444 >   Water Level: 0
+17:57:43.450 >   Flow1: 0.00
+17:57:43.450 >   Voltage: 0.00
+17:57:43.450 > 📤 Publishing fresh sensor data to MQTT...
+17:57:43.489 > 📤 Sending to MQTT:
+17:57:43.489 >   Water Level: 0
+17:57:43.489 >   CO2: 509
+17:57:43.489 >   EC: 1699.40
+17:57:43.489 >   Flow1: 0.00
+17:57:43.489 >   Voltage: 0.00
+17:57:43.489 > ⚠️ Skipping Water_Level - value is zero
+17:57:43.489 > 📤 Published CO2 = 509.00 to MQTT
+17:57:43.489 > 📤 Published Light = 10917.00 to MQTT
+17:57:43.489 > 📤 Published EC = 1699.40 to MQTT
+17:57:43.489 > 📤 Published Air_Humidity_Temperature to MQTT
+17:57:43.489 > 📤 Published Water_Temp_PH to MQTT
+17:57:43.489 > ⚠️ Skipping PowerMeter - all values are zero
+17:57:43.489 > ⚠️ Skipping FlowSensor1_LPM - value is zero
+17:57:43.496 > ⚠️ Skipping FlowSensor2_LPM - value is zero
+17:57:43.499 > ⚠️ Skipping FlowSensor3_LPM - value is zero
+17:57:43.499 > ⚠️ Skipping FlowSensor1_Liters - value is zero
+17:57:43.504 > ⚠️ Skipping FlowSensor2_Liters - value is zero
+17:57:43.509 > ⚠️ Skipping FlowSensor3_Liters - value is zero
+17:57:43.517 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+17:57:43.521 > 🔍 DEBUG: fanTimingSentTime = 0
+17:57:43.521 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+17:57:43.527 > Internal fan enabled - Status: Command Sent
+17:57:43.531 > 🕐 Time Conversion Debug:
+17:57:43.531 >    ON: 8.00 → 8h 0m → 480.0 min
+17:57:43.538 >    OFF: 17.00 → 17h 0m → 1020.0 min
+17:57:43.544 > 🕐 Time Check: Current=1077.7min, ON=480.0min, OFF=1020.0min
+17:57:43.548 > 💡 Light Control Enabled
+17:57:43.548 >    Light ON: 17.00h, OFF: 6.00h
+17:57:43.555 >    Light ON when < 10000 lux, OFF when > 15000 lux
+17:57:43.555 >    Current hour: 17, Current light: 10917 lux
+17:57:43.559 > 🕐 Light Time Check: Current=1077.7min, ON=1020.0min, OFF=360.0min
+17:57:43.565 >    Time condition: 1
+17:57:43.570 >    💡 Light: HOLD - Within hysteresis band, keeping state (10917)
+17:57:43.576 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+17:57:43.581 >    CO2 ON when <= 1500 ppm
+17:57:43.581 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+17:57:43.587 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+17:57:43.593 >    Current CO2: 509 ppm
+17:57:43.599 >    Light State: ON, External fan: OFF
+17:57:43.599 >    🔍 CO2 Conditions Check:
+17:57:43.604 >       Light ON: ✅
+17:57:43.604 >       External Fan OFF: ✅
+17:57:43.609 >       CO2 Low (<= 1500): ✅
+17:57:43.609 >       Can Run CO2: ✅ YES
+17:57:43.615 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+17:57:43.793 > ⏰ Received timestamp: 1758365864
+17:57:43.793 > ⏰ Received time only hour: 17
+17:57:44.515 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+17:57:44.515 > 🔍 DEBUG: fanTimingSentTime = 0
+17:57:44.521 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+17:57:44.527 > Internal fan enabled - Status: Command Sent
+17:57:44.535 > 🕐 Time Conversion Debug:
+17:57:44.535 >    ON: 8.00 → 8h 0m → 480.0 min
+17:57:44.538 >    OFF: 17.00 → 17h 0m → 1020.0 min
+17:57:44.538 > 🕐 Time Check: Current=1077.7min, ON=480.0min, OFF=1020.0min
+17:57:44.543 > 💡 Light Control Enabled
+17:57:44.549 >    Light ON: 17.00h, OFF: 6.00h
+17:57:44.549 >    Light ON when < 10000 lux, OFF when > 15000 lux
+17:57:44.559 >    Current hour: 17, Current light: 10917 lux
+17:57:44.561 > 🕐 Light Time Check: Current=1077.7min, ON=1020.0min, OFF=360.0min
+17:57:44.565 >    Time condition: 1
+17:57:44.565 >    💡 Light: HOLD - Within hysteresis band, keeping state (10917)
+17:57:44.570 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+17:57:44.577 >    CO2 ON when <= 1500 ppm
+17:57:44.581 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+17:57:44.587 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+17:57:44.592 >    Current CO2: 509 ppm
+17:57:44.598 >    Light State: ON, External fan: OFF
+17:57:44.598 >    🔍 CO2 Conditions Check:
+17:57:44.604 >       Light ON: ✅
+17:57:44.604 >       External Fan OFF: ✅
+17:57:44.604 >       CO2 Low (<= 1500): ✅
+17:57:44.609 >       Can Run CO2: ✅ YES
+17:57:44.609 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+17:57:44.686 > ⏰ Received timestamp: 1758365865
+17:57:44.687 > ⏰ Received time only hour: 17
+17:57:45.444 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":508,"airTemp":25.4,"airHumidity":41.5,"light":10917,"ec":1699.4,"ph":4.1,"waterTemp":24.8}
+17:57:45.455 > ✅ Valid SENSOR_DATA received from Mega
+17:57:45.460 > ✅ Valid sensor data received - will publish to MQTT
+17:57:45.460 > 📥 Received from Mega:
+17:57:45.471 >   CO2: 508
+17:57:45.471 >   EC: 1699.40
+17:57:45.471 >   PH: 4.10
+17:57:45.471 >   Water Level: 0
+17:57:45.476 >   Flow1: 0.00
+17:57:45.476 >   Voltage: 0.00
+17:57:45.476 > 📤 Publishing fresh sensor data to MQTT...
+17:57:45.481 > 📤 Sending to MQTT:
+17:57:45.481 >   Water Level: 0
+17:57:45.481 >   CO2: 508
+17:57:45.484 >   EC: 1699.40
+17:57:45.484 >   Flow1: 0.00
+17:57:45.484 >   Voltage: 0.00
+17:57:45.484 > ⚠️ Skipping Water_Level - value is zero
+17:57:45.490 > 📤 Published CO2 = 508.00 to MQTT
+17:57:45.496 > 📤 Published Light = 10917.00 to MQTT
+17:57:45.496 > 📤 Published EC = 1699.40 to MQTT
+17:57:45.500 > 📤 Published Air_Humidity_Temperature to MQTT
+17:57:45.509 > 📤 Published Water_Temp_PH to MQTT
+17:57:45.509 > ⚠️ Skipping PowerMeter - all values are zero
+17:57:45.515 > ⚠️ Skipping FlowSensor1_LPM - value is zero
+17:57:45.517 > ⚠️ Skipping FlowSensor2_LPM - value is zero
+17:57:45.525 > ⚠️ Skipping FlowSensor3_LPM - value is zero
+17:57:45.525 > ⚠️ Skipping FlowSensor1_Liters - value is zero
+17:57:45.528 > ⚠️ Skipping FlowSensor2_Liters - value is zero
+17:57:45.533 > ⚠️ Skipping FlowSensor3_Liters - value is zero
+17:57:45.538 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+17:57:45.544 > 🔍 DEBUG: fanTimingSentTime = 0
+17:57:45.544 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+17:57:45.549 > Internal fan enabled - Status: Command Sent
+17:57:45.555 > 🕐 Time Conversion Debug:
+17:57:45.555 >    ON: 8.00 → 8h 0m → 480.0 min
+17:57:45.560 >    OFF: 17.00 → 17h 0m → 1020.0 min
+17:57:45.566 > 🕐 Time Check: Current=1077.7min, ON=480.0min, OFF=1020.0min
+17:57:45.571 > 💡 Light Control Enabled
+17:57:45.571 >    Light ON: 17.00h, OFF: 6.00h
+17:57:45.577 >    Light ON when < 10000 lux, OFF when > 15000 lux
+17:57:45.577 >    Current hour: 17, Current light: 10917 lux
+17:57:45.582 > 🕐 Light Time Check: Current=1077.7min, ON=1020.0min, OFF=360.0min
+17:57:45.589 >    Time condition: 1
+17:57:45.594 >    💡 Light: HOLD - Within hysteresis band, keeping state (10917)
+17:57:45.599 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+17:57:45.605 >    CO2 ON when <= 1500 ppm
+17:57:45.605 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+17:57:45.610 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+17:57:45.616 >    Current CO2: 508 ppm
+17:57:45.621 >    Light State: ON, External fan: OFF
+17:57:45.621 >    🔍 CO2 Conditions Check:
+17:57:45.626 >       Light ON: ✅
+17:57:45.626 >       External Fan OFF: ✅
+17:57:45.633 >       CO2 Low (<= 1500): ✅
+17:57:45.633 >       Can Run CO2: ✅ YES
+17:57:45.637 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+17:57:45.851 > ⏰ Received timestamp: 1758365866
+17:57:45.851 > ⏰ Received time only hour: 17
+17:57:46.539 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+17:57:46.539 > 🔍 DEBUG: fanTimingSentTime = 0
+17:57:46.552 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+17:57:46.552 > Internal fan enabled - Status: Command Sent
+17:57:46.557 > 🕐 Time Conversion Debug:
+17:57:46.557 >    ON: 8.00 → 8h 0m → 480.0 min
+17:57:46.561 >    OFF: 17.00 → 17h 0m → 1020.0 min
+17:57:46.561 > 🕐 Time Check: Current=1077.8min, ON=480.0min, OFF=1020.0min
+17:57:46.567 > 💡 Light Control Enabled
+17:57:46.573 >    Light ON: 17.00h, OFF: 6.00h
+17:57:46.573 >    Light ON when < 10000 lux, OFF when > 15000 lux
+17:57:46.578 >    Current hour: 17, Current light: 10917 lux
+17:57:46.584 > 🕐 Light Time Check: Current=1077.8min, ON=1020.0min, OFF=360.0min
+17:57:46.591 >    Time condition: 1
+17:57:46.591 >    💡 Light: HOLD - Within hysteresis band, keeping state (10917)
+17:57:46.595 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+17:57:46.600 >    CO2 ON when <= 1500 ppm
+17:57:46.606 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+17:57:46.611 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+17:57:46.616 >    Current CO2: 508 ppm
+17:57:46.622 >    Light State: ON, External fan: OFF
+17:57:46.622 >    🔍 CO2 Conditions Check:
+17:57:46.630 >       Light ON: ✅
+17:57:46.630 >       External Fan OFF: ✅
+17:57:46.630 >       CO2 Low (<= 1500): ✅
+17:57:46.636 >       Can Run CO2: ✅ YES
+17:57:46.636 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+17:57:46.639 > 📺 BeeNeXT: Optimized data sent - CO2:508.00, EC:1699.40, PH:4.10, Temp:25.4°C
+17:57:47.039 > ⏰ Received timestamp: 1758365867
+17:57:47.041 > ⏰ Received time only hour: 17
+17:57:47.455 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":508,"airTemp":25.4,"airHumidity":41.5,"light":10917,"ec":1699.4,"ph":4.2,"waterTemp":24.9}
+17:57:47.466 > ✅ Valid SENSOR_DATA received from Mega
+17:57:47.471 > ✅ Valid sensor data received - will publish to MQTT
+17:57:47.472 > 📥 Received from Mega:
+17:57:47.477 >   CO2: 508
+17:57:47.477 >   EC: 1699.40
+17:57:47.477 >   PH: 4.20
+17:57:47.477 >   Water Level: 0
+17:57:47.482 >   Flow1: 0.00
+17:57:47.482 >   Voltage: 0.00
+17:57:47.482 > 📤 Publishing fresh sensor data to MQTT...
+17:57:47.492 > 📤 Sending to MQTT:
+17:57:47.492 >   Water Level: 0
+17:57:47.492 >   CO2: 508
+17:57:47.507 >   EC: 1699.40
+17:57:47.507 >   Flow1: 0.00
+17:57:47.507 >   Voltage: 0.00
+17:57:47.507 > ⚠️ Skipping Water_Level - value is zero
+17:57:47.507 > 📤 Published CO2 = 508.00 to MQTT
+17:57:47.507 > 📤 Published Light = 10917.00 to MQTT
+17:57:47.507 > 📤 Published EC = 1699.40 to MQTT
+17:57:47.510 > 📤 Published Air_Humidity_Temperature to MQTT
+17:57:47.516 > 📤 Published Water_Temp_PH to MQTT
+17:57:47.516 > ⚠️ Skipping PowerMeter - all values are zero
+17:57:47.521 > ⚠️ Skipping FlowSensor1_LPM - value is zero
+17:57:47.527 > ⚠️ Skipping FlowSensor2_LPM - value is zero
+17:57:47.532 > ⚠️ Skipping FlowSensor3_LPM - value is zero
+17:57:47.532 > ⚠️ Skipping FlowSensor1_Liters - value is zero
+17:57:47.538 > ⚠️ Skipping FlowSensor2_Liters - value is zero
+17:57:47.544 > ⚠️ Skipping FlowSensor3_Liters - value is zero
+17:57:47.549 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+17:57:47.555 > 🔍 DEBUG: fanTimingSentTime = 0
+17:57:47.555 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+17:57:47.560 > Internal fan enabled - Status: Command Sent
+17:57:47.565 > 🕐 Time Conversion Debug:
+17:57:47.565 >    ON: 8.00 → 8h 0m → 480.0 min
+17:57:47.572 >    OFF: 17.00 → 17h 0m → 1020.0 min
+17:57:47.577 > 🕐 Time Check: Current=1077.8min, ON=480.0min, OFF=1020.0min
+17:57:47.581 > 💡 Light Control Enabled
+17:57:47.581 >    Light ON: 17.00h, OFF: 6.00h
+17:57:47.588 >    Light ON when < 10000 lux, OFF when > 15000 lux
+17:57:47.588 >    Current hour: 17, Current light: 10917 lux
+17:57:47.594 > 🕐 Light Time Check: Current=1077.8min, ON=1020.0min, OFF=360.0min
+17:57:47.599 >    Time condition: 1
+17:57:47.604 >    💡 Light: HOLD - Within hysteresis band, keeping state (10917)
+17:57:47.610 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+17:57:47.616 >    CO2 ON when <= 1500 ppm
+17:57:47.616 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+17:57:47.621 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+17:57:47.626 >    Current CO2: 508 ppm
+17:57:47.632 >    Light State: ON, External fan: OFF
+17:57:47.632 >    🔍 CO2 Conditions Check:
+17:57:47.638 >       Light ON: ✅
+17:57:47.638 >       External Fan OFF: ✅
+17:57:47.643 >       CO2 Low (<= 1500): ✅
+17:57:47.643 >       Can Run CO2: ✅ YES
+17:57:47.649 > 🌱 CO2 Cycle Debug:
+17:57:47.649 >    - Interval: 10s (10000ms)
+17:57:47.649 >    - Duration: 20s (20000ms)
+17:57:47.656 >    - Current Time: 24788ms
+17:57:47.656 >    - Cycle Active: YES
+17:57:47.660 >    - Waiting for Next: NO
+17:57:47.660 >    - CO2 State: ON
+17:57:47.666 > 🔌 Sent relay status command (10s interval): RELAY:10000001
+17:57:47.666 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=1 (CO2)
+17:57:47.678 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+17:57:47.693 > ✅ Mega accepted relay command
+17:57:47.788 > ⏰ Received timestamp: 1758365868
+17:57:47.788 > ⏰ Received time only hour: 17
+17:57:48.547 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+17:57:48.558 > 🔍 DEBUG: fanTimingSentTime = 0
+17:57:48.558 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+17:57:48.560 > Internal fan enabled - Status: Command Sent
+17:57:48.567 > 🕐 Time Conversion Debug:
+17:57:48.567 >    ON: 8.00 → 8h 0m → 480.0 min
+17:57:48.570 >    OFF: 17.00 → 17h 0m → 1020.0 min
+17:57:48.570 > 🕐 Time Check: Current=1077.8min, ON=480.0min, OFF=1020.0min
+17:57:48.577 > 💡 Light Control Enabled
+17:57:48.586 >    Light ON: 17.00h, OFF: 6.00h
+17:57:48.586 >    Light ON when < 10000 lux, OFF when > 15000 lux
+17:57:48.591 >    Current hour: 17, Current light: 10917 lux
+17:57:48.598 > 🕐 Light Time Check: Current=1077.8min, ON=1020.0min, OFF=360.0min
+17:57:48.598 >    Time condition: 1
+17:57:48.598 >    💡 Light: HOLD - Within hysteresis band, keeping state (10917)
+17:57:48.606 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+17:57:48.611 >    CO2 ON when <= 1500 ppm
+17:57:48.614 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+17:57:48.620 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+17:57:48.627 >    Current CO2: 508 ppm
+17:57:48.634 >    Light State: ON, External fan: OFF
+17:57:48.634 >    🔍 CO2 Conditions Check:
+17:57:48.638 >       Light ON: ✅
+17:57:48.638 >       External Fan OFF: ✅
+17:57:48.638 >       CO2 Low (<= 1500): ✅
+17:57:48.643 >       Can Run CO2: ✅ YES
+17:57:48.643 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+17:57:48.682 > ⏰ Received timestamp: 1758365869
+17:57:48.683 > ⏰ Received time only hour: 17

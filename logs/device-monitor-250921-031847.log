@@ -1,0 +1,3301 @@
+03:18:47.595 > ESP-ROM:esp32s3-20210327
+03:18:47.603 > Build:Mar 27 2021
+03:18:47.604 > rst:0x1 (POWERON),boot:0x2b (SPI_FAST_FLASH_BOOT)
+03:18:47.609 > SPIWP:0xee
+03:18:47.609 > mode:DIO, clock div:1
+03:18:47.609 > load:0x3fce3808,len:0x44c
+03:18:47.615 > load:0x403c9700,len:0xbe4
+03:18:47.615 > load:0x403cc700,len:0x2a68
+03:18:47.615 > entry 0x403c98d4
+03:18:48.880 > 
+03:18:48.881 > 
+03:18:48.881 > =================================
+03:18:48.881 > ESP32-S3-DevKitC-1 Hydroponics System
+03:18:48.886 > with BeeNeXT Display Integration
+03:18:48.886 > =================================
+03:18:48.890 > [LCD] inited.
+03:18:49.022 > [WiFi] connected.IP : 10.1.72.75
+03:18:49.122 > [MQTT] connecting... (1)
+03:18:49.771 > .
+03:18:49.771 > ✅ WiFi Connected!
+03:18:49.771 > IP Address: 10.1.72.75
+03:18:49.771 > [MQTT] connected
+03:18:49.773 > [MQTT] subscribe...
+03:18:55.785 > Connecting to MQTT...
+03:18:56.419 > ✅ Connected to MQTT!
+03:18:56.419 > 📡 Subscribed to control topic: cabinets/cab_tok_001/control
+03:18:56.425 > 📡 Subscribed to: timesync2
+03:18:56.425 > 📺 Subscribed to BeeNeXT data topic: cabinets/cab_tok_001/data
+03:18:56.431 > 📺 BeeNeXT: Ready to send data after MQTT connection
+03:18:56.436 > 
+03:18:56.436 > 🚀 System Ready - Monitoring MQTT Control Commands
+03:18:56.451 > 🔄 === POWER RECOVERY SYSTEM ===
+03:18:56.451 > 📊 Sensor data received - executing Power Recovery...
+03:18:56.458 > 🔍 DEBUG: Power Recovery - Loading settings from NVS...
+03:18:56.463 > 📂 Loading control settings from NVS...
+03:18:56.466 > 🧹 NVS cleanup completed
+03:18:56.477 > 📂 NVS Loaded Values:
+03:18:56.477 >    EC/PH Enabled: 1
+03:18:56.477 >    Time Cycle: 10s
+03:18:56.482 >    Target EC: 1600.00
+03:18:56.482 >    Target PH: 7.00
+03:18:56.482 >    Kof EC: 0.25
+03:18:56.482 >    Kof PH: 100.00
+03:18:56.487 >    PH Pump Type: ACID
+03:18:56.487 >    Last EC/PH Cycle: 0
+03:18:56.493 > 🔍 DEBUG: All Loaded Control Settings:
+03:18:56.493 >    Internal Fan: ON
+03:18:56.493 >    External Fan: OFF
+03:18:56.499 >    Light: ON
+03:18:56.499 >    CO2: ON
+03:18:56.499 >    Cooling: OFF
+03:18:56.505 >    Circulation: OFF
+03:18:56.505 >    Water Level Check: OFF
+03:18:56.505 > [  8903][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: cooling_off_temp NOT_FOUND
+03:18:56.516 > ✅ Control settings loaded from NVS successfully
+03:18:56.521 >    Last saved: 85037 ms ago
+03:18:56.521 > 
+03:18:56.521 > 🔄 === POWER RECOVERY - ENABLING ALL PREVIOUSLY ACTIVE CONTROLS ===
+03:18:56.527 > ✅ Internal Fan: ENABLED (ON: 1.00h, OFF: 17.00h)
+03:18:56.532 > ✅ Light: ENABLED (ON: 17.00h, OFF: 6.00h)
+03:18:56.537 > ✅ CO2: ENABLED (ON: 17.00h, OFF: 6.00h)
+03:18:56.537 > ✅ EC/PH: ENABLED (Target EC: 1600.00, Target PH: 7.00)
+03:18:56.543 > 🚀 All recovered controls will work immediately in executeControlLogic()
+03:18:56.554 > ===============================================
+03:18:56.554 > 
+03:18:56.554 > ⚡ IMMEDIATE EXECUTION: Sending commands to Mega immediately after recovery...
+03:18:56.565 > 🔄 Power Recovery: fanTimingSent reset to false
+03:18:56.565 > 🔍 DEBUG: fanTimingSent = false
+03:18:56.571 > 🔍 DEBUG: fanTimingSentTime = 0
+03:18:56.571 > 📊 Internal Fan Settings Loaded:
+03:18:56.577 >    Enabled: YES
+03:18:56.577 >    Time: 1.00h - 17.00h
+03:18:56.582 >    Delays: ON=10s, OFF=5s
+03:18:56.582 > 🌀 Internal Fan: Power Recovery - Fan is enabled
+03:18:56.588 >    ⏱️ Settings: ON=10s, OFF=5s
+03:18:56.588 >    ⏰ Time: 1.00h - 17.00h
+03:18:56.593 > ⏳ Waiting for Mega2560 to be ready...
+03:18:59.590 > 🌀 Internal Fan: Ultra-Precise Timing sent to Mega2560 (Attempt 1/3)
+03:18:59.594 >    Command: FAN_TIMING:K5,10,5
+03:19:00.618 > ✅ Internal Fan: Mega confirmed command received successfully!
+03:19:00.624 > ✅ Internal Fan: Command sent successfully to Mega
+03:19:00.624 >    🎯 Internal Fan should start cycling automatically
+03:19:00.629 > 🧪 EC/PH: Executing immediately after recovery...
+03:19:00.635 > 🧪 EC Pump STOP: Ultra-Precise Timing sent to Mega2560
+03:19:00.640 >    Command: PUMP_TIMING:EC,0
+03:19:00.640 > 🧪 PH Acid STOP: Ultra-Precise Timing sent to Mega2560
+03:19:00.646 >    Command: PUMP_TIMING:PH_ACID,0
+03:19:00.651 > ✅ All recovered commands sent to Mega immediately!
+03:19:00.657 > 🔍 DEBUG: Power Recovery - Settings loaded successfully!
+03:19:00.662 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:00.668 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:00.668 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:00.679 >    - Time Cycle is independent of pump completion
+03:19:00.680 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:00.685 > ✅ Mega PH Pump completed: PH_PUMP_STOPPED:0,0,100.0,0
+03:19:00.690 > ⏰ PH Time Cycle Started - Pump completed, next cycle in 10 seconds
+03:19:00.696 >    - ESP32 will count 10 seconds before sending next PH command
+03:19:00.701 >    - Mega will handle pump timing when command received
+03:19:00.707 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:00.713 > ⏰ Received timestamp: 1758399538
+03:19:00.718 > ⏰ Received time only hour: 3
+03:19:00.740 > 📺 BeeNeXT: Optimized data sent - CO2:789.00, EC:1689.80, PH:4.40, Temp:26.6°C
+03:19:00.751 > ⏰ Received timestamp: 1758399539
+03:19:00.751 > ⏰ Received time only hour: 3
+03:19:00.756 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:00.756 > ⏰ Received timestamp: 1758399540
+03:19:00.762 > ⏰ Received time only hour: 3
+03:19:00.769 > ⏰ Received timestamp: 1758399541
+03:19:00.769 > ⏰ Received time only hour: 3
+03:19:01.331 > ⏰ Received timestamp: 1758399542
+03:19:01.332 > ⏰ Received time only hour: 3
+03:19:01.661 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = false
+03:19:01.661 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:01.666 > 🌀 Internal Fan: Ultra-Precise Timing sent to Mega2560 (Power Recovery)
+03:19:01.671 >    Command: FAN_TIMING:K5,10,5
+03:19:01.677 >    ⏱️ Delay ON: 10s, Delay OFF: 5s
+03:19:01.677 > Internal fan enabled - Status: Command Sent
+03:19:01.683 > 🕐 Time Conversion Debug:
+03:19:01.683 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:01.689 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:01.694 > 🕐 Time Check: Current=199.0min, ON=60.0min, OFF=1020.0min
+03:19:01.700 > 🔄 RESET: Internal Fan cycle state reset for new command
+03:19:01.706 > 🌀 Internal Fan Cycle Debug:
+03:19:01.706 >    - Delay ON: 10s (10000ms)
+03:19:01.706 >    - Delay OFF: 5s (5000ms)
+03:19:01.711 >    - Current Time: 14095ms
+03:19:01.711 >    - Cycle Active: NO
+03:19:01.716 >    - Fan State: OFF
+03:19:01.716 >    - Period: ON
+03:19:01.716 > 🌀 Internal Fan Cycle Started - ON period for 10 seconds
+03:19:01.722 > 💡 Light Control Enabled
+03:19:01.728 >    Light ON: 17.00h, OFF: 6.00h
+03:19:01.728 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:01.733 >    Current hour: 3, Current light: 10804 lux
+03:19:01.738 > 🕐 Light Time Check: Current=199.0min, ON=1020.0min, OFF=360.0min
+03:19:01.744 >    Time condition: 1
+03:19:01.744 >    💡 Light: HOLD - Within hysteresis band, keeping state (10804)
+03:19:01.749 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:01.755 >    CO2 ON when <= 1500 ppm
+03:19:01.760 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:01.766 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:01.772 >    Current CO2: 789 ppm
+03:19:01.772 >    Light State: ON, External fan: OFF
+03:19:01.777 >    🔍 CO2 Conditions Check:
+03:19:01.777 >       Light ON: ✅
+03:19:01.783 >       External Fan OFF: ✅
+03:19:01.783 >       CO2 Low (<= 1500): ✅
+03:19:01.788 >       Can Run CO2: ✅ YES
+03:19:01.788 > 🔄 RESET: CO2 cycle state reset for new command
+03:19:01.794 > 🌱 CO2 Cycle Debug:
+03:19:01.794 >    - Interval: 10s (10000ms)
+03:19:01.800 >    - Duration: 20s (20000ms)
+03:19:01.800 >    - Current Time: 14189ms
+03:19:01.805 >    - Cycle Active: NO
+03:19:01.805 >    - Waiting for Next: NO
+03:19:01.805 >    - CO2 State: ON
+03:19:01.811 > 🌱 CO2 Cycle Started - will run for 20 seconds
+03:19:01.816 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:01.821 > 🔍 EC Ready: 14210ms/10000ms
+03:19:01.821 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:01.828 >    Target EC: 1600.00
+03:19:01.828 >    Current EC: 1689.80
+03:19:01.833 >    Kof EC: 0.25
+03:19:01.833 >    Time Cycle: 10s
+03:19:01.833 >    EC Enabled: YES
+03:19:01.839 > ⏰ EC START: Time Cycle
+03:19:01.839 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:01.844 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:01.844 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:01.850 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:01.855 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:01.861 > 🔌 Sent relay status command (10s interval): RELAY:10000001
+03:19:01.866 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=1 (CO2)
+03:19:01.872 > ✅ Mega Internal Fan timing started
+03:19:01.877 >    🎯 Internal Fan will now cycle ON/OFF automatically
+03:19:01.902 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:01.902 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:01.907 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:01.913 >    - Time Cycle is independent of pump completion
+03:19:01.919 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:01.928 > ✅ Mega accepted relay command
+03:19:01.947 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:02.490 > ⏰ Received timestamp: 1758399543
+03:19:02.490 > ⏰ Received time only hour: 3
+03:19:02.661 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:02.662 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:02.667 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:02.673 > Internal fan enabled - Status: Command Sent
+03:19:02.678 > 🕐 Time Conversion Debug:
+03:19:02.678 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:02.684 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:02.684 > 🕐 Time Check: Current=199.1min, ON=60.0min, OFF=1020.0min
+03:19:02.690 > 🌀 Internal Fan ON (K5) - ON period (1s / 10s)
+03:19:02.696 > 💡 Light Control Enabled
+03:19:02.701 >    Light ON: 17.00h, OFF: 6.00h
+03:19:02.701 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:02.706 >    Current hour: 3, Current light: 10804 lux
+03:19:02.712 > 🕐 Light Time Check: Current=199.1min, ON=1020.0min, OFF=360.0min
+03:19:02.718 >    Time condition: 1
+03:19:02.718 >    💡 Light: HOLD - Within hysteresis band, keeping state (10804)
+03:19:02.724 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:02.729 >    CO2 ON when <= 1500 ppm
+03:19:02.729 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:02.740 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:02.745 >    Current CO2: 789 ppm
+03:19:02.745 >    Light State: ON, External fan: OFF
+03:19:02.751 >    🔍 CO2 Conditions Check:
+03:19:02.751 >       Light ON: ✅
+03:19:02.756 >       External Fan OFF: ✅
+03:19:02.756 >       CO2 Low (<= 1500): ✅
+03:19:02.761 >       Can Run CO2: ✅ YES
+03:19:02.761 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:02.767 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:02.773 >    Target EC: 1600.00
+03:19:02.773 >    Current EC: 1689.80
+03:19:02.779 >    Kof EC: 0.25
+03:19:02.779 >    Time Cycle: 10s
+03:19:02.779 >    EC Enabled: YES
+03:19:02.784 > ⏰ EC START: Time Cycle
+03:19:02.784 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:02.789 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:02.789 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:02.796 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:02.801 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:02.814 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:02.815 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:02.820 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:02.826 >    - Time Cycle is independent of pump completion
+03:19:02.831 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:03.076 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:03.396 > ⏰ Received timestamp: 1758399544
+03:19:03.397 > ⏰ Received time only hour: 3
+03:19:03.688 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:03.689 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:03.694 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:03.700 > Internal fan enabled - Status: Command Sent
+03:19:03.705 > 🕐 Time Conversion Debug:
+03:19:03.705 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:03.711 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:03.711 > 🕐 Time Check: Current=199.1min, ON=60.0min, OFF=1020.0min
+03:19:03.716 > 💡 Light Control Enabled
+03:19:03.722 >    Light ON: 17.00h, OFF: 6.00h
+03:19:03.722 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:03.727 >    Current hour: 3, Current light: 10807 lux
+03:19:03.733 > 🕐 Light Time Check: Current=199.1min, ON=1020.0min, OFF=360.0min
+03:19:03.738 >    Time condition: 1
+03:19:03.738 >    💡 Light: HOLD - Within hysteresis band, keeping state (10807)
+03:19:03.745 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:03.750 >    CO2 ON when <= 1500 ppm
+03:19:03.755 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:03.761 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:03.767 >    Current CO2: 789 ppm
+03:19:03.767 >    Light State: ON, External fan: OFF
+03:19:03.772 >    🔍 CO2 Conditions Check:
+03:19:03.778 >       Light ON: ✅
+03:19:03.778 >       External Fan OFF: ✅
+03:19:03.778 >       CO2 Low (<= 1500): ✅
+03:19:03.783 >       Can Run CO2: ✅ YES
+03:19:03.783 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:03.789 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:03.793 >    Target EC: 1600.00
+03:19:03.799 >    Current EC: 1689.80
+03:19:03.799 >    Kof EC: 0.25
+03:19:03.799 >    Time Cycle: 10s
+03:19:03.799 >    EC Enabled: YES
+03:19:03.805 > ⏰ EC START: Time Cycle
+03:19:03.805 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:03.810 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:03.810 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:03.816 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:03.821 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:03.855 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:03.855 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:03.861 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:03.866 >    - Time Cycle is independent of pump completion
+03:19:03.872 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:03.897 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:04.408 > ⏰ Received timestamp: 1758399545
+03:19:04.409 > ⏰ Received time only hour: 3
+03:19:04.689 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:04.689 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:04.695 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:04.701 > Internal fan enabled - Status: Command Sent
+03:19:04.706 > 🕐 Time Conversion Debug:
+03:19:04.706 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:04.712 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:04.712 > 🕐 Time Check: Current=199.1min, ON=60.0min, OFF=1020.0min
+03:19:04.717 > 💡 Light Control Enabled
+03:19:04.723 >    Light ON: 17.00h, OFF: 6.00h
+03:19:04.723 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:04.729 >    Current hour: 3, Current light: 10807 lux
+03:19:04.734 > 🕐 Light Time Check: Current=199.1min, ON=1020.0min, OFF=360.0min
+03:19:04.740 >    Time condition: 1
+03:19:04.740 >    💡 Light: HOLD - Within hysteresis band, keeping state (10807)
+03:19:04.746 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:04.751 >    CO2 ON when <= 1500 ppm
+03:19:04.757 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:04.762 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:04.768 >    Current CO2: 789 ppm
+03:19:04.768 >    Light State: ON, External fan: OFF
+03:19:04.773 >    🔍 CO2 Conditions Check:
+03:19:04.779 >       Light ON: ✅
+03:19:04.779 >       External Fan OFF: ✅
+03:19:04.779 >       CO2 Low (<= 1500): ✅
+03:19:04.784 >       Can Run CO2: ✅ YES
+03:19:04.784 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:04.790 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:04.796 >    Target EC: 1600.00
+03:19:04.801 >    Current EC: 1689.80
+03:19:04.801 >    Kof EC: 0.25
+03:19:04.801 >    Time Cycle: 10s
+03:19:04.801 >    EC Enabled: YES
+03:19:04.807 > ⏰ EC START: Time Cycle
+03:19:04.807 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:04.812 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:04.812 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:04.817 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:04.823 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:04.853 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:04.853 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:04.859 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:04.865 >    - Time Cycle is independent of pump completion
+03:19:04.870 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:04.897 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:05.338 > ⏰ Received timestamp: 1758399546
+03:19:05.338 > ⏰ Received time only hour: 3
+03:19:05.692 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:05.692 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:05.697 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:05.703 > Internal fan enabled - Status: Command Sent
+03:19:05.709 > 🕐 Time Conversion Debug:
+03:19:05.709 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:05.714 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:05.714 > 🕐 Time Check: Current=199.1min, ON=60.0min, OFF=1020.0min
+03:19:05.720 > 💡 Light Control Enabled
+03:19:05.725 >    Light ON: 17.00h, OFF: 6.00h
+03:19:05.725 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:05.731 >    Current hour: 3, Current light: 10802 lux
+03:19:05.736 > 🕐 Light Time Check: Current=199.1min, ON=1020.0min, OFF=360.0min
+03:19:05.742 >    Time condition: 1
+03:19:05.742 >    💡 Light: HOLD - Within hysteresis band, keeping state (10802)
+03:19:05.748 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:05.753 >    CO2 ON when <= 1500 ppm
+03:19:05.759 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:05.764 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:05.770 >    Current CO2: 789 ppm
+03:19:05.770 >    Light State: ON, External fan: OFF
+03:19:05.776 >    🔍 CO2 Conditions Check:
+03:19:05.781 >       Light ON: ✅
+03:19:05.781 >       External Fan OFF: ✅
+03:19:05.781 >       CO2 Low (<= 1500): ✅
+03:19:05.786 >       Can Run CO2: ✅ YES
+03:19:05.786 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:05.792 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:05.798 >    Target EC: 1600.00
+03:19:05.803 >    Current EC: 1686.60
+03:19:05.803 >    Kof EC: 0.25
+03:19:05.803 >    Time Cycle: 10s
+03:19:05.803 >    EC Enabled: YES
+03:19:05.808 > ⏰ EC START: Time Cycle
+03:19:05.808 > 📊 EC: 1600.00→1686.60 (err=-86.60)
+03:19:05.814 > ⚠️ EC Too High: 1686.60 > 1600.00
+03:19:05.814 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:05.819 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:05.826 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:05.834 > 📺 BeeNeXT: Optimized data sent - CO2:789.00, EC:1686.60, PH:4.40, Temp:26.7°C
+03:19:05.845 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:05.845 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:05.851 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:05.857 >    - Time Cycle is independent of pump completion
+03:19:05.862 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:05.963 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:06.270 > ⏰ Received timestamp: 1758399547
+03:19:06.271 > ⏰ Received time only hour: 3
+03:19:06.692 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:06.692 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:06.697 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:06.703 > Internal fan enabled - Status: Command Sent
+03:19:06.708 > 🕐 Time Conversion Debug:
+03:19:06.708 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:06.714 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:06.714 > 🕐 Time Check: Current=199.1min, ON=60.0min, OFF=1020.0min
+03:19:06.719 > 💡 Light Control Enabled
+03:19:06.725 >    Light ON: 17.00h, OFF: 6.00h
+03:19:06.725 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:06.730 >    Current hour: 3, Current light: 10802 lux
+03:19:06.736 > 🕐 Light Time Check: Current=199.1min, ON=1020.0min, OFF=360.0min
+03:19:06.742 >    Time condition: 1
+03:19:06.742 >    💡 Light: HOLD - Within hysteresis band, keeping state (10802)
+03:19:06.747 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:06.753 >    CO2 ON when <= 1500 ppm
+03:19:06.758 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:06.763 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:06.769 >    Current CO2: 789 ppm
+03:19:06.769 >    Light State: ON, External fan: OFF
+03:19:06.775 >    🔍 CO2 Conditions Check:
+03:19:06.780 >       Light ON: ✅
+03:19:06.780 >       External Fan OFF: ✅
+03:19:06.780 >       CO2 Low (<= 1500): ✅
+03:19:06.786 >       Can Run CO2: ✅ YES
+03:19:06.786 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:06.792 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:06.797 >    Target EC: 1600.00
+03:19:06.802 >    Current EC: 1686.60
+03:19:06.802 >    Kof EC: 0.25
+03:19:06.802 >    Time Cycle: 10s
+03:19:06.802 >    EC Enabled: YES
+03:19:06.809 > ⏰ EC START: Time Cycle
+03:19:06.809 > 📊 EC: 1600.00→1686.60 (err=-86.60)
+03:19:06.814 > ⚠️ EC Too High: 1686.60 > 1600.00
+03:19:06.814 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:06.820 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:06.825 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:06.831 > 🔍 Unknown message from Mega: 'FAN_CYCLE_STATE:ON,5000,100.00'
+03:19:06.851 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:06.851 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:06.856 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:06.862 >    - Time Cycle is independent of pump completion
+03:19:06.867 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:06.961 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:07.489 > ⏰ Received timestamp: 1758399548
+03:19:07.489 > ⏰ Received time only hour: 3
+03:19:07.781 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:07.781 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:07.787 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:07.792 > Internal fan enabled - Status: Command Sent
+03:19:07.798 > 🕐 Time Conversion Debug:
+03:19:07.798 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:07.804 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:07.804 > 🕐 Time Check: Current=199.1min, ON=60.0min, OFF=1020.0min
+03:19:07.810 > 💡 Light Control Enabled
+03:19:07.815 >    Light ON: 17.00h, OFF: 6.00h
+03:19:07.815 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:07.820 >    Current hour: 3, Current light: 10799 lux
+03:19:07.826 > 🕐 Light Time Check: Current=199.1min, ON=1020.0min, OFF=360.0min
+03:19:07.831 >    Time condition: 1
+03:19:07.831 >    💡 Light: HOLD - Within hysteresis band, keeping state (10799)
+03:19:07.837 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:07.842 >    CO2 ON when <= 1500 ppm
+03:19:07.848 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:07.853 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:07.859 >    Current CO2: 789 ppm
+03:19:07.859 >    Light State: ON, External fan: OFF
+03:19:07.865 >    🔍 CO2 Conditions Check:
+03:19:07.870 >       Light ON: ✅
+03:19:07.870 >       External Fan OFF: ✅
+03:19:07.870 >       CO2 Low (<= 1500): ✅
+03:19:07.876 >       Can Run CO2: ✅ YES
+03:19:07.876 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:07.881 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:07.887 >    Target EC: 1600.00
+03:19:07.892 >    Current EC: 1686.60
+03:19:07.892 >    Kof EC: 0.25
+03:19:07.892 >    Time Cycle: 10s
+03:19:07.892 >    EC Enabled: YES
+03:19:07.898 > ⏰ EC START: Time Cycle
+03:19:07.898 > 📊 EC: 1600.00→1686.60 (err=-86.60)
+03:19:07.903 > ⚠️ EC Too High: 1686.60 > 1600.00
+03:19:07.903 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:07.909 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:07.914 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:07.945 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:07.945 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:07.951 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:07.956 >    - Time Cycle is independent of pump completion
+03:19:07.963 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:07.968 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:08.203 > ⏰ Received timestamp: 1758399549
+03:19:08.203 > ⏰ Received time only hour: 3
+03:19:08.781 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:08.782 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:08.788 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:08.793 > Internal fan enabled - Status: Command Sent
+03:19:08.799 > 🕐 Time Conversion Debug:
+03:19:08.799 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:08.804 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:08.804 > 🕐 Time Check: Current=199.1min, ON=60.0min, OFF=1020.0min
+03:19:08.809 > 💡 Light Control Enabled
+03:19:08.815 >    Light ON: 17.00h, OFF: 6.00h
+03:19:08.815 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:08.820 >    Current hour: 3, Current light: 10799 lux
+03:19:08.826 > 🕐 Light Time Check: Current=199.1min, ON=1020.0min, OFF=360.0min
+03:19:08.832 >    Time condition: 1
+03:19:08.832 >    💡 Light: HOLD - Within hysteresis band, keeping state (10799)
+03:19:08.838 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:08.843 >    CO2 ON when <= 1500 ppm
+03:19:08.848 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:08.854 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:08.860 >    Current CO2: 789 ppm
+03:19:08.860 >    Light State: ON, External fan: OFF
+03:19:08.865 >    🔍 CO2 Conditions Check:
+03:19:08.870 >       Light ON: ✅
+03:19:08.870 >       External Fan OFF: ✅
+03:19:08.870 >       CO2 Low (<= 1500): ✅
+03:19:08.876 >       Can Run CO2: ✅ YES
+03:19:08.876 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:08.882 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:08.887 >    Target EC: 1600.00
+03:19:08.893 >    Current EC: 1686.60
+03:19:08.893 >    Kof EC: 0.25
+03:19:08.893 >    Time Cycle: 10s
+03:19:08.893 >    EC Enabled: YES
+03:19:08.899 > ⏰ EC START: Time Cycle
+03:19:08.899 > 📊 EC: 1600.00→1686.60 (err=-86.60)
+03:19:08.904 > ⚠️ EC Too High: 1686.60 > 1600.00
+03:19:08.904 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:08.909 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:08.915 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:08.945 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:08.945 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:08.950 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:08.956 >    - Time Cycle is independent of pump completion
+03:19:08.962 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:08.967 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:09.431 > ⏰ Received timestamp: 1758399550
+03:19:09.431 > ⏰ Received time only hour: 3
+03:19:09.781 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:09.782 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:09.787 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:09.792 > Internal fan enabled - Status: Command Sent
+03:19:09.798 > 🕐 Time Conversion Debug:
+03:19:09.798 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:09.804 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:09.804 > 🕐 Time Check: Current=199.2min, ON=60.0min, OFF=1020.0min
+03:19:09.809 > 💡 Light Control Enabled
+03:19:09.814 >    Light ON: 17.00h, OFF: 6.00h
+03:19:09.814 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:09.820 >    Current hour: 3, Current light: 10799 lux
+03:19:09.826 > 🕐 Light Time Check: Current=199.2min, ON=1020.0min, OFF=360.0min
+03:19:09.831 >    Time condition: 1
+03:19:09.831 >    💡 Light: HOLD - Within hysteresis band, keeping state (10799)
+03:19:09.837 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:09.843 >    CO2 ON when <= 1500 ppm
+03:19:09.848 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:09.854 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:09.859 >    Current CO2: 789 ppm
+03:19:09.859 >    Light State: ON, External fan: OFF
+03:19:09.865 >    🔍 CO2 Conditions Check:
+03:19:09.870 >       Light ON: ✅
+03:19:09.870 >       External Fan OFF: ✅
+03:19:09.870 >       CO2 Low (<= 1500): ✅
+03:19:09.876 >       Can Run CO2: ✅ YES
+03:19:09.876 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:09.881 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:09.887 >    Target EC: 1600.00
+03:19:09.892 >    Current EC: 1686.60
+03:19:09.892 >    Kof EC: 0.25
+03:19:09.892 >    Time Cycle: 10s
+03:19:09.892 >    EC Enabled: YES
+03:19:09.898 > ⏰ EC START: Time Cycle
+03:19:09.898 > 📊 EC: 1600.00→1686.60 (err=-86.60)
+03:19:09.904 > ⚠️ EC Too High: 1686.60 > 1600.00
+03:19:09.904 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:09.910 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:09.915 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:09.934 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:09.934 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:09.940 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:09.946 >    - Time Cycle is independent of pump completion
+03:19:09.951 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:09.976 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:10.344 > ⏰ Received timestamp: 1758399551
+03:19:10.344 > ⏰ Received time only hour: 3
+03:19:10.953 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:10.953 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:10.959 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:10.965 > Internal fan enabled - Status: Command Sent
+03:19:10.970 > 🕐 Time Conversion Debug:
+03:19:10.970 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:10.976 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:10.976 > 🕐 Time Check: Current=199.2min, ON=60.0min, OFF=1020.0min
+03:19:10.981 > 💡 Light Control Enabled
+03:19:10.986 >    Light ON: 17.00h, OFF: 6.00h
+03:19:10.986 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:10.992 >    Current hour: 3, Current light: 10799 lux
+03:19:10.998 > 🕐 Light Time Check: Current=199.2min, ON=1020.0min, OFF=360.0min
+03:19:11.003 >    Time condition: 1
+03:19:11.003 >    💡 Light: HOLD - Within hysteresis band, keeping state (10799)
+03:19:11.009 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:11.015 >    CO2 ON when <= 1500 ppm
+03:19:11.020 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:11.026 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:11.031 >    Current CO2: 789 ppm
+03:19:11.031 >    Light State: ON, External fan: OFF
+03:19:11.036 >    🔍 CO2 Conditions Check:
+03:19:11.042 >       Light ON: ✅
+03:19:11.042 >       External Fan OFF: ✅
+03:19:11.042 >       CO2 Low (<= 1500): ✅
+03:19:11.048 >       Can Run CO2: ✅ YES
+03:19:11.048 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:11.054 > ⏰ TIME CYCLE: Normal PH time cycle completed - starting new PH cycle
+03:19:11.064 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:11.064 >    Target EC: 1600.00
+03:19:11.070 >    Current EC: 1686.60
+03:19:11.070 >    Kof EC: 0.25
+03:19:11.070 >    Time Cycle: 10s
+03:19:11.076 >    EC Enabled: YES
+03:19:11.076 > ⏰ EC START: Time Cycle
+03:19:11.076 > 📊 EC: 1600.00→1686.60 (err=-86.60)
+03:19:11.081 > ⚠️ EC Too High: 1686.60 > 1600.00
+03:19:11.087 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:11.087 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:11.092 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:11.098 > 🔍 DEBUG: PH Control Using Current Settings:
+03:19:11.103 >    Target PH: 7.00
+03:19:11.103 >    Current PH: 4.40
+03:19:11.103 >    Kof PH: 100.00
+03:19:11.109 >    PH Pump Type: ACID
+03:19:11.109 >    Time Cycle: 10s
+03:19:11.109 >    PH Enabled: YES
+03:19:11.114 > ⏰ PH START: Time Cycle
+03:19:11.114 > 📊 PH: 7.00→4.40 (ACID)
+03:19:11.114 > ✅ PH OK: 4.40 <= 7.00
+03:19:11.120 > 🔄 PH Cycle: Sending STOP command to Mega2560
+03:19:11.125 > 🧪 PH Acid STOP: PUMP_TIMING:PH_ACID,0
+03:19:11.125 > 🔄 PH Command: RELAY:10001001
+03:19:11.131 > ⏰ PH Command Sent - Waiting for Mega to complete pump timing
+03:19:11.137 >    - Next PH cycle will start after Mega sends 'PH_PUMP_STOPPED'
+03:19:11.166 > 📺 BeeNeXT: Optimized data sent - CO2:789.00, EC:1686.60, PH:4.40, Temp:26.7°C
+03:19:11.255 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:11.255 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:11.261 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:11.266 >    - Time Cycle is independent of pump completion
+03:19:11.272 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:11.373 > ✅ Mega PH Pump completed: PH_PUMP_STOPPED:0,0,100.0,0
+03:19:11.373 > ⏰ PH Time Cycle Started - Pump completed, next cycle in 10 seconds
+03:19:11.379 >    - ESP32 will count 10 seconds before sending next PH command
+03:19:11.390 >    - Mega will handle pump timing when command received
+03:19:11.390 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:11.402 > ✅ Mega accepted relay command
+03:19:11.435 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:11.478 > ⏰ Received timestamp: 1758399552
+03:19:11.478 > ⏰ Received time only hour: 3
+03:19:11.955 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:11.955 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:11.961 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:11.966 > Internal fan enabled - Status: Command Sent
+03:19:11.972 > 🕐 Time Conversion Debug:
+03:19:11.972 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:11.977 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:11.977 > 🕐 Time Check: Current=199.2min, ON=60.0min, OFF=1020.0min
+03:19:11.983 > 🌀 Internal Fan Cycle Debug:
+03:19:11.988 >    - Delay ON: 10s (10000ms)
+03:19:11.988 >    - Delay OFF: 5s (5000ms)
+03:19:11.993 >    - Current Time: 24389ms
+03:19:11.993 >    - Cycle Active: YES
+03:19:11.999 >    - Fan State: ON
+03:19:11.999 >    - Period: ON
+03:19:11.999 > 🌀 Internal Fan switching to OFF period for 5 seconds
+03:19:12.004 > 💡 Light Control Enabled
+03:19:12.010 >    Light ON: 17.00h, OFF: 6.00h
+03:19:12.010 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:12.015 >    Current hour: 3, Current light: 10804 lux
+03:19:12.021 > 🕐 Light Time Check: Current=199.2min, ON=1020.0min, OFF=360.0min
+03:19:12.027 >    Time condition: 1
+03:19:12.027 >    💡 Light: HOLD - Within hysteresis band, keeping state (10804)
+03:19:12.033 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:12.038 >    CO2 ON when <= 1500 ppm
+03:19:12.038 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:12.049 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:12.055 >    Current CO2: 789 ppm
+03:19:12.055 >    Light State: ON, External fan: OFF
+03:19:12.060 >    🔍 CO2 Conditions Check:
+03:19:12.060 >       Light ON: ✅
+03:19:12.065 >       External Fan OFF: ✅
+03:19:12.065 >       CO2 Low (<= 1500): ✅
+03:19:12.071 >       Can Run CO2: ✅ YES
+03:19:12.071 > 🌱 CO2 Cycle Debug:
+03:19:12.071 >    - Interval: 10s (10000ms)
+03:19:12.077 >    - Duration: 20s (20000ms)
+03:19:12.077 >    - Current Time: 24472ms
+03:19:12.082 >    - Cycle Active: YES
+03:19:12.082 >    - Waiting for Next: NO
+03:19:12.088 >    - CO2 State: ON
+03:19:12.088 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:12.094 > 🔍 EC Ready: 24482ms/10000ms
+03:19:12.094 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:12.099 >    Target EC: 1600.00
+03:19:12.105 >    Current EC: 1686.60
+03:19:12.105 >    Kof EC: 0.25
+03:19:12.105 >    Time Cycle: 10s
+03:19:12.110 >    EC Enabled: YES
+03:19:12.110 > ⏰ EC START: Time Cycle
+03:19:12.110 > 📊 EC: 1600.00→1686.60 (err=-86.60)
+03:19:12.116 > ⚠️ EC Too High: 1686.60 > 1600.00
+03:19:12.121 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:12.121 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:12.127 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:12.132 > 🔌 Sent relay status command (10s interval): RELAY:10001001
+03:19:12.138 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=1 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=1 (CO2)
+03:19:12.391 > ⏰ Received timestamp: 1758399553
+03:19:12.391 > ⏰ Received time only hour: 3
+03:19:12.396 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:12.396 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:12.401 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:12.407 >    - Time Cycle is independent of pump completion
+03:19:12.412 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:12.433 > ✅ Mega accepted relay command
+03:19:12.443 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:12.998 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:12.998 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:13.004 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:13.010 > Internal fan enabled - Status: Command Sent
+03:19:13.015 > 🕐 Time Conversion Debug:
+03:19:13.015 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:13.020 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:13.020 > 🕐 Time Check: Current=199.2min, ON=60.0min, OFF=1020.0min
+03:19:13.026 > 🌀 Internal Fan OFF (K5) - OFF period (1s / 5s)
+03:19:13.031 > 💡 Light Control Enabled
+03:19:13.037 >    Light ON: 17.00h, OFF: 6.00h
+03:19:13.037 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:13.043 >    Current hour: 3, Current light: 10804 lux
+03:19:13.048 > 🕐 Light Time Check: Current=199.2min, ON=1020.0min, OFF=360.0min
+03:19:13.053 >    Time condition: 1
+03:19:13.053 >    💡 Light: HOLD - Within hysteresis band, keeping state (10804)
+03:19:13.059 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:13.065 >    CO2 ON when <= 1500 ppm
+03:19:13.065 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:13.075 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:13.081 >    Current CO2: 789 ppm
+03:19:13.081 >    Light State: ON, External fan: OFF
+03:19:13.087 >    🔍 CO2 Conditions Check:
+03:19:13.087 >       Light ON: ✅
+03:19:13.092 >       External Fan OFF: ✅
+03:19:13.092 >       CO2 Low (<= 1500): ✅
+03:19:13.098 >       Can Run CO2: ✅ YES
+03:19:13.098 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:13.104 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:13.110 >    Target EC: 1600.00
+03:19:13.110 >    Current EC: 1686.60
+03:19:13.115 >    Kof EC: 0.25
+03:19:13.115 >    Time Cycle: 10s
+03:19:13.115 >    EC Enabled: YES
+03:19:13.121 > ⏰ EC START: Time Cycle
+03:19:13.121 > 📊 EC: 1600.00→1686.60 (err=-86.60)
+03:19:13.126 > ⚠️ EC Too High: 1686.60 > 1600.00
+03:19:13.126 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:13.132 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:13.138 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:13.272 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:13.272 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:13.278 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:13.283 >    - Time Cycle is independent of pump completion
+03:19:13.289 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:13.378 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:13.425 > ⏰ Received timestamp: 1758399554
+03:19:13.425 > ⏰ Received time only hour: 3
+03:19:13.999 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:13.999 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:14.005 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:14.011 > Internal fan enabled - Status: Command Sent
+03:19:14.016 > 🕐 Time Conversion Debug:
+03:19:14.016 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:14.022 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:14.022 > 🕐 Time Check: Current=199.2min, ON=60.0min, OFF=1020.0min
+03:19:14.028 > 💡 Light Control Enabled
+03:19:14.033 >    Light ON: 17.00h, OFF: 6.00h
+03:19:14.033 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:14.039 >    Current hour: 3, Current light: 10799 lux
+03:19:14.044 > 🕐 Light Time Check: Current=199.2min, ON=1020.0min, OFF=360.0min
+03:19:14.050 >    Time condition: 1
+03:19:14.050 >    💡 Light: HOLD - Within hysteresis band, keeping state (10799)
+03:19:14.056 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:14.061 >    CO2 ON when <= 1500 ppm
+03:19:14.066 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:14.072 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:14.077 >    Current CO2: 789 ppm
+03:19:14.077 >    Light State: ON, External fan: OFF
+03:19:14.083 >    🔍 CO2 Conditions Check:
+03:19:14.088 >       Light ON: ✅
+03:19:14.088 >       External Fan OFF: ✅
+03:19:14.088 >       CO2 Low (<= 1500): ✅
+03:19:14.094 >       Can Run CO2: ✅ YES
+03:19:14.094 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:14.100 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:14.105 >    Target EC: 1600.00
+03:19:14.110 >    Current EC: 1689.80
+03:19:14.111 >    Kof EC: 0.25
+03:19:14.111 >    Time Cycle: 10s
+03:19:14.111 >    EC Enabled: YES
+03:19:14.116 > ⏰ EC START: Time Cycle
+03:19:14.116 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:14.122 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:14.122 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:14.127 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:14.133 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:14.329 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:14.329 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:14.335 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:14.341 >    - Time Cycle is independent of pump completion
+03:19:14.346 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:14.355 > ⏰ Received timestamp: 1758399555
+03:19:14.356 > ⏰ Received time only hour: 3
+03:19:14.361 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:14.999 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:14.999 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:15.006 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:15.011 > Internal fan enabled - Status: Command Sent
+03:19:15.017 > 🕐 Time Conversion Debug:
+03:19:15.017 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:15.022 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:15.022 > 🕐 Time Check: Current=199.3min, ON=60.0min, OFF=1020.0min
+03:19:15.027 > 💡 Light Control Enabled
+03:19:15.033 >    Light ON: 17.00h, OFF: 6.00h
+03:19:15.033 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:15.038 >    Current hour: 3, Current light: 10799 lux
+03:19:15.044 > 🕐 Light Time Check: Current=199.3min, ON=1020.0min, OFF=360.0min
+03:19:15.050 >    Time condition: 1
+03:19:15.050 >    💡 Light: HOLD - Within hysteresis band, keeping state (10799)
+03:19:15.055 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:15.061 >    CO2 ON when <= 1500 ppm
+03:19:15.066 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:15.071 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:15.077 >    Current CO2: 789 ppm
+03:19:15.077 >    Light State: ON, External fan: OFF
+03:19:15.082 >    🔍 CO2 Conditions Check:
+03:19:15.088 >       Light ON: ✅
+03:19:15.088 >       External Fan OFF: ✅
+03:19:15.088 >       CO2 Low (<= 1500): ✅
+03:19:15.094 >       Can Run CO2: ✅ YES
+03:19:15.094 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:15.100 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:15.105 >    Target EC: 1600.00
+03:19:15.110 >    Current EC: 1689.80
+03:19:15.110 >    Kof EC: 0.25
+03:19:15.110 >    Time Cycle: 10s
+03:19:15.110 >    EC Enabled: YES
+03:19:15.117 > ⏰ EC START: Time Cycle
+03:19:15.117 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:15.122 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:15.122 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:15.128 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:15.133 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:15.267 > ⏰ Received timestamp: 1758399556
+03:19:15.267 > ⏰ Received time only hour: 3
+03:19:15.301 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:15.301 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:15.306 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:15.311 >    - Time Cycle is independent of pump completion
+03:19:15.316 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:15.322 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:16.174 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:16.174 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:16.179 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:16.185 > Internal fan enabled - Status: Command Sent
+03:19:16.190 > 🕐 Time Conversion Debug:
+03:19:16.190 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:16.196 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:16.196 > 🕐 Time Check: Current=199.3min, ON=60.0min, OFF=1020.0min
+03:19:16.202 > 💡 Light Control Enabled
+03:19:16.207 >    Light ON: 17.00h, OFF: 6.00h
+03:19:16.207 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:16.213 >    Current hour: 3, Current light: 10797 lux
+03:19:16.218 > 🕐 Light Time Check: Current=199.3min, ON=1020.0min, OFF=360.0min
+03:19:16.223 >    Time condition: 1
+03:19:16.223 >    💡 Light: HOLD - Within hysteresis band, keeping state (10797)
+03:19:16.229 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:16.234 >    CO2 ON when <= 1500 ppm
+03:19:16.240 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:16.246 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:16.251 >    Current CO2: 790 ppm
+03:19:16.251 >    Light State: ON, External fan: OFF
+03:19:16.257 >    🔍 CO2 Conditions Check:
+03:19:16.263 >       Light ON: ✅
+03:19:16.263 >       External Fan OFF: ✅
+03:19:16.263 >       CO2 Low (<= 1500): ✅
+03:19:16.268 >       Can Run CO2: ✅ YES
+03:19:16.268 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:16.273 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:16.279 >    Target EC: 1600.00
+03:19:16.284 >    Current EC: 1689.80
+03:19:16.285 >    Kof EC: 0.25
+03:19:16.285 >    Time Cycle: 10s
+03:19:16.285 >    EC Enabled: YES
+03:19:16.290 > ⏰ EC START: Time Cycle
+03:19:16.290 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:16.295 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:16.295 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:16.302 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:16.307 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:16.312 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:16.332 > 📺 BeeNeXT: Optimized data sent - CO2:790.00, EC:1689.80, PH:4.40, Temp:26.7°C
+03:19:16.338 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:16.343 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:16.349 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:16.355 >    - Time Cycle is independent of pump completion
+03:19:16.355 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:16.592 > ⏰ Received timestamp: 1758399557
+03:19:16.593 > ⏰ Received time only hour: 3
+03:19:16.887 > 🔍 Unknown message from Mega: 'FAN_CYCLE_STATE:OFF,10000,100.00'
+03:19:17.174 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:17.174 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:17.179 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:17.185 > Internal fan enabled - Status: Command Sent
+03:19:17.190 > 🕐 Time Conversion Debug:
+03:19:17.190 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:17.196 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:17.196 > 🕐 Time Check: Current=199.3min, ON=60.0min, OFF=1020.0min
+03:19:17.201 > 🌀 Internal Fan switching to ON period for 10 seconds
+03:19:17.207 > 💡 Light Control Enabled
+03:19:17.212 >    Light ON: 17.00h, OFF: 6.00h
+03:19:17.212 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:17.218 >    Current hour: 3, Current light: 10797 lux
+03:19:17.223 > 🕐 Light Time Check: Current=199.3min, ON=1020.0min, OFF=360.0min
+03:19:17.229 >    Time condition: 1
+03:19:17.229 >    💡 Light: HOLD - Within hysteresis band, keeping state (10797)
+03:19:17.235 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:17.240 >    CO2 ON when <= 1500 ppm
+03:19:17.245 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:17.252 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:17.257 >    Current CO2: 790 ppm
+03:19:17.257 >    Light State: ON, External fan: OFF
+03:19:17.262 >    🔍 CO2 Conditions Check:
+03:19:17.262 >       Light ON: ✅
+03:19:17.267 >       External Fan OFF: ✅
+03:19:17.267 >       CO2 Low (<= 1500): ✅
+03:19:17.273 >       Can Run CO2: ✅ YES
+03:19:17.273 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:17.279 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:17.285 >    Target EC: 1600.00
+03:19:17.285 >    Current EC: 1689.80
+03:19:17.290 >    Kof EC: 0.25
+03:19:17.290 >    Time Cycle: 10s
+03:19:17.290 >    EC Enabled: YES
+03:19:17.296 > ⏰ EC START: Time Cycle
+03:19:17.296 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:17.301 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:17.301 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:17.307 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:17.313 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:17.318 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:17.327 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:17.327 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:17.334 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:17.339 >    - Time Cycle is independent of pump completion
+03:19:17.345 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:17.471 > ⏰ Received timestamp: 1758399558
+03:19:17.471 > ⏰ Received time only hour: 3
+03:19:18.173 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:18.174 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:18.179 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:18.184 > Internal fan enabled - Status: Command Sent
+03:19:18.190 > 🕐 Time Conversion Debug:
+03:19:18.190 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:18.196 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:18.196 > 🕐 Time Check: Current=199.3min, ON=60.0min, OFF=1020.0min
+03:19:18.201 > 🌀 Internal Fan ON (K5) - ON period (1s / 10s)
+03:19:18.207 > 💡 Light Control Enabled
+03:19:18.212 >    Light ON: 17.00h, OFF: 6.00h
+03:19:18.212 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:18.217 >    Current hour: 3, Current light: 10802 lux
+03:19:18.223 > 🕐 Light Time Check: Current=199.3min, ON=1020.0min, OFF=360.0min
+03:19:18.229 >    Time condition: 1
+03:19:18.229 >    💡 Light: HOLD - Within hysteresis band, keeping state (10802)
+03:19:18.234 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:18.240 >    CO2 ON when <= 1500 ppm
+03:19:18.240 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:18.251 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:18.257 >    Current CO2: 790 ppm
+03:19:18.257 >    Light State: ON, External fan: OFF
+03:19:18.262 >    🔍 CO2 Conditions Check:
+03:19:18.262 >       Light ON: ✅
+03:19:18.268 >       External Fan OFF: ✅
+03:19:18.268 >       CO2 Low (<= 1500): ✅
+03:19:18.273 >       Can Run CO2: ✅ YES
+03:19:18.273 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:18.279 > 🧪 EC/PH Status: EC=STOP, PH=STOP, Next EC=0s, Next PH=3s
+03:19:18.285 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:18.290 >    Target EC: 1600.00
+03:19:18.290 >    Current EC: 1689.80
+03:19:18.295 >    Kof EC: 0.25
+03:19:18.295 >    Time Cycle: 10s
+03:19:18.295 >    EC Enabled: YES
+03:19:18.301 > ⏰ EC START: Time Cycle
+03:19:18.301 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:18.306 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:18.306 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:18.312 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:18.318 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:18.326 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:18.340 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:18.340 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:18.345 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:18.350 >    - Time Cycle is independent of pump completion
+03:19:18.356 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:18.362 > ⏰ Received timestamp: 1758399559
+03:19:18.366 > ⏰ Received time only hour: 3
+03:19:19.244 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:19.244 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:19.249 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:19.255 > Internal fan enabled - Status: Command Sent
+03:19:19.261 > 🕐 Time Conversion Debug:
+03:19:19.261 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:19.266 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:19.266 > 🕐 Time Check: Current=199.3min, ON=60.0min, OFF=1020.0min
+03:19:19.271 > 💡 Light Control Enabled
+03:19:19.277 >    Light ON: 17.00h, OFF: 6.00h
+03:19:19.277 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:19.283 >    Current hour: 3, Current light: 10802 lux
+03:19:19.289 > 🕐 Light Time Check: Current=199.3min, ON=1020.0min, OFF=360.0min
+03:19:19.294 >    Time condition: 1
+03:19:19.294 >    💡 Light: HOLD - Within hysteresis band, keeping state (10802)
+03:19:19.300 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:19.305 >    CO2 ON when <= 1500 ppm
+03:19:19.311 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:19.316 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:19.321 >    Current CO2: 790 ppm
+03:19:19.321 >    Light State: ON, External fan: OFF
+03:19:19.327 >    🔍 CO2 Conditions Check:
+03:19:19.333 >       Light ON: ✅
+03:19:19.333 >       External Fan OFF: ✅
+03:19:19.333 >       CO2 Low (<= 1500): ✅
+03:19:19.338 >       Can Run CO2: ✅ YES
+03:19:19.338 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:19.344 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:19.350 >    Target EC: 1600.00
+03:19:19.355 >    Current EC: 1689.80
+03:19:19.355 >    Kof EC: 0.25
+03:19:19.355 >    Time Cycle: 10s
+03:19:19.355 >    EC Enabled: YES
+03:19:19.360 > ⏰ EC START: Time Cycle
+03:19:19.360 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:19.366 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:19.366 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:19.372 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:19.377 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:19.385 > ⏰ Received timestamp: 1758399560
+03:19:19.386 > ⏰ Received time only hour: 3
+03:19:19.390 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:19.481 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:19.482 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:19.488 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:19.493 >    - Time Cycle is independent of pump completion
+03:19:19.499 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:20.244 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:20.245 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:20.250 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:20.256 > Internal fan enabled - Status: Command Sent
+03:19:20.261 > 🕐 Time Conversion Debug:
+03:19:20.261 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:20.267 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:20.267 > 🕐 Time Check: Current=199.3min, ON=60.0min, OFF=1020.0min
+03:19:20.272 > 💡 Light Control Enabled
+03:19:20.278 >    Light ON: 17.00h, OFF: 6.00h
+03:19:20.278 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:20.283 >    Current hour: 3, Current light: 10799 lux
+03:19:20.289 > 🕐 Light Time Check: Current=199.3min, ON=1020.0min, OFF=360.0min
+03:19:20.295 >    Time condition: 1
+03:19:20.295 >    💡 Light: HOLD - Within hysteresis band, keeping state (10799)
+03:19:20.300 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:20.305 >    CO2 ON when <= 1500 ppm
+03:19:20.311 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:20.316 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:20.322 >    Current CO2: 789 ppm
+03:19:20.322 >    Light State: ON, External fan: OFF
+03:19:20.327 >    🔍 CO2 Conditions Check:
+03:19:20.333 >       Light ON: ✅
+03:19:20.333 >       External Fan OFF: ✅
+03:19:20.333 >       CO2 Low (<= 1500): ✅
+03:19:20.339 >       Can Run CO2: ✅ YES
+03:19:20.339 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:20.344 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:20.350 >    Target EC: 1600.00
+03:19:20.355 >    Current EC: 1689.80
+03:19:20.355 >    Kof EC: 0.25
+03:19:20.355 >    Time Cycle: 10s
+03:19:20.355 >    EC Enabled: YES
+03:19:20.361 > ⏰ EC START: Time Cycle
+03:19:20.361 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:20.367 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:20.367 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:20.372 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:20.378 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:20.387 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:20.395 > ⏰ Received timestamp: 1758399561
+03:19:20.396 > ⏰ Received time only hour: 3
+03:19:20.581 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:20.581 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:20.586 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:20.592 >    - Time Cycle is independent of pump completion
+03:19:20.597 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:21.245 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:21.245 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:21.250 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:21.256 > Internal fan enabled - Status: Command Sent
+03:19:21.261 > 🕐 Time Conversion Debug:
+03:19:21.261 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:21.267 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:21.267 > 🕐 Time Check: Current=199.4min, ON=60.0min, OFF=1020.0min
+03:19:21.273 > 💡 Light Control Enabled
+03:19:21.278 >    Light ON: 17.00h, OFF: 6.00h
+03:19:21.278 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:21.284 >    Current hour: 3, Current light: 10799 lux
+03:19:21.289 > 🕐 Light Time Check: Current=199.4min, ON=1020.0min, OFF=360.0min
+03:19:21.294 >    Time condition: 1
+03:19:21.294 >    💡 Light: HOLD - Within hysteresis band, keeping state (10799)
+03:19:21.300 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:21.305 >    CO2 ON when <= 1500 ppm
+03:19:21.311 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:21.317 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:21.322 >    Current CO2: 789 ppm
+03:19:21.322 >    Light State: ON, External fan: OFF
+03:19:21.328 >    🔍 CO2 Conditions Check:
+03:19:21.333 >       Light ON: ✅
+03:19:21.333 >       External Fan OFF: ✅
+03:19:21.333 >       CO2 Low (<= 1500): ✅
+03:19:21.339 >       Can Run CO2: ✅ YES
+03:19:21.339 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:21.345 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:21.349 >    Target EC: 1600.00
+03:19:21.355 >    Current EC: 1689.80
+03:19:21.355 >    Kof EC: 0.25
+03:19:21.355 >    Time Cycle: 10s
+03:19:21.355 >    EC Enabled: YES
+03:19:21.361 > ⏰ EC START: Time Cycle
+03:19:21.361 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:21.366 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:21.366 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:21.372 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:21.377 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:21.383 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:21.388 > 📺 BeeNeXT: Optimized data sent - CO2:789.00, EC:1689.80, PH:4.40, Temp:26.7°C
+03:19:21.397 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:21.397 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:21.402 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:21.408 >    - Time Cycle is independent of pump completion
+03:19:21.413 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:21.524 > ⏰ Received timestamp: 1758399562
+03:19:21.524 > ⏰ Received time only hour: 3
+03:19:21.852 > 🔍 Unknown message from Mega: 'FAN_CYCLE_STATE:ON,5000,100.00'
+03:19:22.416 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:22.416 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:22.421 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:22.426 > Internal fan enabled - Status: Command Sent
+03:19:22.432 > 🕐 Time Conversion Debug:
+03:19:22.432 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:22.437 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:22.437 > 🕐 Time Check: Current=199.4min, ON=60.0min, OFF=1020.0min
+03:19:22.444 > 🌀 Internal Fan Cycle Debug:
+03:19:22.449 >    - Delay ON: 10s (10000ms)
+03:19:22.449 >    - Delay OFF: 5s (5000ms)
+03:19:22.454 >    - Current Time: 34850ms
+03:19:22.454 >    - Cycle Active: YES
+03:19:22.460 >    - Fan State: ON
+03:19:22.460 >    - Period: ON
+03:19:22.460 > 💡 Light Control Enabled
+03:19:22.465 >    Light ON: 17.00h, OFF: 6.00h
+03:19:22.465 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:22.471 >    Current hour: 3, Current light: 10799 lux
+03:19:22.476 > 🕐 Light Time Check: Current=199.4min, ON=1020.0min, OFF=360.0min
+03:19:22.482 >    Time condition: 1
+03:19:22.482 >    💡 Light: HOLD - Within hysteresis band, keeping state (10799)
+03:19:22.487 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:22.494 >    CO2 ON when <= 1500 ppm
+03:19:22.494 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:22.504 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:22.510 >    Current CO2: 789 ppm
+03:19:22.510 >    Light State: ON, External fan: OFF
+03:19:22.516 >    🔍 CO2 Conditions Check:
+03:19:22.516 >       Light ON: ✅
+03:19:22.521 >       External Fan OFF: ✅
+03:19:22.521 >       CO2 Low (<= 1500): ✅
+03:19:22.526 >       Can Run CO2: ✅ YES
+03:19:22.526 > 🌱 CO2 Cycle Debug:
+03:19:22.526 >    - Interval: 10s (10000ms)
+03:19:22.532 >    - Duration: 20s (20000ms)
+03:19:22.532 >    - Current Time: 34923ms
+03:19:22.538 >    - Cycle Active: YES
+03:19:22.538 >    - Waiting for Next: NO
+03:19:22.543 >    - CO2 State: ON
+03:19:22.543 > 🌱 CO2 OFF (K8) - Cycle completed, starting interval countdown (10s)
+03:19:22.549 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:22.554 > ⏰ TIME CYCLE: Normal PH time cycle completed - starting new PH cycle
+03:19:22.560 > 🔍 EC Ready: 34944ms/10000ms
+03:19:22.565 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:22.571 >    Target EC: 1600.00
+03:19:22.571 >    Current EC: 1689.80
+03:19:22.571 >    Kof EC: 0.25
+03:19:22.576 >    Time Cycle: 10s
+03:19:22.576 >    EC Enabled: YES
+03:19:22.576 > ⏰ EC START: Time Cycle
+03:19:22.582 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:22.582 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:22.587 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:22.593 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:22.593 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:22.599 > 🔍 DEBUG: PH Control Using Current Settings:
+03:19:22.604 >    Target PH: 7.00
+03:19:22.604 >    Current PH: 4.40
+03:19:22.610 >    Kof PH: 100.00
+03:19:22.610 >    PH Pump Type: ACID
+03:19:22.610 >    Time Cycle: 10s
+03:19:22.615 >    PH Enabled: YES
+03:19:22.615 > ⏰ PH START: Time Cycle
+03:19:22.615 > 📊 PH: 7.00→4.40 (ACID)
+03:19:22.621 > ✅ PH OK: 4.40 <= 7.00
+03:19:22.621 > 🔄 PH Cycle: Sending STOP command to Mega2560
+03:19:22.626 > 🧪 PH Acid STOP: PUMP_TIMING:PH_ACID,0
+03:19:22.632 > 🔄 PH Command: RELAY:10001000
+03:19:22.632 > ⏰ PH Command Sent - Waiting for Mega to complete pump timing
+03:19:22.637 >    - Next PH cycle will start after Mega sends 'PH_PUMP_STOPPED'
+03:19:22.643 > 🔌 Sent relay status command (10s interval): RELAY:10001000
+03:19:22.649 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=1 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=0 (CO2)
+03:19:22.654 > ⏰ Received timestamp: 1758399563
+03:19:22.661 > ⏰ Received time only hour: 3
+03:19:22.665 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:22.683 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:22.683 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:22.689 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:22.694 >    - Time Cycle is independent of pump completion
+03:19:22.699 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:22.705 > ✅ Mega PH Pump completed: PH_PUMP_STOPPED:0,0,100.0,0
+03:19:22.711 > ⏰ PH Time Cycle Started - Pump completed, next cycle in 10 seconds
+03:19:22.716 >    - ESP32 will count 10 seconds before sending next PH command
+03:19:22.722 >    - Mega will handle pump timing when command received
+03:19:22.727 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:22.732 > ✅ Mega accepted relay command
+03:19:22.737 > ✅ Mega accepted relay command
+03:19:23.417 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:23.418 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:23.423 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:23.429 > Internal fan enabled - Status: Command Sent
+03:19:23.434 > 🕐 Time Conversion Debug:
+03:19:23.434 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:23.439 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:23.439 > 🕐 Time Check: Current=199.4min, ON=60.0min, OFF=1020.0min
+03:19:23.445 > 💡 Light Control Enabled
+03:19:23.451 >    Light ON: 17.00h, OFF: 6.00h
+03:19:23.451 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:23.457 >    Current hour: 3, Current light: 10799 lux
+03:19:23.462 > 🕐 Light Time Check: Current=199.4min, ON=1020.0min, OFF=360.0min
+03:19:23.467 >    Time condition: 1
+03:19:23.467 >    💡 Light: HOLD - Within hysteresis band, keeping state (10799)
+03:19:23.473 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:23.478 >    CO2 ON when <= 1500 ppm
+03:19:23.484 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:23.489 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:23.495 >    Current CO2: 789 ppm
+03:19:23.495 >    Light State: ON, External fan: OFF
+03:19:23.501 >    🔍 CO2 Conditions Check:
+03:19:23.506 >       Light ON: ✅
+03:19:23.506 >       External Fan OFF: ✅
+03:19:23.506 >       CO2 Low (<= 1500): ✅
+03:19:23.512 >       Can Run CO2: ✅ YES
+03:19:23.512 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:23.517 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:23.523 >    Target EC: 1600.00
+03:19:23.529 >    Current EC: 1689.80
+03:19:23.529 >    Kof EC: 0.25
+03:19:23.529 >    Time Cycle: 10s
+03:19:23.529 >    EC Enabled: YES
+03:19:23.534 > ⏰ EC START: Time Cycle
+03:19:23.534 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:23.540 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:23.540 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:23.544 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:23.550 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:23.560 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:23.569 > ⏰ Received timestamp: 1758399564
+03:19:23.569 > ⏰ Received time only hour: 3
+03:19:23.581 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:23.581 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:23.587 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:23.592 >    - Time Cycle is independent of pump completion
+03:19:23.598 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:23.604 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:24.462 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:24.462 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:24.468 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:24.473 > Internal fan enabled - Status: Command Sent
+03:19:24.478 > 🕐 Time Conversion Debug:
+03:19:24.478 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:24.485 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:24.485 > 🕐 Time Check: Current=199.4min, ON=60.0min, OFF=1020.0min
+03:19:24.491 > 💡 Light Control Enabled
+03:19:24.495 >    Light ON: 17.00h, OFF: 6.00h
+03:19:24.495 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:24.502 >    Current hour: 3, Current light: 10799 lux
+03:19:24.507 > 🕐 Light Time Check: Current=199.4min, ON=1020.0min, OFF=360.0min
+03:19:24.513 >    Time condition: 1
+03:19:24.513 >    💡 Light: HOLD - Within hysteresis band, keeping state (10799)
+03:19:24.518 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:24.524 >    CO2 ON when <= 1500 ppm
+03:19:24.529 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:24.534 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:24.540 >    Current CO2: 789 ppm
+03:19:24.540 >    Light State: ON, External fan: OFF
+03:19:24.546 >    🔍 CO2 Conditions Check:
+03:19:24.551 >       Light ON: ✅
+03:19:24.551 >       External Fan OFF: ✅
+03:19:24.551 >       CO2 Low (<= 1500): ✅
+03:19:24.557 >       Can Run CO2: ✅ YES
+03:19:24.557 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:24.563 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:24.568 >    Target EC: 1600.00
+03:19:24.573 >    Current EC: 1689.80
+03:19:24.574 >    Kof EC: 0.25
+03:19:24.574 >    Time Cycle: 10s
+03:19:24.574 >    EC Enabled: YES
+03:19:24.579 > ⏰ EC START: Time Cycle
+03:19:24.579 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:24.584 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:24.584 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:24.590 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:24.596 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:24.602 > ⏰ Received timestamp: 1758399565
+03:19:24.602 > ⏰ Received time only hour: 3
+03:19:24.607 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:24.625 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:24.625 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:24.630 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:24.635 >    - Time Cycle is independent of pump completion
+03:19:24.641 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:25.463 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:25.463 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:25.469 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:25.475 > Internal fan enabled - Status: Command Sent
+03:19:25.481 > 🕐 Time Conversion Debug:
+03:19:25.481 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:25.485 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:25.485 > 🕐 Time Check: Current=199.4min, ON=60.0min, OFF=1020.0min
+03:19:25.491 > 💡 Light Control Enabled
+03:19:25.496 >    Light ON: 17.00h, OFF: 6.00h
+03:19:25.496 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:25.501 >    Current hour: 3, Current light: 10799 lux
+03:19:25.507 > 🕐 Light Time Check: Current=199.4min, ON=1020.0min, OFF=360.0min
+03:19:25.513 >    Time condition: 1
+03:19:25.513 >    💡 Light: HOLD - Within hysteresis band, keeping state (10799)
+03:19:25.519 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:25.525 >    CO2 ON when <= 1500 ppm
+03:19:25.529 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:25.535 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:25.540 >    Current CO2: 789 ppm
+03:19:25.540 >    Light State: ON, External fan: OFF
+03:19:25.546 >    🔍 CO2 Conditions Check:
+03:19:25.552 >       Light ON: ✅
+03:19:25.552 >       External Fan OFF: ✅
+03:19:25.552 >       CO2 Low (<= 1500): ✅
+03:19:25.557 >       Can Run CO2: ✅ YES
+03:19:25.557 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:25.563 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:25.568 >    Target EC: 1600.00
+03:19:25.574 >    Current EC: 1689.80
+03:19:25.574 >    Kof EC: 0.25
+03:19:25.574 >    Time Cycle: 10s
+03:19:25.574 >    EC Enabled: YES
+03:19:25.580 > ⏰ EC START: Time Cycle
+03:19:25.580 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:25.586 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:25.586 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:25.590 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:25.596 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:25.606 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:25.620 > ⏰ Received timestamp: 1758399566
+03:19:25.620 > ⏰ Received time only hour: 3
+03:19:25.635 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:25.635 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:25.640 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:25.647 >    - Time Cycle is independent of pump completion
+03:19:25.652 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:25.663 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:26.223 > ⏰ Received timestamp: 1758399567
+03:19:26.223 > ⏰ Received time only hour: 3
+03:19:26.405 > 📺 BeeNeXT: Optimized data sent - CO2:789.00, EC:1689.80, PH:4.40, Temp:26.7°C
+03:19:26.463 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:26.463 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:26.469 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:26.475 > Internal fan enabled - Status: Command Sent
+03:19:26.480 > 🕐 Time Conversion Debug:
+03:19:26.480 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:26.485 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:26.485 > 🕐 Time Check: Current=199.4min, ON=60.0min, OFF=1020.0min
+03:19:26.491 > 💡 Light Control Enabled
+03:19:26.496 >    Light ON: 17.00h, OFF: 6.00h
+03:19:26.496 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:26.502 >    Current hour: 3, Current light: 10799 lux
+03:19:26.508 > 🕐 Light Time Check: Current=199.4min, ON=1020.0min, OFF=360.0min
+03:19:26.513 >    Time condition: 1
+03:19:26.513 >    💡 Light: HOLD - Within hysteresis band, keeping state (10799)
+03:19:26.519 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:26.524 >    CO2 ON when <= 1500 ppm
+03:19:26.530 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:26.535 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:26.540 >    Current CO2: 789 ppm
+03:19:26.540 >    Light State: ON, External fan: OFF
+03:19:26.546 >    🔍 CO2 Conditions Check:
+03:19:26.552 >       Light ON: ✅
+03:19:26.552 >       External Fan OFF: ✅
+03:19:26.552 >       CO2 Low (<= 1500): ✅
+03:19:26.557 >       Can Run CO2: ✅ YES
+03:19:26.557 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:26.563 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:26.569 >    Target EC: 1600.00
+03:19:26.574 >    Current EC: 1689.80
+03:19:26.574 >    Kof EC: 0.25
+03:19:26.574 >    Time Cycle: 10s
+03:19:26.574 >    EC Enabled: YES
+03:19:26.580 > ⏰ EC START: Time Cycle
+03:19:26.580 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:26.586 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:26.586 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:26.591 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:26.597 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:26.607 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:26.621 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:26.621 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:26.626 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:26.632 >    - Time Cycle is independent of pump completion
+03:19:26.637 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:27.368 > ⏰ Received timestamp: 1758399568
+03:19:27.368 > ⏰ Received time only hour: 3
+03:19:27.463 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:27.463 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:27.468 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:27.474 > Internal fan enabled - Status: Command Sent
+03:19:27.480 > 🕐 Time Conversion Debug:
+03:19:27.480 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:27.485 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:27.485 > 🕐 Time Check: Current=199.5min, ON=60.0min, OFF=1020.0min
+03:19:27.491 > 🌀 Internal Fan switching to OFF period for 5 seconds
+03:19:27.496 > 💡 Light Control Enabled
+03:19:27.502 >    Light ON: 17.00h, OFF: 6.00h
+03:19:27.502 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:27.507 >    Current hour: 3, Current light: 10799 lux
+03:19:27.513 > 🕐 Light Time Check: Current=199.5min, ON=1020.0min, OFF=360.0min
+03:19:27.519 >    Time condition: 1
+03:19:27.519 >    💡 Light: HOLD - Within hysteresis band, keeping state (10799)
+03:19:27.524 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:27.530 >    CO2 ON when <= 1500 ppm
+03:19:27.536 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:27.541 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:27.546 >    Current CO2: 789 ppm
+03:19:27.546 >    Light State: ON, External fan: OFF
+03:19:27.552 >    🔍 CO2 Conditions Check:
+03:19:27.552 >       Light ON: ✅
+03:19:27.558 >       External Fan OFF: ✅
+03:19:27.558 >       CO2 Low (<= 1500): ✅
+03:19:27.563 >       Can Run CO2: ✅ YES
+03:19:27.563 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:27.568 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:27.575 >    Target EC: 1600.00
+03:19:27.575 >    Current EC: 1689.80
+03:19:27.580 >    Kof EC: 0.25
+03:19:27.580 >    Time Cycle: 10s
+03:19:27.580 >    EC Enabled: YES
+03:19:27.586 > ⏰ EC START: Time Cycle
+03:19:27.586 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:27.591 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:27.591 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:27.596 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:27.602 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:27.607 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:27.636 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:27.636 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:27.642 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:27.648 >    - Time Cycle is independent of pump completion
+03:19:27.652 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:27.663 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:28.261 > ⏰ Received timestamp: 1758399569
+03:19:28.262 > ⏰ Received time only hour: 3
+03:19:28.553 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:28.554 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:28.559 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:28.565 > Internal fan enabled - Status: Command Sent
+03:19:28.569 > 🕐 Time Conversion Debug:
+03:19:28.569 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:28.575 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:28.575 > 🕐 Time Check: Current=199.5min, ON=60.0min, OFF=1020.0min
+03:19:28.581 > 🌀 Internal Fan OFF (K5) - OFF period (1s / 5s)
+03:19:28.586 > 💡 Light Control Enabled
+03:19:28.591 >    Light ON: 17.00h, OFF: 6.00h
+03:19:28.591 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:28.597 >    Current hour: 3, Current light: 10799 lux
+03:19:28.603 > 🕐 Light Time Check: Current=199.5min, ON=1020.0min, OFF=360.0min
+03:19:28.609 >    Time condition: 1
+03:19:28.609 >    💡 Light: HOLD - Within hysteresis band, keeping state (10799)
+03:19:28.614 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:28.620 >    CO2 ON when <= 1500 ppm
+03:19:28.620 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:28.631 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:28.637 >    Current CO2: 789 ppm
+03:19:28.637 >    Light State: ON, External fan: OFF
+03:19:28.642 >    🔍 CO2 Conditions Check:
+03:19:28.642 >       Light ON: ✅
+03:19:28.647 >       External Fan OFF: ✅
+03:19:28.647 >       CO2 Low (<= 1500): ✅
+03:19:28.653 >       Can Run CO2: ✅ YES
+03:19:28.653 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:28.658 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:28.664 >    Target EC: 1600.00
+03:19:28.664 >    Current EC: 1689.80
+03:19:28.669 >    Kof EC: 0.25
+03:19:28.669 >    Time Cycle: 10s
+03:19:28.669 >    EC Enabled: YES
+03:19:28.675 > ⏰ EC START: Time Cycle
+03:19:28.675 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:28.681 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:28.681 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:28.686 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:28.692 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:28.696 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:28.719 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:28.719 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:28.724 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:28.730 >    - Time Cycle is independent of pump completion
+03:19:28.735 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:29.379 > ⏰ Received timestamp: 1758399570
+03:19:29.379 > ⏰ Received time only hour: 3
+03:19:29.575 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:29.575 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:29.580 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:29.586 > Internal fan enabled - Status: Command Sent
+03:19:29.591 > 🕐 Time Conversion Debug:
+03:19:29.591 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:29.597 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:29.597 > 🕐 Time Check: Current=199.5min, ON=60.0min, OFF=1020.0min
+03:19:29.602 > 💡 Light Control Enabled
+03:19:29.608 >    Light ON: 17.00h, OFF: 6.00h
+03:19:29.608 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:29.613 >    Current hour: 3, Current light: 10799 lux
+03:19:29.619 > 🕐 Light Time Check: Current=199.5min, ON=1020.0min, OFF=360.0min
+03:19:29.624 >    Time condition: 1
+03:19:29.624 >    💡 Light: HOLD - Within hysteresis band, keeping state (10799)
+03:19:29.630 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:29.635 >    CO2 ON when <= 1500 ppm
+03:19:29.640 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:29.646 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:29.652 >    Current CO2: 789 ppm
+03:19:29.652 >    Light State: ON, External fan: OFF
+03:19:29.658 >    🔍 CO2 Conditions Check:
+03:19:29.663 >       Light ON: ✅
+03:19:29.663 >       External Fan OFF: ✅
+03:19:29.663 >       CO2 Low (<= 1500): ✅
+03:19:29.668 >       Can Run CO2: ✅ YES
+03:19:29.668 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:29.674 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:29.680 >    Target EC: 1600.00
+03:19:29.686 >    Current EC: 1689.80
+03:19:29.686 >    Kof EC: 0.25
+03:19:29.686 >    Time Cycle: 10s
+03:19:29.686 >    EC Enabled: YES
+03:19:29.691 > ⏰ EC START: Time Cycle
+03:19:29.691 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:29.696 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:29.696 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:29.702 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:29.708 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:29.729 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:29.730 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:29.735 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:29.740 >    - Time Cycle is independent of pump completion
+03:19:29.746 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:29.752 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:30.306 > ⏰ Received timestamp: 1758399571
+03:19:30.306 > ⏰ Received time only hour: 3
+03:19:30.602 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:30.602 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:30.608 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:30.613 > Internal fan enabled - Status: Command Sent
+03:19:30.618 > 🕐 Time Conversion Debug:
+03:19:30.618 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:30.624 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:30.624 > 🕐 Time Check: Current=199.5min, ON=60.0min, OFF=1020.0min
+03:19:30.629 > 💡 Light Control Enabled
+03:19:30.635 >    Light ON: 17.00h, OFF: 6.00h
+03:19:30.635 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:30.641 >    Current hour: 3, Current light: 10799 lux
+03:19:30.645 > 🕐 Light Time Check: Current=199.5min, ON=1020.0min, OFF=360.0min
+03:19:30.651 >    Time condition: 1
+03:19:30.651 >    💡 Light: HOLD - Within hysteresis band, keeping state (10799)
+03:19:30.657 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:30.663 >    CO2 ON when <= 1500 ppm
+03:19:30.668 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:30.674 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:30.679 >    Current CO2: 789 ppm
+03:19:30.679 >    Light State: ON, External fan: OFF
+03:19:30.685 >    🔍 CO2 Conditions Check:
+03:19:30.690 >       Light ON: ✅
+03:19:30.690 >       External Fan OFF: ✅
+03:19:30.690 >       CO2 Low (<= 1500): ✅
+03:19:30.696 >       Can Run CO2: ✅ YES
+03:19:30.696 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:30.701 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:30.707 >    Target EC: 1600.00
+03:19:30.713 >    Current EC: 1689.80
+03:19:30.713 >    Kof EC: 0.25
+03:19:30.713 >    Time Cycle: 10s
+03:19:30.713 >    EC Enabled: YES
+03:19:30.718 > ⏰ EC START: Time Cycle
+03:19:30.718 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:30.723 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:30.723 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:30.729 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:30.735 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:30.765 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:30.765 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:30.770 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:30.777 >    - Time Cycle is independent of pump completion
+03:19:30.783 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:30.788 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:31.328 > ⏰ Received timestamp: 1758399572
+03:19:31.328 > ⏰ Received time only hour: 3
+03:19:31.426 > 📺 BeeNeXT: Optimized data sent - CO2:789.00, EC:1689.80, PH:4.40, Temp:26.6°C
+03:19:31.602 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:31.602 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:31.607 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:31.613 > Internal fan enabled - Status: Command Sent
+03:19:31.619 > 🕐 Time Conversion Debug:
+03:19:31.619 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:31.624 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:31.624 > 🕐 Time Check: Current=199.5min, ON=60.0min, OFF=1020.0min
+03:19:31.629 > 💡 Light Control Enabled
+03:19:31.635 >    Light ON: 17.00h, OFF: 6.00h
+03:19:31.635 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:31.641 >    Current hour: 3, Current light: 10797 lux
+03:19:31.646 > 🕐 Light Time Check: Current=199.5min, ON=1020.0min, OFF=360.0min
+03:19:31.651 >    Time condition: 1
+03:19:31.651 >    💡 Light: HOLD - Within hysteresis band, keeping state (10797)
+03:19:31.658 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:31.663 >    CO2 ON when <= 1500 ppm
+03:19:31.668 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:31.674 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:31.679 >    Current CO2: 789 ppm
+03:19:31.679 >    Light State: ON, External fan: OFF
+03:19:31.685 >    🔍 CO2 Conditions Check:
+03:19:31.690 >       Light ON: ✅
+03:19:31.690 >       External Fan OFF: ✅
+03:19:31.690 >       CO2 Low (<= 1500): ✅
+03:19:31.696 >       Can Run CO2: ✅ YES
+03:19:31.696 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:31.701 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:31.707 >    Target EC: 1600.00
+03:19:31.712 >    Current EC: 1689.80
+03:19:31.713 >    Kof EC: 0.25
+03:19:31.713 >    Time Cycle: 10s
+03:19:31.713 >    EC Enabled: YES
+03:19:31.718 > ⏰ EC START: Time Cycle
+03:19:31.718 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:31.724 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:31.724 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:31.729 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:31.735 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:31.765 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:31.765 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:31.771 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:31.776 >    - Time Cycle is independent of pump completion
+03:19:31.782 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:31.787 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:31.936 > 🔍 Unknown message from Mega: 'FAN_CYCLE_STATE:OFF,10000,100.00'
+03:19:32.269 > ⏰ Received timestamp: 1758399573
+03:19:32.269 > ⏰ Received time only hour: 3
+03:19:32.601 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:32.602 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:32.607 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:32.613 > Internal fan enabled - Status: Command Sent
+03:19:32.618 > 🕐 Time Conversion Debug:
+03:19:32.618 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:32.624 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:32.624 > 🕐 Time Check: Current=199.6min, ON=60.0min, OFF=1020.0min
+03:19:32.629 > 🌀 Internal Fan Cycle Debug:
+03:19:32.635 >    - Delay ON: 10s (10000ms)
+03:19:32.635 >    - Delay OFF: 5s (5000ms)
+03:19:32.641 >    - Current Time: 45037ms
+03:19:32.641 >    - Cycle Active: YES
+03:19:32.646 >    - Fan State: OFF
+03:19:32.646 >    - Period: OFF
+03:19:32.646 > 🌀 Internal Fan switching to ON period for 10 seconds
+03:19:32.652 > 💡 Light Control Enabled
+03:19:32.657 >    Light ON: 17.00h, OFF: 6.00h
+03:19:32.657 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:32.663 >    Current hour: 3, Current light: 10797 lux
+03:19:32.669 > 🕐 Light Time Check: Current=199.6min, ON=1020.0min, OFF=360.0min
+03:19:32.674 >    Time condition: 1
+03:19:32.674 >    💡 Light: HOLD - Within hysteresis band, keeping state (10797)
+03:19:32.679 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:32.685 >    CO2 ON when <= 1500 ppm
+03:19:32.685 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:32.697 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:32.702 >    Current CO2: 789 ppm
+03:19:32.702 >    Light State: ON, External fan: OFF
+03:19:32.707 >    🔍 CO2 Conditions Check:
+03:19:32.707 >       Light ON: ✅
+03:19:32.712 >       External Fan OFF: ✅
+03:19:32.712 >       CO2 Low (<= 1500): ✅
+03:19:32.719 >       Can Run CO2: ✅ YES
+03:19:32.719 > 🌱 CO2 Cycle Debug:
+03:19:32.719 >    - Interval: 10s (10000ms)
+03:19:32.724 >    - Duration: 20s (20000ms)
+03:19:32.724 >    - Current Time: 45120ms
+03:19:32.730 >    - Cycle Active: NO
+03:19:32.730 >    - Waiting for Next: YES
+03:19:32.735 >    - CO2 State: OFF
+03:19:32.735 >    - Time Since Last Cycle: 10s
+03:19:32.735 >    - Next Cycle In: 0s
+03:19:32.741 > 🌱 CO2 Interval completed (10s) - Starting new cycle
+03:19:32.746 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:32.751 > ⏰ TIME CYCLE: Normal PH time cycle completed - starting new PH cycle
+03:19:32.757 > 🔍 EC Ready: 45141ms/10000ms
+03:19:32.757 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:32.763 >    Target EC: 1600.00
+03:19:32.763 >    Current EC: 1689.80
+03:19:32.768 >    Kof EC: 0.25
+03:19:32.768 >    Time Cycle: 10s
+03:19:32.768 >    EC Enabled: YES
+03:19:32.774 > ⏰ EC START: Time Cycle
+03:19:32.774 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:32.779 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:32.779 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:32.785 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:32.790 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:32.796 > 🔍 DEBUG: PH Control Using Current Settings:
+03:19:32.796 >    Target PH: 7.00
+03:19:32.802 >    Current PH: 4.30
+03:19:32.802 >    Kof PH: 100.00
+03:19:32.802 >    PH Pump Type: ACID
+03:19:32.808 >    Time Cycle: 10s
+03:19:32.808 >    PH Enabled: YES
+03:19:32.808 > ⏰ PH START: Time Cycle
+03:19:32.812 > 📊 PH: 7.00→4.30 (ACID)
+03:19:32.812 > ✅ PH OK: 4.30 <= 7.00
+03:19:32.818 > 🔄 PH Cycle: Sending STOP command to Mega2560
+03:19:32.818 > 🧪 PH Acid STOP: PUMP_TIMING:PH_ACID,0
+03:19:32.824 > 🔄 PH Command: RELAY:10000000
+03:19:32.829 > ⏰ PH Command Sent - Waiting for Mega to complete pump timing
+03:19:32.835 >    - Next PH cycle will start after Mega sends 'PH_PUMP_STOPPED'
+03:19:32.841 > 🔌 Sent relay status command (10s interval): RELAY:10000000
+03:19:32.846 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=0 (CO2)
+03:19:32.860 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:32.860 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:32.865 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:32.871 >    - Time Cycle is independent of pump completion
+03:19:32.876 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:32.887 > ✅ Mega PH Pump completed: PH_PUMP_STOPPED:0,0,100.0,0
+03:19:32.888 > ⏰ PH Time Cycle Started - Pump completed, next cycle in 10 seconds
+03:19:32.893 >    - ESP32 will count 10 seconds before sending next PH command
+03:19:32.904 >    - Mega will handle pump timing when command received
+03:19:32.904 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:32.910 > ✅ Mega accepted relay command
+03:19:32.925 > ✅ Mega accepted relay command
+03:19:32.959 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:33.480 > ⏰ Received timestamp: 1758399574
+03:19:33.480 > ⏰ Received time only hour: 3
+03:19:33.774 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:33.774 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:33.780 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:33.786 > Internal fan enabled - Status: Command Sent
+03:19:33.791 > 🕐 Time Conversion Debug:
+03:19:33.791 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:33.796 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:33.796 > 🕐 Time Check: Current=199.6min, ON=60.0min, OFF=1020.0min
+03:19:33.802 > 🌀 Internal Fan ON (K5) - ON period (1s / 10s)
+03:19:33.807 > 💡 Light Control Enabled
+03:19:33.813 >    Light ON: 17.00h, OFF: 6.00h
+03:19:33.813 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:33.818 >    Current hour: 3, Current light: 10797 lux
+03:19:33.824 > 🕐 Light Time Check: Current=199.6min, ON=1020.0min, OFF=360.0min
+03:19:33.830 >    Time condition: 1
+03:19:33.830 >    💡 Light: HOLD - Within hysteresis band, keeping state (10797)
+03:19:33.835 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:33.841 >    CO2 ON when <= 1500 ppm
+03:19:33.841 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:33.852 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:33.858 >    Current CO2: 789 ppm
+03:19:33.858 >    Light State: ON, External fan: OFF
+03:19:33.863 >    🔍 CO2 Conditions Check:
+03:19:33.863 >       Light ON: ✅
+03:19:33.869 >       External Fan OFF: ✅
+03:19:33.869 >       CO2 Low (<= 1500): ✅
+03:19:33.874 >       Can Run CO2: ✅ YES
+03:19:33.874 > 🌱 CO2 ON (K8) - Cycle running (1s / 20s)
+03:19:33.880 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:33.885 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:33.891 >    Target EC: 1600.00
+03:19:33.891 >    Current EC: 1689.80
+03:19:33.891 >    Kof EC: 0.25
+03:19:33.896 >    Time Cycle: 10s
+03:19:33.896 >    EC Enabled: YES
+03:19:33.896 > ⏰ EC START: Time Cycle
+03:19:33.902 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:33.902 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:33.907 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:33.913 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:33.913 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:33.964 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:33.964 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:33.970 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:33.975 >    - Time Cycle is independent of pump completion
+03:19:33.981 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:33.986 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:34.196 > ⏰ Received timestamp: 1758399575
+03:19:34.196 > ⏰ Received time only hour: 3
+03:19:34.776 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:34.777 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:34.782 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:34.787 > Internal fan enabled - Status: Command Sent
+03:19:34.792 > 🕐 Time Conversion Debug:
+03:19:34.792 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:34.798 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:34.798 > 🕐 Time Check: Current=199.6min, ON=60.0min, OFF=1020.0min
+03:19:34.803 > 💡 Light Control Enabled
+03:19:34.809 >    Light ON: 17.00h, OFF: 6.00h
+03:19:34.809 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:34.815 >    Current hour: 3, Current light: 10797 lux
+03:19:34.820 > 🕐 Light Time Check: Current=199.6min, ON=1020.0min, OFF=360.0min
+03:19:34.826 >    Time condition: 1
+03:19:34.826 >    💡 Light: HOLD - Within hysteresis band, keeping state (10797)
+03:19:34.831 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:34.837 >    CO2 ON when <= 1500 ppm
+03:19:34.842 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:34.848 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:34.853 >    Current CO2: 789 ppm
+03:19:34.853 >    Light State: ON, External fan: OFF
+03:19:34.859 >    🔍 CO2 Conditions Check:
+03:19:34.865 >       Light ON: ✅
+03:19:34.865 >       External Fan OFF: ✅
+03:19:34.865 >       CO2 Low (<= 1500): ✅
+03:19:34.870 >       Can Run CO2: ✅ YES
+03:19:34.870 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:34.875 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:34.881 >    Target EC: 1600.00
+03:19:34.886 >    Current EC: 1689.80
+03:19:34.887 >    Kof EC: 0.25
+03:19:34.887 >    Time Cycle: 10s
+03:19:34.887 >    EC Enabled: YES
+03:19:34.892 > ⏰ EC START: Time Cycle
+03:19:34.892 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:34.898 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:34.898 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:34.903 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:34.909 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:34.932 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:34.932 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:34.938 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:34.944 >    - Time Cycle is independent of pump completion
+03:19:34.949 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:34.958 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:35.284 > ⏰ Received timestamp: 1758399576
+03:19:35.285 > ⏰ Received time only hour: 3
+03:19:35.775 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:35.776 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:35.782 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:35.787 > Internal fan enabled - Status: Command Sent
+03:19:35.793 > 🕐 Time Conversion Debug:
+03:19:35.793 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:35.799 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:35.799 > 🕐 Time Check: Current=199.6min, ON=60.0min, OFF=1020.0min
+03:19:35.804 > 💡 Light Control Enabled
+03:19:35.809 >    Light ON: 17.00h, OFF: 6.00h
+03:19:35.809 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:35.814 >    Current hour: 3, Current light: 10797 lux
+03:19:35.819 > 🕐 Light Time Check: Current=199.6min, ON=1020.0min, OFF=360.0min
+03:19:35.826 >    Time condition: 1
+03:19:35.826 >    💡 Light: HOLD - Within hysteresis band, keeping state (10797)
+03:19:35.832 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:35.837 >    CO2 ON when <= 1500 ppm
+03:19:35.843 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:35.848 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:35.853 >    Current CO2: 789 ppm
+03:19:35.853 >    Light State: ON, External fan: OFF
+03:19:35.859 >    🔍 CO2 Conditions Check:
+03:19:35.864 >       Light ON: ✅
+03:19:35.864 >       External Fan OFF: ✅
+03:19:35.864 >       CO2 Low (<= 1500): ✅
+03:19:35.870 >       Can Run CO2: ✅ YES
+03:19:35.870 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:35.876 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:35.881 >    Target EC: 1600.00
+03:19:35.887 >    Current EC: 1689.80
+03:19:35.887 >    Kof EC: 0.25
+03:19:35.887 >    Time Cycle: 10s
+03:19:35.887 >    EC Enabled: YES
+03:19:35.892 > ⏰ EC START: Time Cycle
+03:19:35.892 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:35.898 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:35.898 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:35.903 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:35.909 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:35.933 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:35.933 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:35.939 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:35.945 >    - Time Cycle is independent of pump completion
+03:19:35.950 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:35.959 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:36.447 > 📺 BeeNeXT: Optimized data sent - CO2:789.00, EC:1689.80, PH:4.40, Temp:26.6°C
+03:19:36.451 > ⏰ Received timestamp: 1758399577
+03:19:36.451 > ⏰ Received time only hour: 3
+03:19:36.779 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:36.779 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:36.784 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:36.790 > Internal fan enabled - Status: Command Sent
+03:19:36.796 > 🕐 Time Conversion Debug:
+03:19:36.796 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:36.801 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:36.801 > 🕐 Time Check: Current=199.6min, ON=60.0min, OFF=1020.0min
+03:19:36.806 > 💡 Light Control Enabled
+03:19:36.811 >    Light ON: 17.00h, OFF: 6.00h
+03:19:36.811 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:36.818 >    Current hour: 3, Current light: 10797 lux
+03:19:36.823 > 🕐 Light Time Check: Current=199.6min, ON=1020.0min, OFF=360.0min
+03:19:36.829 >    Time condition: 1
+03:19:36.829 >    💡 Light: HOLD - Within hysteresis band, keeping state (10797)
+03:19:36.834 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:36.840 >    CO2 ON when <= 1500 ppm
+03:19:36.846 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:36.851 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:36.857 >    Current CO2: 789 ppm
+03:19:36.857 >    Light State: ON, External fan: OFF
+03:19:36.862 >    🔍 CO2 Conditions Check:
+03:19:36.867 >       Light ON: ✅
+03:19:36.867 >       External Fan OFF: ✅
+03:19:36.867 >       CO2 Low (<= 1500): ✅
+03:19:36.873 >       Can Run CO2: ✅ YES
+03:19:36.873 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:36.878 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:36.884 >    Target EC: 1600.00
+03:19:36.889 >    Current EC: 1689.80
+03:19:36.890 >    Kof EC: 0.25
+03:19:36.890 >    Time Cycle: 10s
+03:19:36.890 >    EC Enabled: YES
+03:19:36.895 > ⏰ EC START: Time Cycle
+03:19:36.895 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:36.901 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:36.901 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:36.906 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:36.911 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:36.942 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:36.943 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:36.948 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:36.953 >    - Time Cycle is independent of pump completion
+03:19:36.959 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:36.964 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:36.982 > 🔍 Unknown message from Mega: 'FAN_CYCLE_STATE:ON,5000,100.00'
+03:19:37.362 > ⏰ Received timestamp: 1758399578
+03:19:37.362 > ⏰ Received time only hour: 3
+03:19:37.968 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:37.968 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:37.974 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:37.979 > Internal fan enabled - Status: Command Sent
+03:19:37.984 > 🕐 Time Conversion Debug:
+03:19:37.984 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:37.990 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:37.990 > 🕐 Time Check: Current=199.6min, ON=60.0min, OFF=1020.0min
+03:19:37.996 > 💡 Light Control Enabled
+03:19:38.000 >    Light ON: 17.00h, OFF: 6.00h
+03:19:38.000 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:38.007 >    Current hour: 3, Current light: 10794 lux
+03:19:38.012 > 🕐 Light Time Check: Current=199.6min, ON=1020.0min, OFF=360.0min
+03:19:38.018 >    Time condition: 1
+03:19:38.018 >    💡 Light: HOLD - Within hysteresis band, keeping state (10794)
+03:19:38.024 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:38.029 >    CO2 ON when <= 1500 ppm
+03:19:38.034 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:38.040 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:38.046 >    Current CO2: 789 ppm
+03:19:38.046 >    Light State: ON, External fan: OFF
+03:19:38.051 >    🔍 CO2 Conditions Check:
+03:19:38.057 >       Light ON: ✅
+03:19:38.057 >       External Fan OFF: ✅
+03:19:38.057 >       CO2 Low (<= 1500): ✅
+03:19:38.062 >       Can Run CO2: ✅ YES
+03:19:38.062 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:38.067 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:38.073 >    Target EC: 1600.00
+03:19:38.078 >    Current EC: 1686.60
+03:19:38.078 >    Kof EC: 0.25
+03:19:38.078 >    Time Cycle: 10s
+03:19:38.078 >    EC Enabled: YES
+03:19:38.084 > ⏰ EC START: Time Cycle
+03:19:38.084 > 📊 EC: 1600.00→1686.60 (err=-86.60)
+03:19:38.089 > ⚠️ EC Too High: 1686.60 > 1600.00
+03:19:38.089 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:38.095 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:38.101 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:38.108 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:38.132 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:38.132 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:38.138 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:38.143 >    - Time Cycle is independent of pump completion
+03:19:38.150 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:38.392 > ⏰ Received timestamp: 1758399579
+03:19:38.393 > ⏰ Received time only hour: 3
+03:19:38.969 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:38.969 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:38.975 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:38.980 > Internal fan enabled - Status: Command Sent
+03:19:38.985 > 🕐 Time Conversion Debug:
+03:19:38.985 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:38.991 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:38.991 > 🕐 Time Check: Current=199.6min, ON=60.0min, OFF=1020.0min
+03:19:38.997 > 💡 Light Control Enabled
+03:19:39.001 >    Light ON: 17.00h, OFF: 6.00h
+03:19:39.001 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:39.008 >    Current hour: 3, Current light: 10794 lux
+03:19:39.013 > 🕐 Light Time Check: Current=199.6min, ON=1020.0min, OFF=360.0min
+03:19:39.019 >    Time condition: 1
+03:19:39.019 >    💡 Light: HOLD - Within hysteresis band, keeping state (10794)
+03:19:39.024 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:39.030 >    CO2 ON when <= 1500 ppm
+03:19:39.036 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:39.041 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:39.047 >    Current CO2: 789 ppm
+03:19:39.047 >    Light State: ON, External fan: OFF
+03:19:39.052 >    🔍 CO2 Conditions Check:
+03:19:39.058 >       Light ON: ✅
+03:19:39.058 >       External Fan OFF: ✅
+03:19:39.058 >       CO2 Low (<= 1500): ✅
+03:19:39.064 >       Can Run CO2: ✅ YES
+03:19:39.064 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:39.068 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:39.075 >    Target EC: 1600.00
+03:19:39.080 >    Current EC: 1686.60
+03:19:39.080 >    Kof EC: 0.25
+03:19:39.080 >    Time Cycle: 10s
+03:19:39.080 >    EC Enabled: YES
+03:19:39.086 > ⏰ EC START: Time Cycle
+03:19:39.086 > 📊 EC: 1600.00→1686.60 (err=-86.60)
+03:19:39.090 > ⚠️ EC Too High: 1686.60 > 1600.00
+03:19:39.090 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:39.096 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:39.102 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:39.111 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:39.121 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:39.121 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:39.127 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:39.132 >    - Time Cycle is independent of pump completion
+03:19:39.138 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:39.305 > ⏰ Received timestamp: 1758399580
+03:19:39.306 > ⏰ Received time only hour: 3
+03:19:39.972 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:39.972 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:39.977 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:39.983 > Internal fan enabled - Status: Command Sent
+03:19:39.989 > 🕐 Time Conversion Debug:
+03:19:39.989 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:39.993 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:39.993 > 🕐 Time Check: Current=199.7min, ON=60.0min, OFF=1020.0min
+03:19:40.000 > 💡 Light Control Enabled
+03:19:40.005 >    Light ON: 17.00h, OFF: 6.00h
+03:19:40.005 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:40.010 >    Current hour: 3, Current light: 10797 lux
+03:19:40.016 > 🕐 Light Time Check: Current=199.7min, ON=1020.0min, OFF=360.0min
+03:19:40.022 >    Time condition: 1
+03:19:40.022 >    💡 Light: HOLD - Within hysteresis band, keeping state (10797)
+03:19:40.027 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:40.033 >    CO2 ON when <= 1500 ppm
+03:19:40.038 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:40.044 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:40.049 >    Current CO2: 789 ppm
+03:19:40.049 >    Light State: ON, External fan: OFF
+03:19:40.055 >    🔍 CO2 Conditions Check:
+03:19:40.060 >       Light ON: ✅
+03:19:40.060 >       External Fan OFF: ✅
+03:19:40.060 >       CO2 Low (<= 1500): ✅
+03:19:40.066 >       Can Run CO2: ✅ YES
+03:19:40.066 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:40.072 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:40.077 >    Target EC: 1600.00
+03:19:40.083 >    Current EC: 1689.80
+03:19:40.083 >    Kof EC: 0.25
+03:19:40.083 >    Time Cycle: 10s
+03:19:40.083 >    EC Enabled: YES
+03:19:40.088 > ⏰ EC START: Time Cycle
+03:19:40.088 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:40.093 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:40.093 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:40.100 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:40.105 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:40.112 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:40.130 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:40.130 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:40.136 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:40.141 >    - Time Cycle is independent of pump completion
+03:19:40.147 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:40.534 > ⏰ Received timestamp: 1758399581
+03:19:40.534 > ⏰ Received time only hour: 3
+03:19:41.142 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:41.143 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:41.149 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:41.154 > Internal fan enabled - Status: Command Sent
+03:19:41.159 > 🕐 Time Conversion Debug:
+03:19:41.159 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:41.166 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:41.166 > 🕐 Time Check: Current=199.7min, ON=60.0min, OFF=1020.0min
+03:19:41.170 > 💡 Light Control Enabled
+03:19:41.177 >    Light ON: 17.00h, OFF: 6.00h
+03:19:41.177 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:41.182 >    Current hour: 3, Current light: 10797 lux
+03:19:41.187 > 🕐 Light Time Check: Current=199.7min, ON=1020.0min, OFF=360.0min
+03:19:41.193 >    Time condition: 1
+03:19:41.193 >    💡 Light: HOLD - Within hysteresis band, keeping state (10797)
+03:19:41.199 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:41.204 >    CO2 ON when <= 1500 ppm
+03:19:41.210 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:41.216 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:41.221 >    Current CO2: 789 ppm
+03:19:41.221 >    Light State: ON, External fan: OFF
+03:19:41.227 >    🔍 CO2 Conditions Check:
+03:19:41.231 >       Light ON: ✅
+03:19:41.231 >       External Fan OFF: ✅
+03:19:41.231 >       CO2 Low (<= 1500): ✅
+03:19:41.237 >       Can Run CO2: ✅ YES
+03:19:41.237 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:41.242 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:41.248 >    Target EC: 1600.00
+03:19:41.253 >    Current EC: 1689.80
+03:19:41.253 >    Kof EC: 0.25
+03:19:41.253 >    Time Cycle: 10s
+03:19:41.253 >    EC Enabled: YES
+03:19:41.259 > ⏰ EC START: Time Cycle
+03:19:41.259 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:41.264 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:41.264 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:41.271 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:41.276 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:41.282 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:41.307 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:41.307 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:41.313 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:41.318 >    - Time Cycle is independent of pump completion
+03:19:41.323 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:41.483 > 📺 BeeNeXT: Optimized data sent - CO2:789.00, EC:1689.80, PH:4.40, Temp:26.5°C
+03:19:41.567 > ⏰ Received timestamp: 1758399582
+03:19:41.567 > ⏰ Received time only hour: 3
+03:19:42.145 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:42.145 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:42.150 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:42.155 > Internal fan enabled - Status: Command Sent
+03:19:42.161 > 🕐 Time Conversion Debug:
+03:19:42.161 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:42.166 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:42.166 > 🕐 Time Check: Current=199.7min, ON=60.0min, OFF=1020.0min
+03:19:42.173 > 💡 Light Control Enabled
+03:19:42.178 >    Light ON: 17.00h, OFF: 6.00h
+03:19:42.178 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:42.184 >    Current hour: 3, Current light: 10802 lux
+03:19:42.189 > 🕐 Light Time Check: Current=199.7min, ON=1020.0min, OFF=360.0min
+03:19:42.195 >    Time condition: 1
+03:19:42.195 >    💡 Light: HOLD - Within hysteresis band, keeping state (10802)
+03:19:42.200 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:42.206 >    CO2 ON when <= 1500 ppm
+03:19:42.211 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:42.217 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:42.222 >    Current CO2: 789 ppm
+03:19:42.222 >    Light State: ON, External fan: OFF
+03:19:42.228 >    🔍 CO2 Conditions Check:
+03:19:42.234 >       Light ON: ✅
+03:19:42.234 >       External Fan OFF: ✅
+03:19:42.234 >       CO2 Low (<= 1500): ✅
+03:19:42.239 >       Can Run CO2: ✅ YES
+03:19:42.239 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:42.244 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:42.250 >    Target EC: 1600.00
+03:19:42.255 >    Current EC: 1689.80
+03:19:42.256 >    Kof EC: 0.25
+03:19:42.256 >    Time Cycle: 10s
+03:19:42.256 >    EC Enabled: YES
+03:19:42.261 > ⏰ EC START: Time Cycle
+03:19:42.261 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:42.267 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:42.267 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:42.272 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:42.277 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:42.287 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:42.298 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:42.298 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:42.304 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:42.310 >    - Time Cycle is independent of pump completion
+03:19:42.315 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:42.483 > ⏰ Received timestamp: 1758399583
+03:19:42.484 > ⏰ Received time only hour: 3
+03:19:43.144 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:43.145 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:43.150 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:43.155 > Internal fan enabled - Status: Command Sent
+03:19:43.161 > 🕐 Time Conversion Debug:
+03:19:43.161 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:43.167 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:43.167 > 🕐 Time Check: Current=199.7min, ON=60.0min, OFF=1020.0min
+03:19:43.173 > 🌀 Internal Fan Cycle Debug:
+03:19:43.178 >    - Delay ON: 10s (10000ms)
+03:19:43.178 >    - Delay OFF: 5s (5000ms)
+03:19:43.184 >    - Current Time: 55580ms
+03:19:43.184 >    - Cycle Active: YES
+03:19:43.189 >    - Fan State: ON
+03:19:43.189 >    - Period: ON
+03:19:43.189 > 🌀 Internal Fan switching to OFF period for 5 seconds
+03:19:43.194 > 💡 Light Control Enabled
+03:19:43.200 >    Light ON: 17.00h, OFF: 6.00h
+03:19:43.200 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:43.205 >    Current hour: 3, Current light: 10802 lux
+03:19:43.211 > 🕐 Light Time Check: Current=199.7min, ON=1020.0min, OFF=360.0min
+03:19:43.217 >    Time condition: 1
+03:19:43.217 >    💡 Light: HOLD - Within hysteresis band, keeping state (10802)
+03:19:43.222 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:43.228 >    CO2 ON when <= 1500 ppm
+03:19:43.228 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:43.239 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:43.245 >    Current CO2: 789 ppm
+03:19:43.245 >    Light State: ON, External fan: OFF
+03:19:43.250 >    🔍 CO2 Conditions Check:
+03:19:43.250 >       Light ON: ✅
+03:19:43.255 >       External Fan OFF: ✅
+03:19:43.255 >       CO2 Low (<= 1500): ✅
+03:19:43.261 >       Can Run CO2: ✅ YES
+03:19:43.261 > 🌱 CO2 Cycle Debug:
+03:19:43.261 >    - Interval: 10s (10000ms)
+03:19:43.267 >    - Duration: 20s (20000ms)
+03:19:43.267 >    - Current Time: 55663ms
+03:19:43.272 >    - Cycle Active: YES
+03:19:43.272 >    - Waiting for Next: NO
+03:19:43.278 >    - CO2 State: ON
+03:19:43.278 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:43.284 > ⏰ TIME CYCLE: Normal PH time cycle completed - starting new PH cycle
+03:19:43.289 > 🔍 EC Ready: 55674ms/10000ms
+03:19:43.294 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:43.294 >    Target EC: 1600.00
+03:19:43.299 >    Current EC: 1689.80
+03:19:43.299 >    Kof EC: 0.25
+03:19:43.299 >    Time Cycle: 10s
+03:19:43.305 >    EC Enabled: YES
+03:19:43.305 > ⏰ EC START: Time Cycle
+03:19:43.305 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:43.311 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:43.317 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:43.317 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:43.322 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:43.328 > 🔍 DEBUG: PH Control Using Current Settings:
+03:19:43.333 >    Target PH: 7.00
+03:19:43.333 >    Current PH: 4.30
+03:19:43.333 >    Kof PH: 100.00
+03:19:43.339 >    PH Pump Type: ACID
+03:19:43.339 >    Time Cycle: 10s
+03:19:43.339 >    PH Enabled: YES
+03:19:43.345 > ⏰ PH START: Time Cycle
+03:19:43.345 > 📊 PH: 7.00→4.30 (ACID)
+03:19:43.345 > ✅ PH OK: 4.30 <= 7.00
+03:19:43.350 > 🔄 PH Cycle: Sending STOP command to Mega2560
+03:19:43.356 > 🧪 PH Acid STOP: PUMP_TIMING:PH_ACID,0
+03:19:43.356 > 🔄 PH Command: RELAY:10000001
+03:19:43.361 > ⏰ PH Command Sent - Waiting for Mega to complete pump timing
+03:19:43.367 >    - Next PH cycle will start after Mega sends 'PH_PUMP_STOPPED'
+03:19:43.372 > 🔌 Sent relay status command (10s interval): RELAY:10001001
+03:19:43.378 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=1 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=1 (CO2)
+03:19:43.383 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:43.405 > ⏰ Received timestamp: 1758399584
+03:19:43.405 > ⏰ Received time only hour: 3
+03:19:43.411 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:43.411 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:43.416 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:43.422 >    - Time Cycle is independent of pump completion
+03:19:43.427 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:43.703 > ✅ Mega PH Pump completed: PH_PUMP_STOPPED:0,0,100.0,0
+03:19:43.703 > ⏰ PH Time Cycle Started - Pump completed, next cycle in 10 seconds
+03:19:43.709 >    - ESP32 will count 10 seconds before sending next PH command
+03:19:43.720 >    - Mega will handle pump timing when command received
+03:19:43.720 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:43.745 > ✅ Mega accepted relay command
+03:19:43.754 > ✅ Mega accepted relay command
+03:19:43.796 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:44.312 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:44.312 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:44.318 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:44.324 > Internal fan enabled - Status: Command Sent
+03:19:44.330 > 🕐 Time Conversion Debug:
+03:19:44.330 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:44.334 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:44.334 > 🕐 Time Check: Current=199.7min, ON=60.0min, OFF=1020.0min
+03:19:44.341 > 🌀 Internal Fan OFF (K5) - OFF period (1s / 5s)
+03:19:44.346 > 💡 Light Control Enabled
+03:19:44.352 >    Light ON: 17.00h, OFF: 6.00h
+03:19:44.352 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:44.357 >    Current hour: 3, Current light: 10802 lux
+03:19:44.363 > 🕐 Light Time Check: Current=199.7min, ON=1020.0min, OFF=360.0min
+03:19:44.368 >    Time condition: 1
+03:19:44.368 >    💡 Light: HOLD - Within hysteresis band, keeping state (10802)
+03:19:44.374 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:44.380 >    CO2 ON when <= 1500 ppm
+03:19:44.380 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:44.390 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:44.396 >    Current CO2: 789 ppm
+03:19:44.396 >    Light State: ON, External fan: OFF
+03:19:44.401 >    🔍 CO2 Conditions Check:
+03:19:44.401 >       Light ON: ✅
+03:19:44.407 >       External Fan OFF: ✅
+03:19:44.407 >       CO2 Low (<= 1500): ✅
+03:19:44.412 >       Can Run CO2: ✅ YES
+03:19:44.412 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:44.418 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:44.424 >    Target EC: 1600.00
+03:19:44.424 >    Current EC: 1689.80
+03:19:44.429 >    Kof EC: 0.25
+03:19:44.429 >    Time Cycle: 10s
+03:19:44.429 >    EC Enabled: YES
+03:19:44.435 > ⏰ EC START: Time Cycle
+03:19:44.435 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:44.440 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:44.440 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:44.446 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:44.451 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:44.456 > ⏰ Received timestamp: 1758399585
+03:19:44.456 > ⏰ Received time only hour: 3
+03:19:44.463 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:44.547 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:44.547 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:44.553 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:44.558 >    - Time Cycle is independent of pump completion
+03:19:44.564 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:45.313 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:45.313 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:45.318 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:45.324 > Internal fan enabled - Status: Command Sent
+03:19:45.330 > 🕐 Time Conversion Debug:
+03:19:45.330 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:45.335 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:45.335 > 🕐 Time Check: Current=199.8min, ON=60.0min, OFF=1020.0min
+03:19:45.341 > 💡 Light Control Enabled
+03:19:45.346 >    Light ON: 17.00h, OFF: 6.00h
+03:19:45.346 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:45.352 >    Current hour: 3, Current light: 10802 lux
+03:19:45.357 > 🕐 Light Time Check: Current=199.8min, ON=1020.0min, OFF=360.0min
+03:19:45.362 >    Time condition: 1
+03:19:45.362 >    💡 Light: HOLD - Within hysteresis band, keeping state (10802)
+03:19:45.368 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:45.373 >    CO2 ON when <= 1500 ppm
+03:19:45.379 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:45.385 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:45.391 >    Current CO2: 789 ppm
+03:19:45.391 >    Light State: ON, External fan: OFF
+03:19:45.396 >    🔍 CO2 Conditions Check:
+03:19:45.401 >       Light ON: ✅
+03:19:45.401 >       External Fan OFF: ✅
+03:19:45.401 >       CO2 Low (<= 1500): ✅
+03:19:45.406 >       Can Run CO2: ✅ YES
+03:19:45.406 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:45.412 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:45.418 >    Target EC: 1600.00
+03:19:45.423 >    Current EC: 1689.80
+03:19:45.424 >    Kof EC: 0.25
+03:19:45.424 >    Time Cycle: 10s
+03:19:45.424 >    EC Enabled: YES
+03:19:45.430 > ⏰ EC START: Time Cycle
+03:19:45.430 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:45.435 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:45.435 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:45.440 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:45.446 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:45.455 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:45.464 > ⏰ Received timestamp: 1758399586
+03:19:45.464 > ⏰ Received time only hour: 3
+03:19:45.647 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:45.648 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:45.653 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:45.658 >    - Time Cycle is independent of pump completion
+03:19:45.664 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:46.263 > ⏰ Received timestamp: 1758399587
+03:19:46.265 > ⏰ Received time only hour: 3
+03:19:46.315 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:46.316 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:46.321 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:46.326 > Internal fan enabled - Status: Command Sent
+03:19:46.332 > 🕐 Time Conversion Debug:
+03:19:46.332 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:46.337 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:46.337 > 🕐 Time Check: Current=199.8min, ON=60.0min, OFF=1020.0min
+03:19:46.343 > 💡 Light Control Enabled
+03:19:46.349 >    Light ON: 17.00h, OFF: 6.00h
+03:19:46.349 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:46.355 >    Current hour: 3, Current light: 10791 lux
+03:19:46.360 > 🕐 Light Time Check: Current=199.8min, ON=1020.0min, OFF=360.0min
+03:19:46.366 >    Time condition: 1
+03:19:46.366 >    💡 Light: HOLD - Within hysteresis band, keeping state (10791)
+03:19:46.370 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:46.376 >    CO2 ON when <= 1500 ppm
+03:19:46.382 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:46.388 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:46.393 >    Current CO2: 788 ppm
+03:19:46.393 >    Light State: ON, External fan: OFF
+03:19:46.398 >    🔍 CO2 Conditions Check:
+03:19:46.404 >       Light ON: ✅
+03:19:46.404 >       External Fan OFF: ✅
+03:19:46.404 >       CO2 Low (<= 1500): ✅
+03:19:46.410 >       Can Run CO2: ✅ YES
+03:19:46.410 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:46.415 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:46.421 >    Target EC: 1600.00
+03:19:46.426 >    Current EC: 1686.60
+03:19:46.426 >    Kof EC: 0.25
+03:19:46.426 >    Time Cycle: 10s
+03:19:46.426 >    EC Enabled: YES
+03:19:46.432 > ⏰ EC START: Time Cycle
+03:19:46.432 > 📊 EC: 1600.00→1686.60 (err=-86.60)
+03:19:46.437 > ⚠️ EC Too High: 1686.60 > 1600.00
+03:19:46.437 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:46.443 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:46.449 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:46.454 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:46.505 > 📺 BeeNeXT: Optimized data sent - CO2:788.00, EC:1686.60, PH:4.40, Temp:26.6°C
+03:19:46.555 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:46.555 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:46.560 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:46.566 >    - Time Cycle is independent of pump completion
+03:19:46.571 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:47.054 > 🔍 Unknown message from Mega: 'FAN_CYCLE_STATE:OFF,10000,100.00'
+03:19:47.487 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:47.488 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:47.493 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:47.500 > Internal fan enabled - Status: Command Sent
+03:19:47.505 > 🕐 Time Conversion Debug:
+03:19:47.505 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:47.510 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:47.510 > 🕐 Time Check: Current=199.8min, ON=60.0min, OFF=1020.0min
+03:19:47.516 > 💡 Light Control Enabled
+03:19:47.522 >    Light ON: 17.00h, OFF: 6.00h
+03:19:47.522 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:47.527 >    Current hour: 3, Current light: 10791 lux
+03:19:47.532 > 🕐 Light Time Check: Current=199.8min, ON=1020.0min, OFF=360.0min
+03:19:47.538 >    Time condition: 1
+03:19:47.538 >    💡 Light: HOLD - Within hysteresis band, keeping state (10791)
+03:19:47.543 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:47.549 >    CO2 ON when <= 1500 ppm
+03:19:47.554 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:47.560 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:47.566 >    Current CO2: 788 ppm
+03:19:47.566 >    Light State: ON, External fan: OFF
+03:19:47.571 >    🔍 CO2 Conditions Check:
+03:19:47.577 >       Light ON: ✅
+03:19:47.577 >       External Fan OFF: ✅
+03:19:47.577 >       CO2 Low (<= 1500): ✅
+03:19:47.583 >       Can Run CO2: ✅ YES
+03:19:47.583 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:47.587 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:47.593 >    Target EC: 1600.00
+03:19:47.599 >    Current EC: 1686.60
+03:19:47.599 >    Kof EC: 0.25
+03:19:47.599 >    Time Cycle: 10s
+03:19:47.599 >    EC Enabled: YES
+03:19:47.605 > ⏰ EC START: Time Cycle
+03:19:47.605 > 📊 EC: 1600.00→1686.60 (err=-86.60)
+03:19:47.610 > ⚠️ EC Too High: 1686.60 > 1600.00
+03:19:47.610 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:47.616 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:47.620 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:47.629 > ⏰ Received timestamp: 1758399588
+03:19:47.629 > ⏰ Received time only hour: 3
+03:19:47.634 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:47.691 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:47.692 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:47.697 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:47.703 >    - Time Cycle is independent of pump completion
+03:19:47.708 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:48.488 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:48.488 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:48.494 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:48.499 > Internal fan enabled - Status: Command Sent
+03:19:48.505 > 🕐 Time Conversion Debug:
+03:19:48.505 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:48.510 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:48.510 > 🕐 Time Check: Current=199.8min, ON=60.0min, OFF=1020.0min
+03:19:48.516 > 🌀 Internal Fan switching to ON period for 10 seconds
+03:19:48.522 > 💡 Light Control Enabled
+03:19:48.527 >    Light ON: 17.00h, OFF: 6.00h
+03:19:48.527 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:48.533 >    Current hour: 3, Current light: 10794 lux
+03:19:48.538 > 🕐 Light Time Check: Current=199.8min, ON=1020.0min, OFF=360.0min
+03:19:48.544 >    Time condition: 1
+03:19:48.544 >    💡 Light: HOLD - Within hysteresis band, keeping state (10794)
+03:19:48.549 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:48.555 >    CO2 ON when <= 1500 ppm
+03:19:48.561 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:48.566 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:48.571 >    Current CO2: 788 ppm
+03:19:48.571 >    Light State: ON, External fan: OFF
+03:19:48.577 >    🔍 CO2 Conditions Check:
+03:19:48.577 >       Light ON: ✅
+03:19:48.583 >       External Fan OFF: ✅
+03:19:48.583 >       CO2 Low (<= 1500): ✅
+03:19:48.589 >       Can Run CO2: ✅ YES
+03:19:48.589 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:48.594 > 🧪 EC/PH Status: EC=STOP, PH=STOP, Next EC=0s, Next PH=5s
+03:19:48.600 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:48.605 >    Target EC: 1600.00
+03:19:48.605 >    Current EC: 1689.80
+03:19:48.611 >    Kof EC: 0.25
+03:19:48.611 >    Time Cycle: 10s
+03:19:48.611 >    EC Enabled: YES
+03:19:48.617 > ⏰ EC START: Time Cycle
+03:19:48.617 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:48.622 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:48.622 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:48.627 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:48.633 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:48.641 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:48.650 > ⏰ Received timestamp: 1758399589
+03:19:48.651 > ⏰ Received time only hour: 3
+03:19:48.697 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:48.697 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:48.702 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:48.708 >    - Time Cycle is independent of pump completion
+03:19:48.714 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:49.436 > ⏰ Received timestamp: 1758399590
+03:19:49.436 > ⏰ Received time only hour: 3
+03:19:49.489 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:49.490 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:49.495 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:49.500 > Internal fan enabled - Status: Command Sent
+03:19:49.506 > 🕐 Time Conversion Debug:
+03:19:49.506 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:49.512 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:49.512 > 🕐 Time Check: Current=199.8min, ON=60.0min, OFF=1020.0min
+03:19:49.517 > 🌀 Internal Fan ON (K5) - ON period (1s / 10s)
+03:19:49.523 > 💡 Light Control Enabled
+03:19:49.528 >    Light ON: 17.00h, OFF: 6.00h
+03:19:49.528 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:49.534 >    Current hour: 3, Current light: 10794 lux
+03:19:49.539 > 🕐 Light Time Check: Current=199.8min, ON=1020.0min, OFF=360.0min
+03:19:49.545 >    Time condition: 1
+03:19:49.545 >    💡 Light: HOLD - Within hysteresis band, keeping state (10794)
+03:19:49.551 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:49.556 >    CO2 ON when <= 1500 ppm
+03:19:49.556 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:49.567 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:49.573 >    Current CO2: 788 ppm
+03:19:49.573 >    Light State: ON, External fan: OFF
+03:19:49.579 >    🔍 CO2 Conditions Check:
+03:19:49.579 >       Light ON: ✅
+03:19:49.584 >       External Fan OFF: ✅
+03:19:49.584 >       CO2 Low (<= 1500): ✅
+03:19:49.589 >       Can Run CO2: ✅ YES
+03:19:49.589 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:49.595 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:49.601 >    Target EC: 1600.00
+03:19:49.601 >    Current EC: 1689.80
+03:19:49.605 >    Kof EC: 0.25
+03:19:49.605 >    Time Cycle: 10s
+03:19:49.605 >    EC Enabled: YES
+03:19:49.612 > ⏰ EC START: Time Cycle
+03:19:49.612 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:49.617 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:49.617 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:49.623 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:49.629 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:49.633 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:49.648 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:49.648 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:49.654 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:49.659 >    - Time Cycle is independent of pump completion
+03:19:49.666 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:50.368 > ⏰ Received timestamp: 1758399591
+03:19:50.369 > ⏰ Received time only hour: 3
+03:19:50.660 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:50.660 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:50.665 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:50.670 > Internal fan enabled - Status: Command Sent
+03:19:50.677 > 🕐 Time Conversion Debug:
+03:19:50.677 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:50.682 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:50.682 > 🕐 Time Check: Current=199.9min, ON=60.0min, OFF=1020.0min
+03:19:50.688 > 💡 Light Control Enabled
+03:19:50.693 >    Light ON: 17.00h, OFF: 6.00h
+03:19:50.693 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:50.698 >    Current hour: 3, Current light: 10791 lux
+03:19:50.704 > 🕐 Light Time Check: Current=199.9min, ON=1020.0min, OFF=360.0min
+03:19:50.710 >    Time condition: 1
+03:19:50.710 >    💡 Light: HOLD - Within hysteresis band, keeping state (10791)
+03:19:50.715 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:50.721 >    CO2 ON when <= 1500 ppm
+03:19:50.726 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:50.732 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:50.738 >    Current CO2: 788 ppm
+03:19:50.738 >    Light State: ON, External fan: OFF
+03:19:50.743 >    🔍 CO2 Conditions Check:
+03:19:50.749 >       Light ON: ✅
+03:19:50.749 >       External Fan OFF: ✅
+03:19:50.749 >       CO2 Low (<= 1500): ✅
+03:19:50.754 >       Can Run CO2: ✅ YES
+03:19:50.754 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:50.760 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:50.765 >    Target EC: 1600.00
+03:19:50.771 >    Current EC: 1689.80
+03:19:50.771 >    Kof EC: 0.25
+03:19:50.771 >    Time Cycle: 10s
+03:19:50.771 >    EC Enabled: YES
+03:19:50.776 > ⏰ EC START: Time Cycle
+03:19:50.776 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:50.781 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:50.781 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:50.787 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:50.793 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:50.799 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:50.823 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:50.823 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:50.828 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:50.834 >    - Time Cycle is independent of pump completion
+03:19:50.839 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:51.380 > ⏰ Received timestamp: 1758399592
+03:19:51.381 > ⏰ Received time only hour: 3
+03:19:51.527 > 📺 BeeNeXT: Optimized data sent - CO2:788.00, EC:1689.80, PH:4.40, Temp:26.6°C
+03:19:51.661 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:51.661 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:51.667 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:51.672 > Internal fan enabled - Status: Command Sent
+03:19:51.678 > 🕐 Time Conversion Debug:
+03:19:51.678 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:51.683 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:51.683 > 🕐 Time Check: Current=199.9min, ON=60.0min, OFF=1020.0min
+03:19:51.690 > 💡 Light Control Enabled
+03:19:51.695 >    Light ON: 17.00h, OFF: 6.00h
+03:19:51.695 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:51.700 >    Current hour: 3, Current light: 10791 lux
+03:19:51.705 > 🕐 Light Time Check: Current=199.9min, ON=1020.0min, OFF=360.0min
+03:19:51.711 >    Time condition: 1
+03:19:51.711 >    💡 Light: HOLD - Within hysteresis band, keeping state (10791)
+03:19:51.717 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:51.723 >    CO2 ON when <= 1500 ppm
+03:19:51.728 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:51.733 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:51.739 >    Current CO2: 788 ppm
+03:19:51.739 >    Light State: ON, External fan: OFF
+03:19:51.745 >    🔍 CO2 Conditions Check:
+03:19:51.750 >       Light ON: ✅
+03:19:51.750 >       External Fan OFF: ✅
+03:19:51.750 >       CO2 Low (<= 1500): ✅
+03:19:51.756 >       Can Run CO2: ✅ YES
+03:19:51.756 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:51.761 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:51.766 >    Target EC: 1600.00
+03:19:51.772 >    Current EC: 1689.80
+03:19:51.772 >    Kof EC: 0.25
+03:19:51.772 >    Time Cycle: 10s
+03:19:51.772 >    EC Enabled: YES
+03:19:51.778 > ⏰ EC START: Time Cycle
+03:19:51.778 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:51.783 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:51.783 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:51.789 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:51.794 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:51.804 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:51.826 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:51.826 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:51.831 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:51.837 >    - Time Cycle is independent of pump completion
+03:19:51.842 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:51.848 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:52.092 > 🔍 Unknown message from Mega: 'FAN_CYCLE_STATE:ON,5000,100.00'
+03:19:52.544 > ⏰ Received timestamp: 1758399593
+03:19:52.544 > ⏰ Received time only hour: 3
+03:19:52.662 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:52.663 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:52.667 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:52.673 > Internal fan enabled - Status: Command Sent
+03:19:52.678 > 🕐 Time Conversion Debug:
+03:19:52.678 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:52.684 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:52.684 > 🕐 Time Check: Current=199.9min, ON=60.0min, OFF=1020.0min
+03:19:52.690 > 💡 Light Control Enabled
+03:19:52.695 >    Light ON: 17.00h, OFF: 6.00h
+03:19:52.695 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:52.701 >    Current hour: 3, Current light: 10791 lux
+03:19:52.707 > 🕐 Light Time Check: Current=199.9min, ON=1020.0min, OFF=360.0min
+03:19:52.712 >    Time condition: 1
+03:19:52.712 >    💡 Light: HOLD - Within hysteresis band, keeping state (10791)
+03:19:52.718 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:52.723 >    CO2 ON when <= 1500 ppm
+03:19:52.729 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:52.735 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:52.740 >    Current CO2: 788 ppm
+03:19:52.740 >    Light State: ON, External fan: OFF
+03:19:52.746 >    🔍 CO2 Conditions Check:
+03:19:52.752 >       Light ON: ✅
+03:19:52.752 >       External Fan OFF: ✅
+03:19:52.752 >       CO2 Low (<= 1500): ✅
+03:19:52.757 >       Can Run CO2: ✅ YES
+03:19:52.757 > 🌱 CO2 OFF (K8) - Cycle completed, starting interval countdown (10s)
+03:19:52.762 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:52.773 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:52.773 >    Target EC: 1600.00
+03:19:52.779 >    Current EC: 1689.80
+03:19:52.779 >    Kof EC: 0.25
+03:19:52.779 >    Time Cycle: 10s
+03:19:52.784 >    EC Enabled: YES
+03:19:52.784 > ⏰ EC START: Time Cycle
+03:19:52.784 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:52.790 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:52.796 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:52.796 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:52.801 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:52.807 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:52.831 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:52.832 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:52.837 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:52.843 >    - Time Cycle is independent of pump completion
+03:19:52.849 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:53.438 > ⏰ Received timestamp: 1758399594
+03:19:53.438 > ⏰ Received time only hour: 3
+03:19:53.728 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:53.729 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:53.733 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:53.738 > Internal fan enabled - Status: Command Sent
+03:19:53.744 > 🕐 Time Conversion Debug:
+03:19:53.744 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:53.750 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:53.750 > 🕐 Time Check: Current=199.9min, ON=60.0min, OFF=1020.0min
+03:19:53.756 > 🌀 Internal Fan Cycle Debug:
+03:19:53.760 >    - Delay ON: 10s (10000ms)
+03:19:53.760 >    - Delay OFF: 5s (5000ms)
+03:19:53.766 >    - Current Time: 66163ms
+03:19:53.766 >    - Cycle Active: YES
+03:19:53.772 >    - Fan State: ON
+03:19:53.772 >    - Period: ON
+03:19:53.772 > 💡 Light Control Enabled
+03:19:53.777 >    Light ON: 17.00h, OFF: 6.00h
+03:19:53.777 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:53.783 >    Current hour: 3, Current light: 10791 lux
+03:19:53.788 > 🕐 Light Time Check: Current=199.9min, ON=1020.0min, OFF=360.0min
+03:19:53.794 >    Time condition: 1
+03:19:53.794 >    💡 Light: HOLD - Within hysteresis band, keeping state (10791)
+03:19:53.799 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:53.806 >    CO2 ON when <= 1500 ppm
+03:19:53.806 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:53.817 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:53.822 >    Current CO2: 788 ppm
+03:19:53.822 >    Light State: ON, External fan: OFF
+03:19:53.828 >    🔍 CO2 Conditions Check:
+03:19:53.828 >       Light ON: ✅
+03:19:53.834 >       External Fan OFF: ✅
+03:19:53.834 >       CO2 Low (<= 1500): ✅
+03:19:53.839 >       Can Run CO2: ✅ YES
+03:19:53.839 > 🌱 CO2 Cycle Debug:
+03:19:53.839 >    - Interval: 10s (10000ms)
+03:19:53.844 >    - Duration: 20s (20000ms)
+03:19:53.844 >    - Current Time: 66236ms
+03:19:53.850 >    - Cycle Active: NO
+03:19:53.850 >    - Waiting for Next: YES
+03:19:53.855 >    - CO2 State: OFF
+03:19:53.855 >    - Time Since Last Cycle: 1s
+03:19:53.855 >    - Next Cycle In: 8s
+03:19:53.861 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:53.867 > ⏰ TIME CYCLE: Normal PH time cycle completed - starting new PH cycle
+03:19:53.872 > 🔍 EC Ready: 66257ms/10000ms
+03:19:53.877 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:53.877 >    Target EC: 1600.00
+03:19:53.883 >    Current EC: 1689.80
+03:19:53.883 >    Kof EC: 0.25
+03:19:53.883 >    Time Cycle: 10s
+03:19:53.888 >    EC Enabled: YES
+03:19:53.888 > ⏰ EC START: Time Cycle
+03:19:53.888 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:53.894 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:53.900 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:53.900 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:53.905 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:53.910 > 🔍 DEBUG: PH Control Using Current Settings:
+03:19:53.918 >    Target PH: 7.00
+03:19:53.918 >    Current PH: 4.40
+03:19:53.918 >    Kof PH: 100.00
+03:19:53.922 >    PH Pump Type: ACID
+03:19:53.922 >    Time Cycle: 10s
+03:19:53.922 >    PH Enabled: YES
+03:19:53.928 > ⏰ PH START: Time Cycle
+03:19:53.928 > 📊 PH: 7.00→4.40 (ACID)
+03:19:53.928 > ✅ PH OK: 4.40 <= 7.00
+03:19:53.933 > 🔄 PH Cycle: Sending STOP command to Mega2560
+03:19:53.939 > 🧪 PH Acid STOP: PUMP_TIMING:PH_ACID,0
+03:19:53.939 > 🔄 PH Command: RELAY:10001000
+03:19:53.944 > ⏰ PH Command Sent - Waiting for Mega to complete pump timing
+03:19:53.949 >    - Next PH cycle will start after Mega sends 'PH_PUMP_STOPPED'
+03:19:53.955 > 🔌 Sent relay status command (10s interval): RELAY:10001000
+03:19:53.961 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=1 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=0 (CO2)
+03:19:53.972 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:54.010 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:54.011 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:54.016 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:54.021 >    - Time Cycle is independent of pump completion
+03:19:54.027 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:54.033 > ✅ Mega PH Pump completed: PH_PUMP_STOPPED:0,0,100.0,0
+03:19:54.038 > ⏰ PH Time Cycle Started - Pump completed, next cycle in 10 seconds
+03:19:54.044 >    - ESP32 will count 10 seconds before sending next PH command
+03:19:54.049 >    - Mega will handle pump timing when command received
+03:19:54.055 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:54.060 > ✅ Mega accepted relay command
+03:19:54.070 > ✅ Mega accepted relay command
+03:19:54.084 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:54.252 > ⏰ Received timestamp: 1758399595
+03:19:54.252 > ⏰ Received time only hour: 3
+03:19:54.728 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:54.729 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:54.735 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:54.741 > Internal fan enabled - Status: Command Sent
+03:19:54.746 > 🕐 Time Conversion Debug:
+03:19:54.746 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:54.752 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:54.752 > 🕐 Time Check: Current=199.9min, ON=60.0min, OFF=1020.0min
+03:19:54.757 > 💡 Light Control Enabled
+03:19:54.763 >    Light ON: 17.00h, OFF: 6.00h
+03:19:54.763 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:54.768 >    Current hour: 3, Current light: 10791 lux
+03:19:54.773 > 🕐 Light Time Check: Current=199.9min, ON=1020.0min, OFF=360.0min
+03:19:54.779 >    Time condition: 1
+03:19:54.779 >    💡 Light: HOLD - Within hysteresis band, keeping state (10791)
+03:19:54.785 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:54.790 >    CO2 ON when <= 1500 ppm
+03:19:54.796 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:54.802 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:54.807 >    Current CO2: 788 ppm
+03:19:54.807 >    Light State: ON, External fan: OFF
+03:19:54.813 >    🔍 CO2 Conditions Check:
+03:19:54.818 >       Light ON: ✅
+03:19:54.818 >       External Fan OFF: ✅
+03:19:54.818 >       CO2 Low (<= 1500): ✅
+03:19:54.824 >       Can Run CO2: ✅ YES
+03:19:54.824 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:54.829 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:54.834 >    Target EC: 1600.00
+03:19:54.841 >    Current EC: 1689.80
+03:19:54.841 >    Kof EC: 0.25
+03:19:54.841 >    Time Cycle: 10s
+03:19:54.841 >    EC Enabled: YES
+03:19:54.846 > ⏰ EC START: Time Cycle
+03:19:54.846 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:54.852 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:54.852 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:54.857 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:54.863 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:54.872 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:54.882 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:54.882 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:54.887 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:54.893 >    - Time Cycle is independent of pump completion
+03:19:54.898 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:55.483 > ⏰ Received timestamp: 1758399596
+03:19:55.484 > ⏰ Received time only hour: 3
+03:19:55.777 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:55.777 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:55.783 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:55.788 > Internal fan enabled - Status: Command Sent
+03:19:55.795 > 🕐 Time Conversion Debug:
+03:19:55.795 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:55.800 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:55.800 > 🕐 Time Check: Current=199.9min, ON=60.0min, OFF=1020.0min
+03:19:55.805 > 💡 Light Control Enabled
+03:19:55.811 >    Light ON: 17.00h, OFF: 6.00h
+03:19:55.811 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:55.816 >    Current hour: 3, Current light: 10791 lux
+03:19:55.821 > 🕐 Light Time Check: Current=199.9min, ON=1020.0min, OFF=360.0min
+03:19:55.828 >    Time condition: 1
+03:19:55.828 >    💡 Light: HOLD - Within hysteresis band, keeping state (10791)
+03:19:55.833 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:55.838 >    CO2 ON when <= 1500 ppm
+03:19:55.844 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:55.849 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:55.855 >    Current CO2: 788 ppm
+03:19:55.855 >    Light State: ON, External fan: OFF
+03:19:55.860 >    🔍 CO2 Conditions Check:
+03:19:55.866 >       Light ON: ✅
+03:19:55.866 >       External Fan OFF: ✅
+03:19:55.866 >       CO2 Low (<= 1500): ✅
+03:19:55.872 >       Can Run CO2: ✅ YES
+03:19:55.872 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:55.877 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:55.883 >    Target EC: 1600.00
+03:19:55.888 >    Current EC: 1689.80
+03:19:55.888 >    Kof EC: 0.25
+03:19:55.888 >    Time Cycle: 10s
+03:19:55.888 >    EC Enabled: YES
+03:19:55.893 > ⏰ EC START: Time Cycle
+03:19:55.893 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:55.900 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:55.900 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:55.905 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:55.910 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:55.959 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:55.959 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:55.965 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:55.970 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:55.976 >    - Time Cycle is independent of pump completion
+03:19:55.981 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:56.202 > ⏰ Received timestamp: 1758399597
+03:19:56.202 > ⏰ Received time only hour: 3
+03:19:56.545 > 📺 BeeNeXT: Optimized data sent - CO2:788.00, EC:1689.80, PH:4.40, Temp:26.6°C
+03:19:56.778 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:56.778 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:56.783 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:56.789 > Internal fan enabled - Status: Command Sent
+03:19:56.794 > 🕐 Time Conversion Debug:
+03:19:56.794 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:56.800 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:56.800 > 🕐 Time Check: Current=199.9min, ON=60.0min, OFF=1020.0min
+03:19:56.805 > 💡 Light Control Enabled
+03:19:56.811 >    Light ON: 17.00h, OFF: 6.00h
+03:19:56.811 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:56.817 >    Current hour: 3, Current light: 10797 lux
+03:19:56.823 > 🕐 Light Time Check: Current=199.9min, ON=1020.0min, OFF=360.0min
+03:19:56.828 >    Time condition: 1
+03:19:56.828 >    💡 Light: HOLD - Within hysteresis band, keeping state (10797)
+03:19:56.834 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:56.839 >    CO2 ON when <= 1500 ppm
+03:19:56.846 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:56.850 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:56.856 >    Current CO2: 788 ppm
+03:19:56.856 >    Light State: ON, External fan: OFF
+03:19:56.862 >    🔍 CO2 Conditions Check:
+03:19:56.867 >       Light ON: ✅
+03:19:56.867 >       External Fan OFF: ✅
+03:19:56.867 >       CO2 Low (<= 1500): ✅
+03:19:56.872 >       Can Run CO2: ✅ YES
+03:19:56.872 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:56.878 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:56.883 >    Target EC: 1600.00
+03:19:56.889 >    Current EC: 1689.80
+03:19:56.889 >    Kof EC: 0.25
+03:19:56.889 >    Time Cycle: 10s
+03:19:56.889 >    EC Enabled: YES
+03:19:56.895 > ⏰ EC START: Time Cycle
+03:19:56.895 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:56.900 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:56.900 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:56.906 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:56.912 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:56.922 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:56.939 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:56.939 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:56.945 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:56.950 >    - Time Cycle is independent of pump completion
+03:19:56.956 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:57.329 > ⏰ Received timestamp: 1758399598
+03:19:57.329 > ⏰ Received time only hour: 3
+03:19:57.779 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:57.779 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:57.785 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:57.790 > Internal fan enabled - Status: Command Sent
+03:19:57.796 > 🕐 Time Conversion Debug:
+03:19:57.796 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:57.801 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:57.801 > 🕐 Time Check: Current=200.0min, ON=60.0min, OFF=1020.0min
+03:19:57.807 > 💡 Light Control Enabled
+03:19:57.813 >    Light ON: 17.00h, OFF: 6.00h
+03:19:57.813 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:57.818 >    Current hour: 3, Current light: 10797 lux
+03:19:57.824 > 🕐 Light Time Check: Current=200.0min, ON=1020.0min, OFF=360.0min
+03:19:57.829 >    Time condition: 1
+03:19:57.829 >    💡 Light: HOLD - Within hysteresis band, keeping state (10797)
+03:19:57.835 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:57.840 >    CO2 ON when <= 1500 ppm
+03:19:57.846 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:57.851 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:57.857 >    Current CO2: 788 ppm
+03:19:57.857 >    Light State: ON, External fan: OFF
+03:19:57.862 >    🔍 CO2 Conditions Check:
+03:19:57.868 >       Light ON: ✅
+03:19:57.868 >       External Fan OFF: ✅
+03:19:57.868 >       CO2 Low (<= 1500): ✅
+03:19:57.874 >       Can Run CO2: ✅ YES
+03:19:57.874 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:57.879 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:57.885 >    Target EC: 1600.00
+03:19:57.890 >    Current EC: 1689.80
+03:19:57.890 >    Kof EC: 0.25
+03:19:57.890 >    Time Cycle: 10s
+03:19:57.890 >    EC Enabled: YES
+03:19:57.896 > ⏰ EC START: Time Cycle
+03:19:57.896 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:57.901 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:57.901 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:57.906 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:57.912 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:57.917 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:57.945 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:57.945 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:57.951 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:57.956 >    - Time Cycle is independent of pump completion
+03:19:57.962 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:57.968 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:58.549 > ⏰ Received timestamp: 1758399599
+03:19:58.549 > ⏰ Received time only hour: 3
+03:19:58.844 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:58.844 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:58.850 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:58.856 > Internal fan enabled - Status: Command Sent
+03:19:58.861 > 🕐 Time Conversion Debug:
+03:19:58.861 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:58.866 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:58.866 > 🕐 Time Check: Current=200.0min, ON=60.0min, OFF=1020.0min
+03:19:58.871 > 🌀 Internal Fan switching to OFF period for 5 seconds
+03:19:58.877 > 💡 Light Control Enabled
+03:19:58.883 >    Light ON: 17.00h, OFF: 6.00h
+03:19:58.883 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:58.889 >    Current hour: 3, Current light: 10797 lux
+03:19:58.894 > 🕐 Light Time Check: Current=200.0min, ON=1020.0min, OFF=360.0min
+03:19:58.899 >    Time condition: 1
+03:19:58.899 >    💡 Light: HOLD - Within hysteresis band, keeping state (10797)
+03:19:58.905 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:58.911 >    CO2 ON when <= 1500 ppm
+03:19:58.916 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:58.922 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:58.927 >    Current CO2: 788 ppm
+03:19:58.927 >    Light State: ON, External fan: OFF
+03:19:58.934 >    🔍 CO2 Conditions Check:
+03:19:58.934 >       Light ON: ✅
+03:19:58.939 >       External Fan OFF: ✅
+03:19:58.939 >       CO2 Low (<= 1500): ✅
+03:19:58.944 >       Can Run CO2: ✅ YES
+03:19:58.944 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:58.950 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:58.955 >    Target EC: 1600.00
+03:19:58.955 >    Current EC: 1689.80
+03:19:58.961 >    Kof EC: 0.25
+03:19:58.961 >    Time Cycle: 10s
+03:19:58.961 >    EC Enabled: YES
+03:19:58.967 > ⏰ EC START: Time Cycle
+03:19:58.967 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:58.972 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:58.972 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:58.977 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:58.983 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:19:58.988 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:19:59.009 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:19:59.009 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:19:59.015 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:19:59.021 >    - Time Cycle is independent of pump completion
+03:19:59.026 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:19:59.257 > ⏰ Received timestamp: 1758399600
+03:19:59.257 > ⏰ Received time only hour: 3
+03:19:59.851 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:19:59.852 > 🔍 DEBUG: fanTimingSentTime = 0
+03:19:59.857 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:19:59.863 > Internal fan enabled - Status: Command Sent
+03:19:59.868 > 🕐 Time Conversion Debug:
+03:19:59.868 >    ON: 1.00 → 1h 0m → 60.0 min
+03:19:59.874 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:19:59.874 > 🕐 Time Check: Current=200.0min, ON=60.0min, OFF=1020.0min
+03:19:59.880 > 🌀 Internal Fan OFF (K5) - OFF period (1s / 5s)
+03:19:59.885 > 💡 Light Control Enabled
+03:19:59.890 >    Light ON: 17.00h, OFF: 6.00h
+03:19:59.890 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:19:59.896 >    Current hour: 3, Current light: 10791 lux
+03:19:59.902 > 🕐 Light Time Check: Current=200.0min, ON=1020.0min, OFF=360.0min
+03:19:59.908 >    Time condition: 1
+03:19:59.908 >    💡 Light: HOLD - Within hysteresis band, keeping state (10791)
+03:19:59.913 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:19:59.919 >    CO2 ON when <= 1500 ppm
+03:19:59.919 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:19:59.929 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:19:59.935 >    Current CO2: 788 ppm
+03:19:59.935 >    Light State: ON, External fan: OFF
+03:19:59.941 >    🔍 CO2 Conditions Check:
+03:19:59.941 >       Light ON: ✅
+03:19:59.946 >       External Fan OFF: ✅
+03:19:59.946 >       CO2 Low (<= 1500): ✅
+03:19:59.951 >       Can Run CO2: ✅ YES
+03:19:59.951 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:19:59.957 > 🔍 DEBUG: EC Control Using Current Settings:
+03:19:59.963 >    Target EC: 1600.00
+03:19:59.963 >    Current EC: 1689.80
+03:19:59.968 >    Kof EC: 0.25
+03:19:59.968 >    Time Cycle: 10s
+03:19:59.968 >    EC Enabled: YES
+03:19:59.974 > ⏰ EC START: Time Cycle
+03:19:59.974 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:19:59.980 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:19:59.980 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:19:59.985 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:19:59.990 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:20:00.008 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:20:00.008 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:20:00.013 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:20:00.019 >    - Time Cycle is independent of pump completion
+03:20:00.024 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:20:00.030 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:20:00.396 > ⏰ Received timestamp: 1758399601
+03:20:00.396 > ⏰ Received time only hour: 3
+03:20:00.852 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:20:00.853 > 🔍 DEBUG: fanTimingSentTime = 0
+03:20:00.858 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:20:00.864 > Internal fan enabled - Status: Command Sent
+03:20:00.870 > 🕐 Time Conversion Debug:
+03:20:00.870 >    ON: 1.00 → 1h 0m → 60.0 min
+03:20:00.875 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:20:00.875 > 🕐 Time Check: Current=200.0min, ON=60.0min, OFF=1020.0min
+03:20:00.881 > 💡 Light Control Enabled
+03:20:00.886 >    Light ON: 17.00h, OFF: 6.00h
+03:20:00.886 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:20:00.892 >    Current hour: 3, Current light: 10791 lux
+03:20:00.897 > 🕐 Light Time Check: Current=200.0min, ON=1020.0min, OFF=360.0min
+03:20:00.903 >    Time condition: 1
+03:20:00.903 >    💡 Light: HOLD - Within hysteresis band, keeping state (10791)
+03:20:00.909 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:20:00.914 >    CO2 ON when <= 1500 ppm
+03:20:00.920 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:20:00.925 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:20:00.931 >    Current CO2: 788 ppm
+03:20:00.931 >    Light State: ON, External fan: OFF
+03:20:00.936 >    🔍 CO2 Conditions Check:
+03:20:00.942 >       Light ON: ✅
+03:20:00.942 >       External Fan OFF: ✅
+03:20:00.942 >       CO2 Low (<= 1500): ✅
+03:20:00.948 >       Can Run CO2: ✅ YES
+03:20:00.948 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:20:00.953 > 🔍 DEBUG: EC Control Using Current Settings:
+03:20:00.958 >    Target EC: 1600.00
+03:20:00.964 >    Current EC: 1689.80
+03:20:00.964 >    Kof EC: 0.25
+03:20:00.964 >    Time Cycle: 10s
+03:20:00.964 >    EC Enabled: YES
+03:20:00.970 > ⏰ EC START: Time Cycle
+03:20:00.970 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:20:00.976 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:20:00.976 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:20:00.981 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:20:00.986 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:20:01.006 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:20:01.006 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:20:01.013 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:20:01.018 >    - Time Cycle is independent of pump completion
+03:20:01.023 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:20:01.029 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:20:01.306 > ⏰ Received timestamp: 1758399602
+03:20:01.306 > ⏰ Received time only hour: 3
+03:20:01.553 > 📺 BeeNeXT: Optimized data sent - CO2:788.00, EC:1689.80, PH:4.40, Temp:26.5°C
+03:20:01.916 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:20:01.917 > 🔍 DEBUG: fanTimingSentTime = 0
+03:20:01.922 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:20:01.928 > Internal fan enabled - Status: Command Sent
+03:20:01.933 > 🕐 Time Conversion Debug:
+03:20:01.933 >    ON: 1.00 → 1h 0m → 60.0 min
+03:20:01.938 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:20:01.938 > 🕐 Time Check: Current=200.0min, ON=60.0min, OFF=1020.0min
+03:20:01.944 > 💡 Light Control Enabled
+03:20:01.949 >    Light ON: 17.00h, OFF: 6.00h
+03:20:01.949 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:20:01.955 >    Current hour: 3, Current light: 10791 lux
+03:20:01.960 > 🕐 Light Time Check: Current=200.0min, ON=1020.0min, OFF=360.0min
+03:20:01.966 >    Time condition: 1
+03:20:01.966 >    💡 Light: HOLD - Within hysteresis band, keeping state (10791)
+03:20:01.971 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:20:01.978 >    CO2 ON when <= 1500 ppm
+03:20:01.983 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:20:01.989 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:20:01.994 >    Current CO2: 788 ppm
+03:20:01.994 >    Light State: ON, External fan: OFF
+03:20:02.000 >    🔍 CO2 Conditions Check:
+03:20:02.005 >       Light ON: ✅
+03:20:02.005 >       External Fan OFF: ✅
+03:20:02.005 >       CO2 Low (<= 1500): ✅
+03:20:02.011 >       Can Run CO2: ✅ YES
+03:20:02.011 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:20:02.016 > 🔍 DEBUG: EC Control Using Current Settings:
+03:20:02.022 >    Target EC: 1600.00
+03:20:02.027 >    Current EC: 1689.80
+03:20:02.027 >    Kof EC: 0.25
+03:20:02.027 >    Time Cycle: 10s
+03:20:02.027 >    EC Enabled: YES
+03:20:02.033 > ⏰ EC START: Time Cycle
+03:20:02.033 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:20:02.039 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:20:02.039 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:20:02.044 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:20:02.049 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:20:02.096 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:20:02.096 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:20:02.102 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:20:02.107 >    - Time Cycle is independent of pump completion
+03:20:02.112 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:20:02.122 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:20:02.170 > 🔍 Unknown message from Mega: 'FAN_CYCLE_STATE:OFF,10000,100.00'
+03:20:02.343 > ⏰ Received timestamp: 1758399603
+03:20:02.343 > ⏰ Received time only hour: 3
+03:20:02.916 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:20:02.917 > 🔍 DEBUG: fanTimingSentTime = 0
+03:20:02.922 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:20:02.928 > Internal fan enabled - Status: Command Sent
+03:20:02.933 > 🕐 Time Conversion Debug:
+03:20:02.933 >    ON: 1.00 → 1h 0m → 60.0 min
+03:20:02.939 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:20:02.939 > 🕐 Time Check: Current=200.1min, ON=60.0min, OFF=1020.0min
+03:20:02.944 > 💡 Light Control Enabled
+03:20:02.951 >    Light ON: 17.00h, OFF: 6.00h
+03:20:02.951 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:20:02.956 >    Current hour: 3, Current light: 10794 lux
+03:20:02.961 > 🕐 Light Time Check: Current=200.1min, ON=1020.0min, OFF=360.0min
+03:20:02.967 >    Time condition: 1
+03:20:02.967 >    💡 Light: HOLD - Within hysteresis band, keeping state (10794)
+03:20:02.972 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:20:02.978 >    CO2 ON when <= 1500 ppm
+03:20:02.984 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:20:02.989 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:20:02.994 >    Current CO2: 788 ppm
+03:20:02.994 >    Light State: ON, External fan: OFF
+03:20:03.000 >    🔍 CO2 Conditions Check:
+03:20:03.005 >       Light ON: ✅
+03:20:03.005 >       External Fan OFF: ✅
+03:20:03.005 >       CO2 Low (<= 1500): ✅
+03:20:03.011 >       Can Run CO2: ✅ YES
+03:20:03.011 > 🌱 CO2 Interval completed (10s) - Starting new cycle
+03:20:03.017 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:20:03.023 > 🔍 DEBUG: EC Control Using Current Settings:
+03:20:03.028 >    Target EC: 1600.00
+03:20:03.028 >    Current EC: 1689.80
+03:20:03.034 >    Kof EC: 0.25
+03:20:03.034 >    Time Cycle: 10s
+03:20:03.034 >    EC Enabled: YES
+03:20:03.039 > ⏰ EC START: Time Cycle
+03:20:03.039 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:20:03.044 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:20:03.044 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:20:03.050 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:20:03.056 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:20:03.073 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:20:03.073 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:20:03.079 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:20:03.084 >    - Time Cycle is independent of pump completion
+03:20:03.090 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:20:03.099 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+03:20:03.464 > ⏰ Received timestamp: 1758399604
+03:20:03.465 > ⏰ Received time only hour: 3
+03:20:03.918 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+03:20:03.918 > 🔍 DEBUG: fanTimingSentTime = 0
+03:20:03.924 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+03:20:03.929 > Internal fan enabled - Status: Command Sent
+03:20:03.935 > 🕐 Time Conversion Debug:
+03:20:03.935 >    ON: 1.00 → 1h 0m → 60.0 min
+03:20:03.940 >    OFF: 17.00 → 17h 0m → 1020.0 min
+03:20:03.940 > 🕐 Time Check: Current=200.1min, ON=60.0min, OFF=1020.0min
+03:20:03.946 > 🌀 Internal Fan Cycle Debug:
+03:20:03.951 >    - Delay ON: 10s (10000ms)
+03:20:03.951 >    - Delay OFF: 5s (5000ms)
+03:20:03.957 >    - Current Time: 76354ms
+03:20:03.957 >    - Cycle Active: YES
+03:20:03.962 >    - Fan State: OFF
+03:20:03.962 >    - Period: OFF
+03:20:03.962 > 🌀 Internal Fan switching to ON period for 10 seconds
+03:20:03.967 > 💡 Light Control Enabled
+03:20:03.973 >    Light ON: 17.00h, OFF: 6.00h
+03:20:03.973 >    Light ON when < 10000 lux, OFF when > 15000 lux
+03:20:03.979 >    Current hour: 3, Current light: 10791 lux
+03:20:03.985 > 🕐 Light Time Check: Current=200.1min, ON=1020.0min, OFF=360.0min
+03:20:03.991 >    Time condition: 1
+03:20:03.991 >    💡 Light: HOLD - Within hysteresis band, keeping state (10791)
+03:20:03.996 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+03:20:04.001 >    CO2 ON when <= 1500 ppm
+03:20:04.001 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+03:20:04.012 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+03:20:04.018 >    Current CO2: 788 ppm
+03:20:04.018 >    Light State: ON, External fan: OFF
+03:20:04.024 >    🔍 CO2 Conditions Check:
+03:20:04.024 >       Light ON: ✅
+03:20:04.029 >       External Fan OFF: ✅
+03:20:04.029 >       CO2 Low (<= 1500): ✅
+03:20:04.035 >       Can Run CO2: ✅ YES
+03:20:04.035 > 🌱 CO2 Cycle Debug:
+03:20:04.035 >    - Interval: 10s (10000ms)
+03:20:04.040 >    - Duration: 20s (20000ms)
+03:20:04.040 >    - Current Time: 76437ms
+03:20:04.045 >    - Cycle Active: YES
+03:20:04.045 >    - Waiting for Next: NO
+03:20:04.051 >    - CO2 State: OFF
+03:20:04.051 > 🌱 CO2 ON (K8) - Cycle running (1s / 20s)
+03:20:04.056 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+03:20:04.062 > ⏰ TIME CYCLE: Normal PH time cycle completed - starting new PH cycle
+03:20:04.067 > 🔍 EC Ready: 76458ms/10000ms
+03:20:04.067 > 🔍 DEBUG: EC Control Using Current Settings:
+03:20:04.072 >    Target EC: 1600.00
+03:20:04.072 >    Current EC: 1689.80
+03:20:04.078 >    Kof EC: 0.25
+03:20:04.078 >    Time Cycle: 10s
+03:20:04.078 >    EC Enabled: YES
+03:20:04.085 > ⏰ EC START: Time Cycle
+03:20:04.085 > 📊 EC: 1600.00→1689.80 (err=-89.80)
+03:20:04.089 > ⚠️ EC Too High: 1689.80 > 1600.00
+03:20:04.089 > 🔄 EC Cycle: Sending STOP command to Mega2560
+03:20:04.096 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+03:20:04.101 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+03:20:04.107 > 🔍 DEBUG: PH Control Using Current Settings:
+03:20:04.107 >    Target PH: 7.00
+03:20:04.112 >    Current PH: 4.40
+03:20:04.112 >    Kof PH: 100.00
+03:20:04.112 >    PH Pump Type: ACID
+03:20:04.117 >    Time Cycle: 10s
+03:20:04.117 >    PH Enabled: YES
+03:20:04.117 > ⏰ PH START: Time Cycle
+03:20:04.124 > 📊 PH: 7.00→4.40 (ACID)
+03:20:04.124 > ✅ PH OK: 4.40 <= 7.00
+03:20:04.129 > 🔄 PH Cycle: Sending STOP command to Mega2560
+03:20:04.129 > 🧪 PH Acid STOP: PUMP_TIMING:PH_ACID,0
+03:20:04.134 > 🔄 PH Command: RELAY:10000001
+03:20:04.140 > ⏰ PH Command Sent - Waiting for Mega to complete pump timing
+03:20:04.146 >    - Next PH cycle will start after Mega sends 'PH_PUMP_STOPPED'
+03:20:04.151 > 🔌 Sent relay status command (10s interval): RELAY:10000001
+03:20:04.157 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=1 (CO2)
+03:20:04.166 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+03:20:04.166 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+03:20:04.171 >    - Next EC cycle will start in 10 seconds from last cycle start
+03:20:04.177 >    - Time Cycle is independent of pump completion
+03:20:04.183 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:20:04.188 > ✅ Mega PH Pump completed: PH_PUMP_STOPPED:0,0,100.0,0
+03:20:04.194 > ⏰ PH Time Cycle Started - Pump completed, next cycle in 10 seconds
+03:20:04.199 >    - ESP32 will count 10 seconds before sending next PH command
+03:20:04.205 >    - Mega will handle pump timing when command received
+03:20:04.210 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+03:20:04.216 > ✅ Mega accepted relay command
+03:20:04.236 > ✅ Mega accepted relay command
+03:20:04.258 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'

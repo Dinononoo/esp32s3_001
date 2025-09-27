@@ -1,0 +1,1442 @@
+21:13:59.780 > ESP-ROM:esp32s3-20210327
+21:13:59.789 > Build:Mar 27 2021
+21:13:59.789 > rst:0x1 (POWERON),boot:0x29 (SPI_FAST_FLASH_BOOT)
+21:13:59.795 > SPIWP:0xee
+21:13:59.795 > mode:DIO, clock div:1
+21:13:59.795 > load:0x3fce3808,len:0x44c
+21:13:59.801 > load:0x403c9700,len:0xbe4
+21:13:59.801 > load:0x403cc700,len:0x2a68
+21:13:59.801 > entry 0x403c98d4
+21:14:01.067 > 
+21:14:01.067 > 
+21:14:01.067 > =================================
+21:14:01.067 > ESP32-S3-DevKitC-1 Hydroponics System
+21:14:01.073 > with BeeNeXT Display Integration
+21:14:01.073 > =================================
+21:14:01.076 > [LCD] inited.
+21:14:01.201 > [WiFi] connected.IP : 10.1.72.75
+21:14:01.300 > [MQTT] connecting... (1)
+21:14:01.776 > [MQTT] connected
+21:14:01.776 > [MQTT] subscribe...
+21:14:01.776 > .
+21:14:01.776 > ✅ WiFi Connected!
+21:14:01.776 > IP Address: 10.1.72.75
+21:14:07.780 > Connecting to MQTT...
+21:14:08.222 > ✅ Connected to MQTT!
+21:14:08.223 > 📡 Subscribed to control topic: cabinets/cab_tok_001/control
+21:14:08.228 > 📡 Subscribed to: timesync2
+21:14:08.228 > 📺 Subscribed to BeeNeXT data topic: cabinets/cab_tok_001/data
+21:14:08.233 > 📺 BeeNeXT: Ready to send data after MQTT connection
+21:14:08.238 > 
+21:14:08.238 > 🚀 System Ready - Monitoring MQTT Control Commands
+21:14:08.250 > 🔍 DEBUG: Data received from Mega2560
+21:14:08.250 >    CO2: 669
+21:14:08.250 >    Air Temp: 24.90
+21:14:08.256 >    Air Humidity: 45.60
+21:14:08.256 >    Light: 10832
+21:14:08.256 >    EC: 1659.50
+21:14:08.262 >    PH: 4.20
+21:14:08.262 >    Water Temp: 23.70
+21:14:08.262 >    Water Level: 0
+21:14:08.262 >    Voltage: 0.00
+21:14:08.267 >    Current: 0.00
+21:14:08.267 >    Power: 0.00
+21:14:08.267 >    Flow1: 0.00
+21:14:08.267 >    Flow2: 0.00
+21:14:08.273 >    Flow3: 0.00
+21:14:08.273 > 🔄 === POWER RECOVERY SYSTEM ===
+21:14:08.279 > 📊 Sensor data received - executing Power Recovery...
+21:14:08.279 > 🔍 DEBUG: Power Recovery - Loading settings from NVS...
+21:14:08.283 > 📂 Loading control settings from NVS...
+21:14:08.289 > 🧹 NVS cleanup completed
+21:14:08.307 > 📂 NVS Loaded Values:
+21:14:08.307 >    EC/PH Enabled: 1
+21:14:08.307 >    Time Cycle: 180s
+21:14:08.312 >    Target EC: 1600.00
+21:14:08.312 >    Target PH: 7.00
+21:14:08.312 >    Kof EC: 0.25
+21:14:08.312 >    Kof PH: 100.00
+21:14:08.318 >    PH Pump Type: ACID
+21:14:08.318 >    Last EC/PH Cycle: 0
+21:14:08.324 > 🔍 DEBUG: All Loaded Control Settings:
+21:14:08.324 >    Internal Fan: ON
+21:14:08.329 >    External Fan: OFF
+21:14:08.329 >    Light: ON
+21:14:08.329 >    CO2: ON
+21:14:08.329 >    Cooling: OFF
+21:14:08.334 >    Circulation: OFF
+21:14:08.334 >    Water Level Check: OFF
+21:14:08.334 > [  8547][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: cooling_off_temp NOT_FOUND
+21:14:08.346 > ✅ Control settings loaded from NVS successfully
+21:14:08.351 >    Last saved: 623169 ms ago
+21:14:08.351 > 
+21:14:08.351 > 🔄 === POWER RECOVERY - ENABLING ALL PREVIOUSLY ACTIVE CONTROLS ===
+21:14:08.356 > ✅ Internal Fan: ENABLED (ON: 8.00h, OFF: 17.00h)
+21:14:08.362 > ✅ Light: ENABLED (ON: 17.00h, OFF: 6.00h)
+21:14:08.368 > ✅ CO2: ENABLED (ON: 17.00h, OFF: 6.00h)
+21:14:08.368 > ✅ EC/PH: ENABLED (Target EC: 1600.00, Target PH: 7.00)
+21:14:08.373 > 🚀 All recovered controls will work immediately in executeControlLogic()
+21:14:08.385 > ===============================================
+21:14:08.385 > 
+21:14:08.385 > ⚡ IMMEDIATE EXECUTION: Sending commands to Mega immediately after recovery...
+21:14:08.396 > 🔄 Power Recovery: fanTimingSent reset to false
+21:14:08.396 > 🔍 DEBUG: fanTimingSent = false
+21:14:08.401 > 🔍 DEBUG: fanTimingSentTime = 0
+21:14:08.407 > 📊 Internal Fan Settings Loaded:
+21:14:08.407 >    Enabled: YES
+21:14:08.407 >    Time: 8.00h - 17.00h
+21:14:08.412 >    Delays: ON=30s, OFF=90s
+21:14:08.412 > 🌀 Internal Fan: Power Recovery - Fan is enabled
+21:14:08.418 >    ⏱️ Settings: ON=30s, OFF=90s
+21:14:08.423 >    ⏰ Time: 8.00h - 17.00h
+21:14:08.423 > ⏳ Waiting for Mega2560 to be ready...
+21:14:11.421 > 🌀 Internal Fan: Ultra-Precise Timing sent to Mega2560 (Attempt 1/3)
+21:14:11.425 >    Command: FAN_TIMING:K5,30,90
+21:14:12.977 > ✅ Internal Fan: Mega confirmed command received successfully!
+21:14:12.983 > ✅ Internal Fan: Command sent successfully to Mega
+21:14:12.983 >    🎯 Internal Fan should start cycling automatically
+21:14:12.988 > 🧪 EC/PH: Executing immediately after recovery...
+21:14:12.994 > 🧪 EC Pump STOP: Ultra-Precise Timing sent to Mega2560
+21:14:12.999 >    Command: PUMP_TIMING:EC,0
+21:14:12.999 > 🧪 PH Acid STOP: Ultra-Precise Timing sent to Mega2560
+21:14:13.005 >    Command: PUMP_TIMING:PH_ACID,0
+21:14:13.011 > ✅ All recovered commands sent to Mega immediately!
+21:14:13.016 > 🔍 DEBUG: Power Recovery - Settings loaded successfully!
+21:14:13.021 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+21:14:13.028 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+21:14:13.028 >    - Next EC cycle will start in 180 seconds from last cycle start
+21:14:13.039 >    - Time Cycle is independent of pump completion
+21:14:13.039 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+21:14:13.044 > ✅ Mega PH Pump completed: PH_PUMP_STOPPED:0,0,100.0,0
+21:14:13.050 > ⏰ PH Time Cycle Started - Pump completed, next cycle in 180 seconds
+21:14:13.055 >    - ESP32 will count 180 seconds before sending next PH command
+21:14:13.061 >    - Mega will handle pump timing when command received
+21:14:13.067 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+21:14:13.072 > ⏰ Received timestamp: 1758377653
+21:14:13.078 > ⏰ Received time only hour: 21
+21:14:13.084 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:13.084 >    CO2: 669.00 vs 669.00
+21:14:13.088 >    Light: 10832 vs 10832
+21:14:13.088 >    EC: 1659.50 vs 1659.50
+21:14:13.094 >    Voltage: 0.00 vs 0.00
+21:14:13.094 >    Flow1: 0.00 vs 0.00
+21:14:13.103 > 📺 BeeNeXT: Optimized data sent - CO2:669.00, EC:1659.50, PH:4.20, Temp:24.9°C
+21:14:13.114 > ⏰ Received timestamp: 1758377654
+21:14:13.114 > ⏰ Received time only hour: 21
+21:14:13.119 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:14:13.119 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:13.125 >    CO2: 669.00 vs 669.00
+21:14:13.130 >    Light: 10832 vs 10832
+21:14:13.130 >    EC: 1659.50 vs 1659.50
+21:14:13.130 >    Voltage: 0.00 vs 0.00
+21:14:13.135 >    Flow1: 0.00 vs 0.00
+21:14:13.171 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:13.172 >    CO2: 669.00 vs 669.00
+21:14:13.177 >    Light: 10832 vs 10832
+21:14:13.177 >    EC: 1659.50 vs 1659.50
+21:14:13.182 >    Voltage: 0.00 vs 0.00
+21:14:13.182 >    Flow1: 0.00 vs 0.00
+21:14:13.222 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:13.223 >    CO2: 669.00 vs 669.00
+21:14:13.228 >    Light: 10832 vs 10832
+21:14:13.228 >    EC: 1659.50 vs 1659.50
+21:14:13.234 >    Voltage: 0.00 vs 0.00
+21:14:13.234 >    Flow1: 0.00 vs 0.00
+21:14:13.273 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:13.273 >    CO2: 669.00 vs 669.00
+21:14:13.279 >    Light: 10832 vs 10832
+21:14:13.279 >    EC: 1659.50 vs 1659.50
+21:14:13.284 >    Voltage: 0.00 vs 0.00
+21:14:13.284 >    Flow1: 0.00 vs 0.00
+21:14:13.325 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:13.325 >    CO2: 669.00 vs 669.00
+21:14:13.330 >    Light: 10832 vs 10832
+21:14:13.330 >    EC: 1659.50 vs 1659.50
+21:14:13.335 >    Voltage: 0.00 vs 0.00
+21:14:13.335 >    Flow1: 0.00 vs 0.00
+21:14:13.376 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:13.376 >    CO2: 669.00 vs 669.00
+21:14:13.381 >    Light: 10832 vs 10832
+21:14:13.381 >    EC: 1659.50 vs 1659.50
+21:14:13.386 >    Voltage: 0.00 vs 0.00
+21:14:13.386 >    Flow1: 0.00 vs 0.00
+21:14:13.426 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:13.426 >    CO2: 669.00 vs 669.00
+21:14:13.432 >    Light: 10832 vs 10832
+21:14:13.432 >    EC: 1659.50 vs 1659.50
+21:14:13.437 >    Voltage: 0.00 vs 0.00
+21:14:13.437 >    Flow1: 0.00 vs 0.00
+21:14:13.477 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:13.477 >    CO2: 669.00 vs 669.00
+21:14:13.484 >    Light: 10832 vs 10832
+21:14:13.484 >    EC: 1659.50 vs 1659.50
+21:14:13.488 >    Voltage: 0.00 vs 0.00
+21:14:13.488 >    Flow1: 0.00 vs 0.00
+21:14:13.528 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:13.529 >    CO2: 669.00 vs 669.00
+21:14:13.534 >    Light: 10832 vs 10832
+21:14:13.534 >    EC: 1659.50 vs 1659.50
+21:14:13.539 >    Voltage: 0.00 vs 0.00
+21:14:13.539 >    Flow1: 0.00 vs 0.00
+21:14:13.589 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:13.590 >    CO2: 669.00 vs 669.00
+21:14:13.596 >    Light: 10832 vs 10832
+21:14:13.596 >    EC: 1659.50 vs 1659.50
+21:14:13.600 >    Voltage: 0.00 vs 0.00
+21:14:13.600 >    Flow1: 0.00 vs 0.00
+21:14:13.638 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:13.638 >    CO2: 669.00 vs 669.00
+21:14:13.644 >    Light: 10832 vs 10832
+21:14:13.644 >    EC: 1659.50 vs 1659.50
+21:14:13.649 >    Voltage: 0.00 vs 0.00
+21:14:13.649 >    Flow1: 0.00 vs 0.00
+21:14:13.689 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:13.689 >    CO2: 669.00 vs 669.00
+21:14:13.694 >    Light: 10832 vs 10832
+21:14:13.694 >    EC: 1659.50 vs 1659.50
+21:14:13.700 >    Voltage: 0.00 vs 0.00
+21:14:13.700 >    Flow1: 0.00 vs 0.00
+21:14:13.739 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:13.739 >    CO2: 669.00 vs 669.00
+21:14:13.745 >    Light: 10832 vs 10832
+21:14:13.745 >    EC: 1659.50 vs 1659.50
+21:14:13.750 >    Voltage: 0.00 vs 0.00
+21:14:13.750 >    Flow1: 0.00 vs 0.00
+21:14:13.792 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:13.792 >    CO2: 669.00 vs 669.00
+21:14:13.797 >    Light: 10832 vs 10832
+21:14:13.797 >    EC: 1659.50 vs 1659.50
+21:14:13.802 >    Voltage: 0.00 vs 0.00
+21:14:13.802 >    Flow1: 0.00 vs 0.00
+21:14:13.846 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:13.846 >    CO2: 669.00 vs 669.00
+21:14:13.852 >    Light: 10832 vs 10832
+21:14:13.852 >    EC: 1659.50 vs 1659.50
+21:14:13.857 >    Voltage: 0.00 vs 0.00
+21:14:13.857 >    Flow1: 0.00 vs 0.00
+21:14:13.960 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:13.960 >    CO2: 669.00 vs 669.00
+21:14:13.966 >    Light: 10832 vs 10832
+21:14:13.966 >    EC: 1659.50 vs 1659.50
+21:14:13.970 >    Voltage: 0.00 vs 0.00
+21:14:13.970 >    Flow1: 0.00 vs 0.00
+21:14:13.976 > ⏰ Received timestamp: 1758377655
+21:14:13.976 > ⏰ Received time only hour: 21
+21:14:14.002 > 🔍 DEBUG: Data received from Mega2560
+21:14:14.002 >    CO2: 669
+21:14:14.002 >    Air Temp: 24.90
+21:14:14.007 >    Air Humidity: 45.60
+21:14:14.007 >    Light: 10827
+21:14:14.007 >    EC: 1656.30
+21:14:14.013 >    PH: 4.20
+21:14:14.013 >    Water Temp: 23.60
+21:14:14.013 >    Water Level: 0
+21:14:14.013 >    Voltage: 0.00
+21:14:14.019 >    Current: 0.00
+21:14:14.019 >    Power: 0.00
+21:14:14.019 >    Flow1: 0.00
+21:14:14.019 >    Flow2: 0.00
+21:14:14.024 >    Flow3: 0.00
+21:14:14.024 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:14.029 >    CO2: 669.00 vs 669.00
+21:14:14.029 >    Light: 10827 vs 10827
+21:14:14.035 >    EC: 1656.30 vs 1656.30
+21:14:14.035 >    Voltage: 0.00 vs 0.00
+21:14:14.035 >    Flow1: 0.00 vs 0.00
+21:14:14.040 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = false
+21:14:14.046 > 🔍 DEBUG: fanTimingSentTime = 0
+21:14:14.046 > 🌀 Internal Fan: Ultra-Precise Timing sent to Mega2560 (Power Recovery)
+21:14:14.052 >    Command: FAN_TIMING:K5,30,90
+21:14:14.057 >    ⏱️ Delay ON: 30s, Delay OFF: 90s
+21:14:14.063 > Internal fan enabled - Status: Command Sent
+21:14:14.063 > 🕐 Time Conversion Debug:
+21:14:14.068 >    ON: 8.00 → 8h 0m → 480.0 min
+21:14:14.068 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:14:14.074 > 🕐 Time Check: Current=1274.2min, ON=480.0min, OFF=1020.0min
+21:14:14.079 > 💡 Light Control Enabled
+21:14:14.079 >    Light ON: 17.00h, OFF: 6.00h
+21:14:14.085 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:14:14.091 >    Current hour: 21, Current light: 10827 lux
+21:14:14.091 > 🕐 Light Time Check: Current=1274.2min, ON=1020.0min, OFF=360.0min
+21:14:14.102 >    Time condition: 1
+21:14:14.102 >    💡 Light: HOLD - Within hysteresis band, keeping state (10827)
+21:14:14.107 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:14:14.113 >    CO2 ON when <= 1500 ppm
+21:14:14.113 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:14:14.118 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:14:14.129 >    Current CO2: 669 ppm
+21:14:14.129 >    Light State: ON, External fan: OFF
+21:14:14.135 >    🔍 CO2 Conditions Check:
+21:14:14.135 >       Light ON: ✅
+21:14:14.135 >       External Fan OFF: ✅
+21:14:14.140 >       CO2 Low (<= 1500): ✅
+21:14:14.140 >       Can Run CO2: ✅ YES
+21:14:14.146 > 🔄 RESET: CO2 cycle state reset for new command
+21:14:14.151 > 🌱 CO2 Cycle Debug:
+21:14:14.151 >    - Interval: 10s (10000ms)
+21:14:14.151 >    - Duration: 20s (20000ms)
+21:14:14.157 >    - Current Time: 14366ms
+21:14:14.157 >    - Cycle Active: NO
+21:14:14.164 >    - Waiting for Next: NO
+21:14:14.164 >    - CO2 State: ON
+21:14:14.169 > 🌱 CO2 Cycle Started - will run for 20 seconds
+21:14:14.169 > 🔌 Sent relay status command (10s interval): RELAY:10000001
+21:14:14.175 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=1 (CO2)
+21:14:14.193 > ✅ Mega Internal Fan timing started
+21:14:14.194 >    🎯 Internal Fan will now cycle ON/OFF automatically
+21:14:14.205 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:14.205 >    CO2: 669.00 vs 669.00
+21:14:14.211 >    Light: 10827 vs 10827
+21:14:14.211 >    EC: 1656.30 vs 1656.30
+21:14:14.215 >    Voltage: 0.00 vs 0.00
+21:14:14.215 >    Flow1: 0.00 vs 0.00
+21:14:14.228 > ✅ Mega accepted relay command
+21:14:14.237 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:14.237 >    CO2: 669.00 vs 669.00
+21:14:14.243 >    Light: 10827 vs 10827
+21:14:14.243 >    EC: 1656.30 vs 1656.30
+21:14:14.248 >    Voltage: 0.00 vs 0.00
+21:14:14.248 >    Flow1: 0.00 vs 0.00
+21:14:14.248 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:14:14.282 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:14.283 >    CO2: 669.00 vs 669.00
+21:14:14.288 >    Light: 10827 vs 10827
+21:14:14.288 >    EC: 1656.30 vs 1656.30
+21:14:14.293 >    Voltage: 0.00 vs 0.00
+21:14:14.293 >    Flow1: 0.00 vs 0.00
+21:14:14.333 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:14.333 >    CO2: 669.00 vs 669.00
+21:14:14.339 >    Light: 10827 vs 10827
+21:14:14.339 >    EC: 1656.30 vs 1656.30
+21:14:14.344 >    Voltage: 0.00 vs 0.00
+21:14:14.344 >    Flow1: 0.00 vs 0.00
+21:14:14.385 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:14.385 >    CO2: 669.00 vs 669.00
+21:14:14.391 >    Light: 10827 vs 10827
+21:14:14.391 >    EC: 1656.30 vs 1656.30
+21:14:14.396 >    Voltage: 0.00 vs 0.00
+21:14:14.396 >    Flow1: 0.00 vs 0.00
+21:14:14.436 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:14.436 >    CO2: 669.00 vs 669.00
+21:14:14.442 >    Light: 10827 vs 10827
+21:14:14.442 >    EC: 1656.30 vs 1656.30
+21:14:14.446 >    Voltage: 0.00 vs 0.00
+21:14:14.446 >    Flow1: 0.00 vs 0.00
+21:14:14.487 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:14.487 >    CO2: 669.00 vs 669.00
+21:14:14.492 >    Light: 10827 vs 10827
+21:14:14.492 >    EC: 1656.30 vs 1656.30
+21:14:14.497 >    Voltage: 0.00 vs 0.00
+21:14:14.497 >    Flow1: 0.00 vs 0.00
+21:14:14.538 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:14.538 >    CO2: 669.00 vs 669.00
+21:14:14.543 >    Light: 10827 vs 10827
+21:14:14.543 >    EC: 1656.30 vs 1656.30
+21:14:14.548 >    Voltage: 0.00 vs 0.00
+21:14:14.548 >    Flow1: 0.00 vs 0.00
+21:14:14.589 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:14.589 >    CO2: 669.00 vs 669.00
+21:14:14.594 >    Light: 10827 vs 10827
+21:14:14.594 >    EC: 1656.30 vs 1656.30
+21:14:14.599 >    Voltage: 0.00 vs 0.00
+21:14:14.599 >    Flow1: 0.00 vs 0.00
+21:14:14.639 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:14.640 >    CO2: 669.00 vs 669.00
+21:14:14.646 >    Light: 10827 vs 10827
+21:14:14.646 >    EC: 1656.30 vs 1656.30
+21:14:14.650 >    Voltage: 0.00 vs 0.00
+21:14:14.650 >    Flow1: 0.00 vs 0.00
+21:14:14.707 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:14.708 >    CO2: 669.00 vs 669.00
+21:14:14.713 >    Light: 10827 vs 10827
+21:14:14.713 >    EC: 1656.30 vs 1656.30
+21:14:14.718 >    Voltage: 0.00 vs 0.00
+21:14:14.718 >    Flow1: 0.00 vs 0.00
+21:14:14.756 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:14.757 >    CO2: 669.00 vs 669.00
+21:14:14.762 >    Light: 10827 vs 10827
+21:14:14.762 >    EC: 1656.30 vs 1656.30
+21:14:14.767 >    Voltage: 0.00 vs 0.00
+21:14:14.767 >    Flow1: 0.00 vs 0.00
+21:14:14.803 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:14.803 >    CO2: 669.00 vs 669.00
+21:14:14.809 >    Light: 10827 vs 10827
+21:14:14.809 >    EC: 1656.30 vs 1656.30
+21:14:14.814 >    Voltage: 0.00 vs 0.00
+21:14:14.814 >    Flow1: 0.00 vs 0.00
+21:14:14.854 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:14.854 >    CO2: 669.00 vs 669.00
+21:14:14.859 >    Light: 10827 vs 10827
+21:14:14.859 >    EC: 1656.30 vs 1656.30
+21:14:14.864 >    Voltage: 0.00 vs 0.00
+21:14:14.864 >    Flow1: 0.00 vs 0.00
+21:14:14.907 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:14.908 >    CO2: 669.00 vs 669.00
+21:14:14.913 >    Light: 10827 vs 10827
+21:14:14.913 >    EC: 1656.30 vs 1656.30
+21:14:14.918 >    Voltage: 0.00 vs 0.00
+21:14:14.918 >    Flow1: 0.00 vs 0.00
+21:14:15.078 > ⏰ Received timestamp: 1758377656
+21:14:15.078 > ⏰ Received time only hour: 21
+21:14:15.083 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+21:14:15.089 > 🔍 DEBUG: fanTimingSentTime = 0
+21:14:15.089 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+21:14:15.094 > Internal fan enabled - Status: Command Sent
+21:14:15.100 > 🕐 Time Conversion Debug:
+21:14:15.100 >    ON: 8.00 → 8h 0m → 480.0 min
+21:14:15.105 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:14:15.111 > 🕐 Time Check: Current=1274.3min, ON=480.0min, OFF=1020.0min
+21:14:15.117 > 💡 Light Control Enabled
+21:14:15.117 >    Light ON: 17.00h, OFF: 6.00h
+21:14:15.117 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:14:15.122 >    Current hour: 21, Current light: 10827 lux
+21:14:15.128 > 🕐 Light Time Check: Current=1274.3min, ON=1020.0min, OFF=360.0min
+21:14:15.133 >    Time condition: 1
+21:14:15.133 >    💡 Light: HOLD - Within hysteresis band, keeping state (10827)
+21:14:15.144 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:14:15.144 >    CO2 ON when <= 1500 ppm
+21:14:15.150 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:14:15.156 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:14:15.161 >    Current CO2: 669 ppm
+21:14:15.166 >    Light State: ON, External fan: OFF
+21:14:15.166 >    🔍 CO2 Conditions Check:
+21:14:15.172 >       Light ON: ✅
+21:14:15.172 >       External Fan OFF: ✅
+21:14:15.178 >       CO2 Low (<= 1500): ✅
+21:14:15.178 >       Can Run CO2: ✅ YES
+21:14:15.178 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:15.183 >    CO2: 669.00 vs 669.00
+21:14:15.189 >    Light: 10827 vs 10827
+21:14:15.189 >    EC: 1656.30 vs 1656.30
+21:14:15.189 >    Voltage: 0.00 vs 0.00
+21:14:15.193 >    Flow1: 0.00 vs 0.00
+21:14:15.225 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:15.225 >    CO2: 669.00 vs 669.00
+21:14:15.231 >    Light: 10827 vs 10827
+21:14:15.231 >    EC: 1656.30 vs 1656.30
+21:14:15.236 >    Voltage: 0.00 vs 0.00
+21:14:15.236 >    Flow1: 0.00 vs 0.00
+21:14:15.250 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:14:15.275 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:15.275 >    CO2: 669.00 vs 669.00
+21:14:15.280 >    Light: 10827 vs 10827
+21:14:15.280 >    EC: 1656.30 vs 1656.30
+21:14:15.285 >    Voltage: 0.00 vs 0.00
+21:14:15.285 >    Flow1: 0.00 vs 0.00
+21:14:15.325 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:15.326 >    CO2: 669.00 vs 669.00
+21:14:15.332 >    Light: 10827 vs 10827
+21:14:15.332 >    EC: 1656.30 vs 1656.30
+21:14:15.336 >    Voltage: 0.00 vs 0.00
+21:14:15.336 >    Flow1: 0.00 vs 0.00
+21:14:15.377 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:15.377 >    CO2: 669.00 vs 669.00
+21:14:15.382 >    Light: 10827 vs 10827
+21:14:15.382 >    EC: 1656.30 vs 1656.30
+21:14:15.387 >    Voltage: 0.00 vs 0.00
+21:14:15.387 >    Flow1: 0.00 vs 0.00
+21:14:15.427 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:15.428 >    CO2: 669.00 vs 669.00
+21:14:15.432 >    Light: 10827 vs 10827
+21:14:15.432 >    EC: 1656.30 vs 1656.30
+21:14:15.437 >    Voltage: 0.00 vs 0.00
+21:14:15.437 >    Flow1: 0.00 vs 0.00
+21:14:15.478 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:15.478 >    CO2: 669.00 vs 669.00
+21:14:15.484 >    Light: 10827 vs 10827
+21:14:15.484 >    EC: 1656.30 vs 1656.30
+21:14:15.488 >    Voltage: 0.00 vs 0.00
+21:14:15.488 >    Flow1: 0.00 vs 0.00
+21:14:15.529 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:15.529 >    CO2: 669.00 vs 669.00
+21:14:15.534 >    Light: 10827 vs 10827
+21:14:15.534 >    EC: 1656.30 vs 1656.30
+21:14:15.539 >    Voltage: 0.00 vs 0.00
+21:14:15.539 >    Flow1: 0.00 vs 0.00
+21:14:15.579 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:15.579 >    CO2: 669.00 vs 669.00
+21:14:15.585 >    Light: 10827 vs 10827
+21:14:15.585 >    EC: 1656.30 vs 1656.30
+21:14:15.590 >    Voltage: 0.00 vs 0.00
+21:14:15.590 >    Flow1: 0.00 vs 0.00
+21:14:15.635 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:15.636 >    CO2: 669.00 vs 669.00
+21:14:15.641 >    Light: 10827 vs 10827
+21:14:15.641 >    EC: 1656.30 vs 1656.30
+21:14:15.646 >    Voltage: 0.00 vs 0.00
+21:14:15.646 >    Flow1: 0.00 vs 0.00
+21:14:15.684 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:15.684 >    CO2: 669.00 vs 669.00
+21:14:15.689 >    Light: 10827 vs 10827
+21:14:15.689 >    EC: 1656.30 vs 1656.30
+21:14:15.694 >    Voltage: 0.00 vs 0.00
+21:14:15.694 >    Flow1: 0.00 vs 0.00
+21:14:15.731 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:15.731 >    CO2: 669.00 vs 669.00
+21:14:15.737 >    Light: 10827 vs 10827
+21:14:15.737 >    EC: 1656.30 vs 1656.30
+21:14:15.742 >    Voltage: 0.00 vs 0.00
+21:14:15.742 >    Flow1: 0.00 vs 0.00
+21:14:15.783 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:15.783 >    CO2: 669.00 vs 669.00
+21:14:15.788 >    Light: 10827 vs 10827
+21:14:15.788 >    EC: 1656.30 vs 1656.30
+21:14:15.793 >    Voltage: 0.00 vs 0.00
+21:14:15.793 >    Flow1: 0.00 vs 0.00
+21:14:15.833 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:15.834 >    CO2: 669.00 vs 669.00
+21:14:15.839 >    Light: 10827 vs 10827
+21:14:15.839 >    EC: 1656.30 vs 1656.30
+21:14:15.843 >    Voltage: 0.00 vs 0.00
+21:14:15.843 >    Flow1: 0.00 vs 0.00
+21:14:15.885 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:15.885 >    CO2: 669.00 vs 669.00
+21:14:15.890 >    Light: 10827 vs 10827
+21:14:15.890 >    EC: 1656.30 vs 1656.30
+21:14:15.895 >    Voltage: 0.00 vs 0.00
+21:14:15.895 >    Flow1: 0.00 vs 0.00
+21:14:15.943 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:15.943 >    CO2: 669.00 vs 669.00
+21:14:15.949 >    Light: 10827 vs 10827
+21:14:15.949 >    EC: 1656.30 vs 1656.30
+21:14:15.954 >    Voltage: 0.00 vs 0.00
+21:14:15.954 >    Flow1: 0.00 vs 0.00
+21:14:16.101 > ⏰ Received timestamp: 1758377657
+21:14:16.101 > ⏰ Received time only hour: 21
+21:14:16.107 > 🔍 DEBUG: Data received from Mega2560
+21:14:16.107 >    CO2: 669
+21:14:16.107 >    Air Temp: 24.90
+21:14:16.112 >    Air Humidity: 45.60
+21:14:16.112 >    Light: 10829
+21:14:16.112 >    EC: 1656.30
+21:14:16.118 >    PH: 4.20
+21:14:16.118 >    Water Temp: 23.70
+21:14:16.118 >    Water Level: 0
+21:14:16.118 >    Voltage: 0.00
+21:14:16.123 >    Current: 0.00
+21:14:16.123 >    Power: 0.00
+21:14:16.123 >    Flow1: 0.00
+21:14:16.129 >    Flow2: 0.00
+21:14:16.129 >    Flow3: 0.00
+21:14:16.129 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:16.135 >    CO2: 669.00 vs 669.00
+21:14:16.135 >    Light: 10829 vs 10829
+21:14:16.140 >    EC: 1656.30 vs 1656.30
+21:14:16.140 >    Voltage: 0.00 vs 0.00
+21:14:16.140 >    Flow1: 0.00 vs 0.00
+21:14:16.145 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+21:14:16.150 > 🔍 DEBUG: fanTimingSentTime = 0
+21:14:16.150 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+21:14:16.156 > Internal fan enabled - Status: Command Sent
+21:14:16.162 > 🕐 Time Conversion Debug:
+21:14:16.168 >    ON: 8.00 → 8h 0m → 480.0 min
+21:14:16.168 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:14:16.173 > 🕐 Time Check: Current=1274.3min, ON=480.0min, OFF=1020.0min
+21:14:16.179 > 💡 Light Control Enabled
+21:14:16.179 >    Light ON: 17.00h, OFF: 6.00h
+21:14:16.184 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:14:16.190 >    Current hour: 21, Current light: 10829 lux
+21:14:16.190 > 🕐 Light Time Check: Current=1274.3min, ON=1020.0min, OFF=360.0min
+21:14:16.196 >    Time condition: 1
+21:14:16.201 >    💡 Light: HOLD - Within hysteresis band, keeping state (10829)
+21:14:16.207 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:14:16.212 >    CO2 ON when <= 1500 ppm
+21:14:16.212 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:14:16.218 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:14:16.229 >    Current CO2: 669 ppm
+21:14:16.229 >    Light State: ON, External fan: OFF
+21:14:16.234 >    🔍 CO2 Conditions Check:
+21:14:16.234 >       Light ON: ✅
+21:14:16.234 >       External Fan OFF: ✅
+21:14:16.240 >       CO2 Low (<= 1500): ✅
+21:14:16.240 >       Can Run CO2: ✅ YES
+21:14:16.264 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:16.264 >    CO2: 669.00 vs 669.00
+21:14:16.269 >    Light: 10829 vs 10829
+21:14:16.269 >    EC: 1656.30 vs 1656.30
+21:14:16.274 >    Voltage: 0.00 vs 0.00
+21:14:16.274 >    Flow1: 0.00 vs 0.00
+21:14:16.288 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:14:16.297 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:16.297 >    CO2: 669.00 vs 669.00
+21:14:16.302 >    Light: 10829 vs 10829
+21:14:16.302 >    EC: 1656.30 vs 1656.30
+21:14:16.307 >    Voltage: 0.00 vs 0.00
+21:14:16.307 >    Flow1: 0.00 vs 0.00
+21:14:16.345 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:16.346 >    CO2: 669.00 vs 669.00
+21:14:16.351 >    Light: 10829 vs 10829
+21:14:16.351 >    EC: 1656.30 vs 1656.30
+21:14:16.356 >    Voltage: 0.00 vs 0.00
+21:14:16.356 >    Flow1: 0.00 vs 0.00
+21:14:16.397 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:16.397 >    CO2: 669.00 vs 669.00
+21:14:16.402 >    Light: 10829 vs 10829
+21:14:16.402 >    EC: 1656.30 vs 1656.30
+21:14:16.407 >    Voltage: 0.00 vs 0.00
+21:14:16.407 >    Flow1: 0.00 vs 0.00
+21:14:16.447 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:16.448 >    CO2: 669.00 vs 669.00
+21:14:16.453 >    Light: 10829 vs 10829
+21:14:16.453 >    EC: 1656.30 vs 1656.30
+21:14:16.458 >    Voltage: 0.00 vs 0.00
+21:14:16.458 >    Flow1: 0.00 vs 0.00
+21:14:16.499 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:16.499 >    CO2: 669.00 vs 669.00
+21:14:16.505 >    Light: 10829 vs 10829
+21:14:16.505 >    EC: 1656.30 vs 1656.30
+21:14:16.509 >    Voltage: 0.00 vs 0.00
+21:14:16.509 >    Flow1: 0.00 vs 0.00
+21:14:16.549 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:16.549 >    CO2: 669.00 vs 669.00
+21:14:16.555 >    Light: 10829 vs 10829
+21:14:16.555 >    EC: 1656.30 vs 1656.30
+21:14:16.560 >    Voltage: 0.00 vs 0.00
+21:14:16.560 >    Flow1: 0.00 vs 0.00
+21:14:16.601 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:16.601 >    CO2: 669.00 vs 669.00
+21:14:16.606 >    Light: 10829 vs 10829
+21:14:16.606 >    EC: 1656.30 vs 1656.30
+21:14:16.612 >    Voltage: 0.00 vs 0.00
+21:14:16.612 >    Flow1: 0.00 vs 0.00
+21:14:16.651 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:16.652 >    CO2: 669.00 vs 669.00
+21:14:16.657 >    Light: 10829 vs 10829
+21:14:16.657 >    EC: 1656.30 vs 1656.30
+21:14:16.662 >    Voltage: 0.00 vs 0.00
+21:14:16.662 >    Flow1: 0.00 vs 0.00
+21:14:16.702 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:16.702 >    CO2: 669.00 vs 669.00
+21:14:16.708 >    Light: 10829 vs 10829
+21:14:16.708 >    EC: 1656.30 vs 1656.30
+21:14:16.713 >    Voltage: 0.00 vs 0.00
+21:14:16.713 >    Flow1: 0.00 vs 0.00
+21:14:16.772 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:16.772 >    CO2: 669.00 vs 669.00
+21:14:16.777 >    Light: 10829 vs 10829
+21:14:16.777 >    EC: 1656.30 vs 1656.30
+21:14:16.782 >    Voltage: 0.00 vs 0.00
+21:14:16.782 >    Flow1: 0.00 vs 0.00
+21:14:16.819 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:16.820 >    CO2: 669.00 vs 669.00
+21:14:16.825 >    Light: 10829 vs 10829
+21:14:16.825 >    EC: 1656.30 vs 1656.30
+21:14:16.830 >    Voltage: 0.00 vs 0.00
+21:14:16.830 >    Flow1: 0.00 vs 0.00
+21:14:16.869 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:16.869 >    CO2: 669.00 vs 669.00
+21:14:16.874 >    Light: 10829 vs 10829
+21:14:16.874 >    EC: 1656.30 vs 1656.30
+21:14:16.880 >    Voltage: 0.00 vs 0.00
+21:14:16.880 >    Flow1: 0.00 vs 0.00
+21:14:16.925 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:16.925 >    CO2: 669.00 vs 669.00
+21:14:16.930 >    Light: 10829 vs 10829
+21:14:16.930 >    EC: 1656.30 vs 1656.30
+21:14:16.935 >    Voltage: 0.00 vs 0.00
+21:14:16.935 >    Flow1: 0.00 vs 0.00
+21:14:16.942 > ⏰ Received timestamp: 1758377658
+21:14:16.942 > ⏰ Received time only hour: 21
+21:14:16.977 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:16.977 >    CO2: 669.00 vs 669.00
+21:14:16.984 >    Light: 10829 vs 10829
+21:14:16.984 >    EC: 1656.30 vs 1656.30
+21:14:16.989 >    Voltage: 0.00 vs 0.00
+21:14:16.989 >    Flow1: 0.00 vs 0.00
+21:14:17.130 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:17.130 >    CO2: 669.00 vs 669.00
+21:14:17.135 >    Light: 10829 vs 10829
+21:14:17.135 >    EC: 1656.30 vs 1656.30
+21:14:17.141 >    Voltage: 0.00 vs 0.00
+21:14:17.141 >    Flow1: 0.00 vs 0.00
+21:14:17.149 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+21:14:17.149 > 🔍 DEBUG: fanTimingSentTime = 0
+21:14:17.154 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+21:14:17.160 > Internal fan enabled - Status: Command Sent
+21:14:17.165 > 🕐 Time Conversion Debug:
+21:14:17.165 >    ON: 8.00 → 8h 0m → 480.0 min
+21:14:17.171 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:14:17.171 > 🕐 Time Check: Current=1274.3min, ON=480.0min, OFF=1020.0min
+21:14:17.176 > 💡 Light Control Enabled
+21:14:17.182 >    Light ON: 17.00h, OFF: 6.00h
+21:14:17.182 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:14:17.187 >    Current hour: 21, Current light: 10829 lux
+21:14:17.193 > 🕐 Light Time Check: Current=1274.3min, ON=1020.0min, OFF=360.0min
+21:14:17.198 >    Time condition: 1
+21:14:17.198 >    💡 Light: HOLD - Within hysteresis band, keeping state (10829)
+21:14:17.204 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:14:17.210 >    CO2 ON when <= 1500 ppm
+21:14:17.215 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:14:17.221 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:14:17.226 >    Current CO2: 669 ppm
+21:14:17.232 >    Light State: ON, External fan: OFF
+21:14:17.232 >    🔍 CO2 Conditions Check:
+21:14:17.238 >       Light ON: ✅
+21:14:17.238 >       External Fan OFF: ✅
+21:14:17.238 >       CO2 Low (<= 1500): ✅
+21:14:17.243 >       Can Run CO2: ✅ YES
+21:14:17.243 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:17.248 >    CO2: 669.00 vs 669.00
+21:14:17.255 >    Light: 10829 vs 10829
+21:14:17.255 >    EC: 1656.30 vs 1656.30
+21:14:17.255 >    Voltage: 0.00 vs 0.00
+21:14:17.258 >    Flow1: 0.00 vs 0.00
+21:14:17.280 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:14:17.297 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:17.297 >    CO2: 669.00 vs 669.00
+21:14:17.302 >    Light: 10829 vs 10829
+21:14:17.302 >    EC: 1656.30 vs 1656.30
+21:14:17.307 >    Voltage: 0.00 vs 0.00
+21:14:17.307 >    Flow1: 0.00 vs 0.00
+21:14:17.344 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:17.344 >    CO2: 669.00 vs 669.00
+21:14:17.351 >    Light: 10829 vs 10829
+21:14:17.351 >    EC: 1656.30 vs 1656.30
+21:14:17.356 >    Voltage: 0.00 vs 0.00
+21:14:17.356 >    Flow1: 0.00 vs 0.00
+21:14:17.395 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:17.396 >    CO2: 669.00 vs 669.00
+21:14:17.401 >    Light: 10829 vs 10829
+21:14:17.401 >    EC: 1656.30 vs 1656.30
+21:14:17.406 >    Voltage: 0.00 vs 0.00
+21:14:17.406 >    Flow1: 0.00 vs 0.00
+21:14:17.447 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:17.447 >    CO2: 669.00 vs 669.00
+21:14:17.453 >    Light: 10829 vs 10829
+21:14:17.453 >    EC: 1656.30 vs 1656.30
+21:14:17.458 >    Voltage: 0.00 vs 0.00
+21:14:17.458 >    Flow1: 0.00 vs 0.00
+21:14:17.497 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:17.498 >    CO2: 669.00 vs 669.00
+21:14:17.503 >    Light: 10829 vs 10829
+21:14:17.503 >    EC: 1656.30 vs 1656.30
+21:14:17.508 >    Voltage: 0.00 vs 0.00
+21:14:17.508 >    Flow1: 0.00 vs 0.00
+21:14:17.552 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:17.552 >    CO2: 669.00 vs 669.00
+21:14:17.557 >    Light: 10829 vs 10829
+21:14:17.557 >    EC: 1656.30 vs 1656.30
+21:14:17.562 >    Voltage: 0.00 vs 0.00
+21:14:17.562 >    Flow1: 0.00 vs 0.00
+21:14:17.602 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:17.602 >    CO2: 669.00 vs 669.00
+21:14:17.607 >    Light: 10829 vs 10829
+21:14:17.607 >    EC: 1656.30 vs 1656.30
+21:14:17.612 >    Voltage: 0.00 vs 0.00
+21:14:17.612 >    Flow1: 0.00 vs 0.00
+21:14:17.651 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:17.651 >    CO2: 669.00 vs 669.00
+21:14:17.657 >    Light: 10829 vs 10829
+21:14:17.657 >    EC: 1656.30 vs 1656.30
+21:14:17.661 >    Voltage: 0.00 vs 0.00
+21:14:17.661 >    Flow1: 0.00 vs 0.00
+21:14:17.702 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:17.702 >    CO2: 669.00 vs 669.00
+21:14:17.707 >    Light: 10829 vs 10829
+21:14:17.707 >    EC: 1656.30 vs 1656.30
+21:14:17.712 >    Voltage: 0.00 vs 0.00
+21:14:17.712 >    Flow1: 0.00 vs 0.00
+21:14:17.753 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:17.754 >    CO2: 669.00 vs 669.00
+21:14:17.759 >    Light: 10829 vs 10829
+21:14:17.759 >    EC: 1656.30 vs 1656.30
+21:14:17.764 >    Voltage: 0.00 vs 0.00
+21:14:17.764 >    Flow1: 0.00 vs 0.00
+21:14:17.804 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:17.804 >    CO2: 669.00 vs 669.00
+21:14:17.810 >    Light: 10829 vs 10829
+21:14:17.810 >    EC: 1656.30 vs 1656.30
+21:14:17.815 >    Voltage: 0.00 vs 0.00
+21:14:17.815 >    Flow1: 0.00 vs 0.00
+21:14:17.851 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:17.852 >    CO2: 669.00 vs 669.00
+21:14:17.857 >    Light: 10829 vs 10829
+21:14:17.857 >    EC: 1656.30 vs 1656.30
+21:14:17.862 >    Voltage: 0.00 vs 0.00
+21:14:17.862 >    Flow1: 0.00 vs 0.00
+21:14:17.903 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:17.903 >    CO2: 669.00 vs 669.00
+21:14:17.908 >    Light: 10829 vs 10829
+21:14:17.908 >    EC: 1656.30 vs 1656.30
+21:14:17.913 >    Voltage: 0.00 vs 0.00
+21:14:17.913 >    Flow1: 0.00 vs 0.00
+21:14:17.957 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:17.957 >    CO2: 669.00 vs 669.00
+21:14:17.962 >    Light: 10829 vs 10829
+21:14:17.962 >    EC: 1656.30 vs 1656.30
+21:14:17.968 >    Voltage: 0.00 vs 0.00
+21:14:17.968 >    Flow1: 0.00 vs 0.00
+21:14:17.968 > ⏰ Received timestamp: 1758377659
+21:14:17.973 > ⏰ Received time only hour: 21
+21:14:18.007 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:18.007 >    CO2: 669.00 vs 669.00
+21:14:18.013 >    Light: 10829 vs 10829
+21:14:18.013 >    EC: 1656.30 vs 1656.30
+21:14:18.018 >    Voltage: 0.00 vs 0.00
+21:14:18.018 >    Flow1: 0.00 vs 0.00
+21:14:18.025 > 🔍 DEBUG: Data received from Mega2560
+21:14:18.025 >    CO2: 669
+21:14:18.025 >    Air Temp: 25.00
+21:14:18.030 >    Air Humidity: 45.60
+21:14:18.030 >    Light: 10829
+21:14:18.030 >    EC: 1656.30
+21:14:18.037 >    PH: 4.20
+21:14:18.037 >    Water Temp: 23.70
+21:14:18.037 >    Water Level: 0
+21:14:18.037 >    Voltage: 0.00
+21:14:18.042 >    Current: 0.00
+21:14:18.042 >    Power: 0.00
+21:14:18.042 >    Flow1: 0.00
+21:14:18.042 >    Flow2: 0.00
+21:14:18.048 >    Flow3: 0.00
+21:14:18.048 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:18.053 >    CO2: 669.00 vs 669.00
+21:14:18.053 >    Light: 10829 vs 10829
+21:14:18.059 >    EC: 1656.30 vs 1656.30
+21:14:18.059 >    Voltage: 0.00 vs 0.00
+21:14:18.059 >    Flow1: 0.00 vs 0.00
+21:14:18.070 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:18.070 >    CO2: 669.00 vs 669.00
+21:14:18.075 >    Light: 10829 vs 10829
+21:14:18.075 >    EC: 1656.30 vs 1656.30
+21:14:18.080 >    Voltage: 0.00 vs 0.00
+21:14:18.080 >    Flow1: 0.00 vs 0.00
+21:14:18.110 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:18.110 >    CO2: 669.00 vs 669.00
+21:14:18.115 >    Light: 10829 vs 10829
+21:14:18.115 >    EC: 1656.30 vs 1656.30
+21:14:18.121 >    Voltage: 0.00 vs 0.00
+21:14:18.121 >    Flow1: 0.00 vs 0.00
+21:14:18.121 > 📺 BeeNeXT: Optimized data sent - CO2:669.00, EC:1656.30, PH:4.20, Temp:25.0°C
+21:14:18.151 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+21:14:18.151 > 🔍 DEBUG: fanTimingSentTime = 0
+21:14:18.156 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+21:14:18.162 > Internal fan enabled - Status: Command Sent
+21:14:18.168 > 🕐 Time Conversion Debug:
+21:14:18.168 >    ON: 8.00 → 8h 0m → 480.0 min
+21:14:18.174 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:14:18.174 > 🕐 Time Check: Current=1274.3min, ON=480.0min, OFF=1020.0min
+21:14:18.179 > 💡 Light Control Enabled
+21:14:18.184 >    Light ON: 17.00h, OFF: 6.00h
+21:14:18.184 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:14:18.190 >    Current hour: 21, Current light: 10829 lux
+21:14:18.195 > 🕐 Light Time Check: Current=1274.3min, ON=1020.0min, OFF=360.0min
+21:14:18.201 >    Time condition: 1
+21:14:18.201 >    💡 Light: HOLD - Within hysteresis band, keeping state (10829)
+21:14:18.207 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:14:18.213 >    CO2 ON when <= 1500 ppm
+21:14:18.218 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:14:18.223 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:14:18.229 >    Current CO2: 669 ppm
+21:14:18.234 >    Light State: ON, External fan: OFF
+21:14:18.234 >    🔍 CO2 Conditions Check:
+21:14:18.240 >       Light ON: ✅
+21:14:18.240 >       External Fan OFF: ✅
+21:14:18.240 >       CO2 Low (<= 1500): ✅
+21:14:18.245 >       Can Run CO2: ✅ YES
+21:14:18.252 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:18.252 >    CO2: 669.00 vs 669.00
+21:14:18.258 >    Light: 10829 vs 10829
+21:14:18.258 >    EC: 1656.30 vs 1656.30
+21:14:18.263 >    Voltage: 0.00 vs 0.00
+21:14:18.263 >    Flow1: 0.00 vs 0.00
+21:14:18.288 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:14:18.303 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:18.303 >    CO2: 669.00 vs 669.00
+21:14:18.309 >    Light: 10829 vs 10829
+21:14:18.309 >    EC: 1656.30 vs 1656.30
+21:14:18.313 >    Voltage: 0.00 vs 0.00
+21:14:18.313 >    Flow1: 0.00 vs 0.00
+21:14:18.351 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:18.351 >    CO2: 669.00 vs 669.00
+21:14:18.357 >    Light: 10829 vs 10829
+21:14:18.357 >    EC: 1656.30 vs 1656.30
+21:14:18.361 >    Voltage: 0.00 vs 0.00
+21:14:18.361 >    Flow1: 0.00 vs 0.00
+21:14:18.402 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:18.402 >    CO2: 669.00 vs 669.00
+21:14:18.407 >    Light: 10829 vs 10829
+21:14:18.407 >    EC: 1656.30 vs 1656.30
+21:14:18.412 >    Voltage: 0.00 vs 0.00
+21:14:18.412 >    Flow1: 0.00 vs 0.00
+21:14:18.452 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:18.453 >    CO2: 669.00 vs 669.00
+21:14:18.458 >    Light: 10829 vs 10829
+21:14:18.458 >    EC: 1656.30 vs 1656.30
+21:14:18.463 >    Voltage: 0.00 vs 0.00
+21:14:18.463 >    Flow1: 0.00 vs 0.00
+21:14:18.506 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:18.507 >    CO2: 669.00 vs 669.00
+21:14:18.513 >    Light: 10829 vs 10829
+21:14:18.513 >    EC: 1656.30 vs 1656.30
+21:14:18.517 >    Voltage: 0.00 vs 0.00
+21:14:18.517 >    Flow1: 0.00 vs 0.00
+21:14:18.770 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:18.770 >    CO2: 669.00 vs 669.00
+21:14:18.775 >    Light: 10829 vs 10829
+21:14:18.775 >    EC: 1656.30 vs 1656.30
+21:14:18.780 >    Voltage: 0.00 vs 0.00
+21:14:18.780 >    Flow1: 0.00 vs 0.00
+21:14:18.819 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:18.819 >    CO2: 669.00 vs 669.00
+21:14:18.824 >    Light: 10829 vs 10829
+21:14:18.824 >    EC: 1656.30 vs 1656.30
+21:14:18.829 >    Voltage: 0.00 vs 0.00
+21:14:18.829 >    Flow1: 0.00 vs 0.00
+21:14:18.866 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:18.866 >    CO2: 669.00 vs 669.00
+21:14:18.871 >    Light: 10829 vs 10829
+21:14:18.871 >    EC: 1656.30 vs 1656.30
+21:14:18.876 >    Voltage: 0.00 vs 0.00
+21:14:18.876 >    Flow1: 0.00 vs 0.00
+21:14:18.916 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:18.916 >    CO2: 669.00 vs 669.00
+21:14:18.922 >    Light: 10829 vs 10829
+21:14:18.922 >    EC: 1656.30 vs 1656.30
+21:14:18.926 >    Voltage: 0.00 vs 0.00
+21:14:18.926 >    Flow1: 0.00 vs 0.00
+21:14:18.975 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:18.975 >    CO2: 669.00 vs 669.00
+21:14:18.980 >    Light: 10829 vs 10829
+21:14:18.980 >    EC: 1656.30 vs 1656.30
+21:14:18.985 >    Voltage: 0.00 vs 0.00
+21:14:18.985 >    Flow1: 0.00 vs 0.00
+21:14:18.998 > ⏰ Received timestamp: 1758377660
+21:14:18.998 > ⏰ Received time only hour: 21
+21:14:19.025 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:19.026 >    CO2: 669.00 vs 669.00
+21:14:19.031 >    Light: 10829 vs 10829
+21:14:19.031 >    EC: 1656.30 vs 1656.30
+21:14:19.036 >    Voltage: 0.00 vs 0.00
+21:14:19.036 >    Flow1: 0.00 vs 0.00
+21:14:19.312 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+21:14:19.312 > 🔍 DEBUG: fanTimingSentTime = 0
+21:14:19.318 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+21:14:19.323 > Internal fan enabled - Status: Command Sent
+21:14:19.328 > 🕐 Time Conversion Debug:
+21:14:19.328 >    ON: 8.00 → 8h 0m → 480.0 min
+21:14:19.334 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:14:19.334 > 🕐 Time Check: Current=1274.3min, ON=480.0min, OFF=1020.0min
+21:14:19.339 > 💡 Light Control Enabled
+21:14:19.345 >    Light ON: 17.00h, OFF: 6.00h
+21:14:19.345 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:14:19.351 >    Current hour: 21, Current light: 10829 lux
+21:14:19.356 > 🕐 Light Time Check: Current=1274.3min, ON=1020.0min, OFF=360.0min
+21:14:19.362 >    Time condition: 1
+21:14:19.362 >    💡 Light: HOLD - Within hysteresis band, keeping state (10829)
+21:14:19.368 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:14:19.373 >    CO2 ON when <= 1500 ppm
+21:14:19.379 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:14:19.384 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:14:19.389 >    Current CO2: 669 ppm
+21:14:19.395 >    Light State: ON, External fan: OFF
+21:14:19.395 >    🔍 CO2 Conditions Check:
+21:14:19.401 >       Light ON: ✅
+21:14:19.401 >       External Fan OFF: ✅
+21:14:19.401 >       CO2 Low (<= 1500): ✅
+21:14:19.407 >       Can Run CO2: ✅ YES
+21:14:19.407 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:19.412 >    CO2: 669.00 vs 669.00
+21:14:19.417 >    Light: 10829 vs 10829
+21:14:19.417 >    EC: 1656.30 vs 1656.30
+21:14:19.417 >    Voltage: 0.00 vs 0.00
+21:14:19.423 >    Flow1: 0.00 vs 0.00
+21:14:19.423 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:14:19.434 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:19.434 >    CO2: 669.00 vs 669.00
+21:14:19.440 >    Light: 10829 vs 10829
+21:14:19.440 >    EC: 1656.30 vs 1656.30
+21:14:19.445 >    Voltage: 0.00 vs 0.00
+21:14:19.445 >    Flow1: 0.00 vs 0.00
+21:14:19.469 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:19.469 >    CO2: 669.00 vs 669.00
+21:14:19.474 >    Light: 10829 vs 10829
+21:14:19.474 >    EC: 1656.30 vs 1656.30
+21:14:19.480 >    Voltage: 0.00 vs 0.00
+21:14:19.480 >    Flow1: 0.00 vs 0.00
+21:14:19.519 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:19.519 >    CO2: 669.00 vs 669.00
+21:14:19.524 >    Light: 10829 vs 10829
+21:14:19.524 >    EC: 1656.30 vs 1656.30
+21:14:19.529 >    Voltage: 0.00 vs 0.00
+21:14:19.529 >    Flow1: 0.00 vs 0.00
+21:14:19.570 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:19.570 >    CO2: 669.00 vs 669.00
+21:14:19.575 >    Light: 10829 vs 10829
+21:14:19.575 >    EC: 1656.30 vs 1656.30
+21:14:19.581 >    Voltage: 0.00 vs 0.00
+21:14:19.581 >    Flow1: 0.00 vs 0.00
+21:14:19.621 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:19.621 >    CO2: 669.00 vs 669.00
+21:14:19.626 >    Light: 10829 vs 10829
+21:14:19.626 >    EC: 1656.30 vs 1656.30
+21:14:19.631 >    Voltage: 0.00 vs 0.00
+21:14:19.631 >    Flow1: 0.00 vs 0.00
+21:14:19.672 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:19.672 >    CO2: 669.00 vs 669.00
+21:14:19.677 >    Light: 10829 vs 10829
+21:14:19.677 >    EC: 1656.30 vs 1656.30
+21:14:19.682 >    Voltage: 0.00 vs 0.00
+21:14:19.682 >    Flow1: 0.00 vs 0.00
+21:14:19.731 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:19.731 >    CO2: 669.00 vs 669.00
+21:14:19.737 >    Light: 10829 vs 10829
+21:14:19.737 >    EC: 1656.30 vs 1656.30
+21:14:19.742 >    Voltage: 0.00 vs 0.00
+21:14:19.742 >    Flow1: 0.00 vs 0.00
+21:14:19.894 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:19.894 >    CO2: 669.00 vs 669.00
+21:14:19.899 >    Light: 10829 vs 10829
+21:14:19.899 >    EC: 1656.30 vs 1656.30
+21:14:19.904 >    Voltage: 0.00 vs 0.00
+21:14:19.904 >    Flow1: 0.00 vs 0.00
+21:14:19.941 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:19.941 >    CO2: 669.00 vs 669.00
+21:14:19.948 >    Light: 10829 vs 10829
+21:14:19.948 >    EC: 1656.30 vs 1656.30
+21:14:19.952 >    Voltage: 0.00 vs 0.00
+21:14:19.952 >    Flow1: 0.00 vs 0.00
+21:14:19.993 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:19.993 >    CO2: 669.00 vs 669.00
+21:14:19.998 >    Light: 10829 vs 10829
+21:14:19.998 >    EC: 1656.30 vs 1656.30
+21:14:20.003 >    Voltage: 0.00 vs 0.00
+21:14:20.003 >    Flow1: 0.00 vs 0.00
+21:14:20.043 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:20.044 >    CO2: 669.00 vs 669.00
+21:14:20.049 >    Light: 10829 vs 10829
+21:14:20.049 >    EC: 1656.30 vs 1656.30
+21:14:20.055 >    Voltage: 0.00 vs 0.00
+21:14:20.055 >    Flow1: 0.00 vs 0.00
+21:14:20.055 > 🔍 DEBUG: Data received from Mega2560
+21:14:20.060 >    CO2: 669
+21:14:20.060 >    Air Temp: 25.00
+21:14:20.060 >    Air Humidity: 45.60
+21:14:20.065 >    Light: 10827
+21:14:20.065 >    EC: 1656.30
+21:14:20.065 >    PH: 4.20
+21:14:20.071 >    Water Temp: 23.70
+21:14:20.071 >    Water Level: 0
+21:14:20.071 >    Voltage: 0.00
+21:14:20.071 >    Current: 0.00
+21:14:20.077 >    Power: 0.00
+21:14:20.077 >    Flow1: 0.00
+21:14:20.077 >    Flow2: 0.00
+21:14:20.082 >    Flow3: 0.00
+21:14:20.082 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:20.088 >    CO2: 669.00 vs 669.00
+21:14:20.088 >    Light: 10827 vs 10827
+21:14:20.088 >    EC: 1656.30 vs 1656.30
+21:14:20.094 >    Voltage: 0.00 vs 0.00
+21:14:20.094 >    Flow1: 0.00 vs 0.00
+21:14:20.111 > ⏰ Received timestamp: 1758377661
+21:14:20.111 > ⏰ Received time only hour: 21
+21:14:20.116 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:20.116 >    CO2: 669.00 vs 669.00
+21:14:20.122 >    Light: 10827 vs 10827
+21:14:20.122 >    EC: 1656.30 vs 1656.30
+21:14:20.127 >    Voltage: 0.00 vs 0.00
+21:14:20.127 >    Flow1: 0.00 vs 0.00
+21:14:20.165 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:20.165 >    CO2: 669.00 vs 669.00
+21:14:20.171 >    Light: 10827 vs 10827
+21:14:20.171 >    EC: 1656.30 vs 1656.30
+21:14:20.175 >    Voltage: 0.00 vs 0.00
+21:14:20.175 >    Flow1: 0.00 vs 0.00
+21:14:20.299 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:20.299 >    CO2: 669.00 vs 669.00
+21:14:20.305 >    Light: 10827 vs 10827
+21:14:20.305 >    EC: 1656.30 vs 1656.30
+21:14:20.311 >    Voltage: 0.00 vs 0.00
+21:14:20.311 >    Flow1: 0.00 vs 0.00
+21:14:20.311 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+21:14:20.317 > 🔍 DEBUG: fanTimingSentTime = 0
+21:14:20.322 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+21:14:20.328 > Internal fan enabled - Status: Command Sent
+21:14:20.333 > 🕐 Time Conversion Debug:
+21:14:20.333 >    ON: 8.00 → 8h 0m → 480.0 min
+21:14:20.338 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:14:20.338 > 🕐 Time Check: Current=1274.3min, ON=480.0min, OFF=1020.0min
+21:14:20.343 > 💡 Light Control Enabled
+21:14:20.348 >    Light ON: 17.00h, OFF: 6.00h
+21:14:20.348 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:14:20.355 >    Current hour: 21, Current light: 10827 lux
+21:14:20.361 > 🕐 Light Time Check: Current=1274.3min, ON=1020.0min, OFF=360.0min
+21:14:20.366 >    Time condition: 1
+21:14:20.366 >    💡 Light: HOLD - Within hysteresis band, keeping state (10827)
+21:14:20.372 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:14:20.377 >    CO2 ON when <= 1500 ppm
+21:14:20.383 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:14:20.389 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:14:20.394 >    Current CO2: 669 ppm
+21:14:20.394 >    Light State: ON, External fan: OFF
+21:14:20.400 >    🔍 CO2 Conditions Check:
+21:14:20.400 >       Light ON: ✅
+21:14:20.405 >       External Fan OFF: ✅
+21:14:20.405 >       CO2 Low (<= 1500): ✅
+21:14:20.411 >       Can Run CO2: ✅ YES
+21:14:20.411 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:20.416 >    CO2: 669.00 vs 669.00
+21:14:20.416 >    Light: 10827 vs 10827
+21:14:20.422 >    EC: 1656.30 vs 1656.30
+21:14:20.422 >    Voltage: 0.00 vs 0.00
+21:14:20.427 >    Flow1: 0.00 vs 0.00
+21:14:20.427 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:14:20.444 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:20.444 >    CO2: 669.00 vs 669.00
+21:14:20.450 >    Light: 10827 vs 10827
+21:14:20.450 >    EC: 1656.30 vs 1656.30
+21:14:20.454 >    Voltage: 0.00 vs 0.00
+21:14:20.454 >    Flow1: 0.00 vs 0.00
+21:14:20.472 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:20.473 >    CO2: 669.00 vs 669.00
+21:14:20.478 >    Light: 10827 vs 10827
+21:14:20.478 >    EC: 1656.30 vs 1656.30
+21:14:20.483 >    Voltage: 0.00 vs 0.00
+21:14:20.483 >    Flow1: 0.00 vs 0.00
+21:14:20.522 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:20.522 >    CO2: 669.00 vs 669.00
+21:14:20.528 >    Light: 10827 vs 10827
+21:14:20.528 >    EC: 1656.30 vs 1656.30
+21:14:20.534 >    Voltage: 0.00 vs 0.00
+21:14:20.534 >    Flow1: 0.00 vs 0.00
+21:14:20.573 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:20.574 >    CO2: 669.00 vs 669.00
+21:14:20.579 >    Light: 10827 vs 10827
+21:14:20.579 >    EC: 1656.30 vs 1656.30
+21:14:20.584 >    Voltage: 0.00 vs 0.00
+21:14:20.584 >    Flow1: 0.00 vs 0.00
+21:14:20.625 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:20.625 >    CO2: 669.00 vs 669.00
+21:14:20.631 >    Light: 10827 vs 10827
+21:14:20.631 >    EC: 1656.30 vs 1656.30
+21:14:20.635 >    Voltage: 0.00 vs 0.00
+21:14:20.635 >    Flow1: 0.00 vs 0.00
+21:14:20.676 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:20.676 >    CO2: 669.00 vs 669.00
+21:14:20.681 >    Light: 10827 vs 10827
+21:14:20.681 >    EC: 1656.30 vs 1656.30
+21:14:20.687 >    Voltage: 0.00 vs 0.00
+21:14:20.687 >    Flow1: 0.00 vs 0.00
+21:14:20.734 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:20.735 >    CO2: 669.00 vs 669.00
+21:14:20.740 >    Light: 10827 vs 10827
+21:14:20.740 >    EC: 1656.30 vs 1656.30
+21:14:20.745 >    Voltage: 0.00 vs 0.00
+21:14:20.745 >    Flow1: 0.00 vs 0.00
+21:14:20.788 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:20.788 >    CO2: 669.00 vs 669.00
+21:14:20.794 >    Light: 10827 vs 10827
+21:14:20.794 >    EC: 1656.30 vs 1656.30
+21:14:20.798 >    Voltage: 0.00 vs 0.00
+21:14:20.798 >    Flow1: 0.00 vs 0.00
+21:14:20.917 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:20.917 >    CO2: 669.00 vs 669.00
+21:14:20.924 >    Light: 10827 vs 10827
+21:14:20.924 >    EC: 1656.30 vs 1656.30
+21:14:20.927 >    Voltage: 0.00 vs 0.00
+21:14:20.927 >    Flow1: 0.00 vs 0.00
+21:14:20.965 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:20.965 >    CO2: 669.00 vs 669.00
+21:14:20.972 >    Light: 10827 vs 10827
+21:14:20.972 >    EC: 1656.30 vs 1656.30
+21:14:20.975 >    Voltage: 0.00 vs 0.00
+21:14:20.975 >    Flow1: 0.00 vs 0.00
+21:14:21.017 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:21.017 >    CO2: 669.00 vs 669.00
+21:14:21.022 >    Light: 10827 vs 10827
+21:14:21.022 >    EC: 1656.30 vs 1656.30
+21:14:21.027 >    Voltage: 0.00 vs 0.00
+21:14:21.027 >    Flow1: 0.00 vs 0.00
+21:14:21.067 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:21.067 >    CO2: 669.00 vs 669.00
+21:14:21.072 >    Light: 10827 vs 10827
+21:14:21.072 >    EC: 1656.30 vs 1656.30
+21:14:21.077 >    Voltage: 0.00 vs 0.00
+21:14:21.077 >    Flow1: 0.00 vs 0.00
+21:14:21.121 > ⏰ Received timestamp: 1758377662
+21:14:21.121 > ⏰ Received time only hour: 21
+21:14:21.126 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:21.126 >    CO2: 669.00 vs 669.00
+21:14:21.132 >    Light: 10827 vs 10827
+21:14:21.132 >    EC: 1656.30 vs 1656.30
+21:14:21.137 >    Voltage: 0.00 vs 0.00
+21:14:21.137 >    Flow1: 0.00 vs 0.00
+21:14:21.181 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:21.181 >    CO2: 669.00 vs 669.00
+21:14:21.187 >    Light: 10827 vs 10827
+21:14:21.187 >    EC: 1656.30 vs 1656.30
+21:14:21.191 >    Voltage: 0.00 vs 0.00
+21:14:21.191 >    Flow1: 0.00 vs 0.00
+21:14:21.320 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+21:14:21.320 > 🔍 DEBUG: fanTimingSentTime = 0
+21:14:21.326 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+21:14:21.332 > Internal fan enabled - Status: Command Sent
+21:14:21.337 > 🕐 Time Conversion Debug:
+21:14:21.337 >    ON: 8.00 → 8h 0m → 480.0 min
+21:14:21.343 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:14:21.343 > 🕐 Time Check: Current=1274.4min, ON=480.0min, OFF=1020.0min
+21:14:21.348 > 💡 Light Control Enabled
+21:14:21.353 >    Light ON: 17.00h, OFF: 6.00h
+21:14:21.353 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:14:21.359 >    Current hour: 21, Current light: 10827 lux
+21:14:21.365 > 🕐 Light Time Check: Current=1274.4min, ON=1020.0min, OFF=360.0min
+21:14:21.370 >    Time condition: 1
+21:14:21.370 >    💡 Light: HOLD - Within hysteresis band, keeping state (10827)
+21:14:21.375 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:14:21.381 >    CO2 ON when <= 1500 ppm
+21:14:21.387 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:14:21.392 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:14:21.398 >    Current CO2: 669 ppm
+21:14:21.404 >    Light State: ON, External fan: OFF
+21:14:21.404 >    🔍 CO2 Conditions Check:
+21:14:21.409 >       Light ON: ✅
+21:14:21.409 >       External Fan OFF: ✅
+21:14:21.409 >       CO2 Low (<= 1500): ✅
+21:14:21.415 >       Can Run CO2: ✅ YES
+21:14:21.415 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:14:21.421 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:21.426 >    CO2: 669.00 vs 669.00
+21:14:21.426 >    Light: 10827 vs 10827
+21:14:21.431 >    EC: 1656.30 vs 1656.30
+21:14:21.431 >    Voltage: 0.00 vs 0.00
+21:14:21.434 >    Flow1: 0.00 vs 0.00
+21:14:21.465 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:21.466 >    CO2: 669.00 vs 669.00
+21:14:21.472 >    Light: 10827 vs 10827
+21:14:21.472 >    EC: 1656.30 vs 1656.30
+21:14:21.476 >    Voltage: 0.00 vs 0.00
+21:14:21.476 >    Flow1: 0.00 vs 0.00
+21:14:21.516 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:21.516 >    CO2: 669.00 vs 669.00
+21:14:21.522 >    Light: 10827 vs 10827
+21:14:21.522 >    EC: 1656.30 vs 1656.30
+21:14:21.527 >    Voltage: 0.00 vs 0.00
+21:14:21.527 >    Flow1: 0.00 vs 0.00
+21:14:21.566 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:21.567 >    CO2: 669.00 vs 669.00
+21:14:21.572 >    Light: 10827 vs 10827
+21:14:21.572 >    EC: 1656.30 vs 1656.30
+21:14:21.577 >    Voltage: 0.00 vs 0.00
+21:14:21.577 >    Flow1: 0.00 vs 0.00
+21:14:21.617 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:21.618 >    CO2: 669.00 vs 669.00
+21:14:21.623 >    Light: 10827 vs 10827
+21:14:21.623 >    EC: 1656.30 vs 1656.30
+21:14:21.628 >    Voltage: 0.00 vs 0.00
+21:14:21.628 >    Flow1: 0.00 vs 0.00
+21:14:21.676 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:21.676 >    CO2: 669.00 vs 669.00
+21:14:21.683 >    Light: 10827 vs 10827
+21:14:21.683 >    EC: 1656.30 vs 1656.30
+21:14:21.687 >    Voltage: 0.00 vs 0.00
+21:14:21.687 >    Flow1: 0.00 vs 0.00
+21:14:21.833 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:21.833 >    CO2: 669.00 vs 669.00
+21:14:21.838 >    Light: 10827 vs 10827
+21:14:21.838 >    EC: 1656.30 vs 1656.30
+21:14:21.844 >    Voltage: 0.00 vs 0.00
+21:14:21.844 >    Flow1: 0.00 vs 0.00
+21:14:21.844 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:21.849 >    CO2: 669.00 vs 669.00
+21:14:21.849 >    Light: 10827 vs 10827
+21:14:21.855 >    EC: 1656.30 vs 1656.30
+21:14:21.855 >    Voltage: 0.00 vs 0.00
+21:14:21.859 >    Flow1: 0.00 vs 0.00
+21:14:21.896 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:21.897 >    CO2: 669.00 vs 669.00
+21:14:21.902 >    Light: 10827 vs 10827
+21:14:21.902 >    EC: 1656.30 vs 1656.30
+21:14:21.907 >    Voltage: 0.00 vs 0.00
+21:14:21.907 >    Flow1: 0.00 vs 0.00
+21:14:21.952 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:21.952 >    CO2: 669.00 vs 669.00
+21:14:21.958 >    Light: 10827 vs 10827
+21:14:21.958 >    EC: 1656.30 vs 1656.30
+21:14:21.963 >    Voltage: 0.00 vs 0.00
+21:14:21.963 >    Flow1: 0.00 vs 0.00
+21:14:22.003 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:22.003 >    CO2: 669.00 vs 669.00
+21:14:22.009 >    Light: 10827 vs 10827
+21:14:22.009 >    EC: 1656.30 vs 1656.30
+21:14:22.013 >    Voltage: 0.00 vs 0.00
+21:14:22.013 >    Flow1: 0.00 vs 0.00
+21:14:22.054 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:22.055 >    CO2: 669.00 vs 669.00
+21:14:22.061 >    Light: 10827 vs 10827
+21:14:22.061 >    EC: 1656.30 vs 1656.30
+21:14:22.065 >    Voltage: 0.00 vs 0.00
+21:14:22.065 >    Flow1: 0.00 vs 0.00
+21:14:22.078 > 🔍 DEBUG: Data received from Mega2560
+21:14:22.079 >    CO2: 669
+21:14:22.079 >    Air Temp: 24.90
+21:14:22.084 >    Air Humidity: 45.60
+21:14:22.084 >    Light: 10827
+21:14:22.084 >    EC: 1656.30
+21:14:22.089 >    PH: 4.20
+21:14:22.089 >    Water Temp: 23.70
+21:14:22.089 >    Water Level: 0
+21:14:22.089 >    Voltage: 0.00
+21:14:22.095 >    Current: 0.00
+21:14:22.095 >    Power: 0.00
+21:14:22.095 >    Flow1: 0.00
+21:14:22.095 >    Flow2: 0.00
+21:14:22.100 >    Flow3: 0.00
+21:14:22.100 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:22.106 >    CO2: 669.00 vs 669.00
+21:14:22.106 >    Light: 10827 vs 10827
+21:14:22.112 >    EC: 1656.30 vs 1656.30
+21:14:22.112 >    Voltage: 0.00 vs 0.00
+21:14:22.112 >    Flow1: 0.00 vs 0.00
+21:14:22.123 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:22.124 >    CO2: 669.00 vs 669.00
+21:14:22.129 >    Light: 10827 vs 10827
+21:14:22.129 >    EC: 1656.30 vs 1656.30
+21:14:22.134 >    Voltage: 0.00 vs 0.00
+21:14:22.134 >    Flow1: 0.00 vs 0.00
+21:14:22.140 > ⏰ Received timestamp: 1758377663
+21:14:22.140 > ⏰ Received time only hour: 21
+21:14:22.174 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:22.174 >    CO2: 669.00 vs 669.00
+21:14:22.179 >    Light: 10827 vs 10827
+21:14:22.179 >    EC: 1656.30 vs 1656.30
+21:14:22.184 >    Voltage: 0.00 vs 0.00
+21:14:22.184 >    Flow1: 0.00 vs 0.00
+21:14:22.348 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+21:14:22.348 > 🔍 DEBUG: fanTimingSentTime = 0
+21:14:22.353 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+21:14:22.358 > Internal fan enabled - Status: Command Sent
+21:14:22.364 > 🕐 Time Conversion Debug:
+21:14:22.364 >    ON: 8.00 → 8h 0m → 480.0 min
+21:14:22.370 >    OFF: 17.00 → 17h 0m → 1020.0 min
+21:14:22.370 > 🕐 Time Check: Current=1274.4min, ON=480.0min, OFF=1020.0min
+21:14:22.375 > 💡 Light Control Enabled
+21:14:22.381 >    Light ON: 17.00h, OFF: 6.00h
+21:14:22.381 >    Light ON when < 10000 lux, OFF when > 15000 lux
+21:14:22.386 >    Current hour: 21, Current light: 10827 lux
+21:14:22.392 > 🕐 Light Time Check: Current=1274.4min, ON=1020.0min, OFF=360.0min
+21:14:22.397 >    Time condition: 1
+21:14:22.397 >    💡 Light: HOLD - Within hysteresis band, keeping state (10827)
+21:14:22.403 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+21:14:22.408 >    CO2 ON when <= 1500 ppm
+21:14:22.415 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+21:14:22.420 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+21:14:22.425 >    Current CO2: 669 ppm
+21:14:22.431 >    Light State: ON, External fan: OFF
+21:14:22.431 >    🔍 CO2 Conditions Check:
+21:14:22.436 >       Light ON: ✅
+21:14:22.436 >       External Fan OFF: ✅
+21:14:22.436 >       CO2 Low (<= 1500): ✅
+21:14:22.442 >       Can Run CO2: ✅ YES
+21:14:22.442 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:22.447 >    CO2: 669.00 vs 669.00
+21:14:22.453 >    Light: 10827 vs 10827
+21:14:22.453 >    EC: 1656.30 vs 1656.30
+21:14:22.453 >    Voltage: 0.00 vs 0.00
+21:14:22.459 >    Flow1: 0.00 vs 0.00
+21:14:22.459 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+21:14:22.469 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:22.469 >    CO2: 669.00 vs 669.00
+21:14:22.475 >    Light: 10827 vs 10827
+21:14:22.475 >    EC: 1656.30 vs 1656.30
+21:14:22.479 >    Voltage: 0.00 vs 0.00
+21:14:22.479 >    Flow1: 0.00 vs 0.00
+21:14:22.505 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:22.506 >    CO2: 669.00 vs 669.00
+21:14:22.511 >    Light: 10827 vs 10827
+21:14:22.511 >    EC: 1656.30 vs 1656.30
+21:14:22.517 >    Voltage: 0.00 vs 0.00
+21:14:22.517 >    Flow1: 0.00 vs 0.00
+21:14:22.555 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:22.555 >    CO2: 669.00 vs 669.00
+21:14:22.561 >    Light: 10827 vs 10827
+21:14:22.561 >    EC: 1656.30 vs 1656.30
+21:14:22.566 >    Voltage: 0.00 vs 0.00
+21:14:22.566 >    Flow1: 0.00 vs 0.00
+21:14:22.605 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:22.606 >    CO2: 669.00 vs 669.00
+21:14:22.612 >    Light: 10827 vs 10827
+21:14:22.612 >    EC: 1656.30 vs 1656.30
+21:14:22.616 >    Voltage: 0.00 vs 0.00
+21:14:22.616 >    Flow1: 0.00 vs 0.00
+21:14:22.655 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:22.656 >    CO2: 669.00 vs 669.00
+21:14:22.661 >    Light: 10827 vs 10827
+21:14:22.661 >    EC: 1656.30 vs 1656.30
+21:14:22.666 >    Voltage: 0.00 vs 0.00
+21:14:22.666 >    Flow1: 0.00 vs 0.00
+21:14:22.706 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:22.706 >    CO2: 669.00 vs 669.00
+21:14:22.712 >    Light: 10827 vs 10827
+21:14:22.712 >    EC: 1656.30 vs 1656.30
+21:14:22.717 >    Voltage: 0.00 vs 0.00
+21:14:22.717 >    Flow1: 0.00 vs 0.00
+21:14:22.759 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:22.760 >    CO2: 669.00 vs 669.00
+21:14:22.765 >    Light: 10827 vs 10827
+21:14:22.765 >    EC: 1656.30 vs 1656.30
+21:14:22.770 >    Voltage: 0.00 vs 0.00
+21:14:22.770 >    Flow1: 0.00 vs 0.00
+21:14:22.806 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:22.806 >    CO2: 669.00 vs 669.00
+21:14:22.812 >    Light: 10827 vs 10827
+21:14:22.812 >    EC: 1656.30 vs 1656.30
+21:14:22.817 >    Voltage: 0.00 vs 0.00
+21:14:22.817 >    Flow1: 0.00 vs 0.00
+21:14:22.857 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:22.857 >    CO2: 669.00 vs 669.00
+21:14:22.863 >    Light: 10827 vs 10827
+21:14:22.863 >    EC: 1656.30 vs 1656.30
+21:14:22.868 >    Voltage: 0.00 vs 0.00
+21:14:22.868 >    Flow1: 0.00 vs 0.00
+21:14:22.908 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:22.908 >    CO2: 669.00 vs 669.00
+21:14:22.914 >    Light: 10827 vs 10827
+21:14:22.914 >    EC: 1656.30 vs 1656.30
+21:14:22.919 >    Voltage: 0.00 vs 0.00
+21:14:22.919 >    Flow1: 0.00 vs 0.00
+21:14:22.970 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:22.971 >    CO2: 669.00 vs 669.00
+21:14:22.976 >    Light: 10827 vs 10827
+21:14:22.976 >    EC: 1656.30 vs 1656.30
+21:14:22.981 >    Voltage: 0.00 vs 0.00
+21:14:22.981 >    Flow1: 0.00 vs 0.00
+21:14:23.021 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:23.021 >    CO2: 669.00 vs 669.00
+21:14:23.027 >    Light: 10827 vs 10827
+21:14:23.027 >    EC: 1656.30 vs 1656.30
+21:14:23.032 >    Voltage: 0.00 vs 0.00
+21:14:23.032 >    Flow1: 0.00 vs 0.00
+21:14:23.070 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:23.070 >    CO2: 669.00 vs 669.00
+21:14:23.076 >    Light: 10827 vs 10827
+21:14:23.076 >    EC: 1656.30 vs 1656.30
+21:14:23.081 >    Voltage: 0.00 vs 0.00
+21:14:23.081 >    Flow1: 0.00 vs 0.00
+21:14:23.122 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:23.122 >    CO2: 669.00 vs 669.00
+21:14:23.127 >    Light: 10827 vs 10827
+21:14:23.127 >    EC: 1656.30 vs 1656.30
+21:14:23.133 >    Voltage: 0.00 vs 0.00
+21:14:23.133 >    Flow1: 0.00 vs 0.00
+21:14:23.133 > 📺 BeeNeXT: Optimized data sent - CO2:669.00, EC:1656.30, PH:4.20, Temp:24.9°C
+21:14:23.155 > ⏰ Received timestamp: 1758377664
+21:14:23.155 > ⏰ Received time only hour: 21
+21:14:23.171 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:23.171 >    CO2: 669.00 vs 669.00
+21:14:23.177 >    Light: 10827 vs 10827
+21:14:23.177 >    EC: 1656.30 vs 1656.30
+21:14:23.182 >    Voltage: 0.00 vs 0.00
+21:14:23.182 >    Flow1: 0.00 vs 0.00
+21:14:23.223 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:23.223 >    CO2: 669.00 vs 669.00
+21:14:23.229 >    Light: 10827 vs 10827
+21:14:23.229 >    EC: 1656.30 vs 1656.30
+21:14:23.234 >    Voltage: 0.00 vs 0.00
+21:14:23.234 >    Flow1: 0.00 vs 0.00
+21:14:23.277 > 🔍 DEBUG: Sending to BeeNeXT - Current vs Last
+21:14:23.277 >    CO2: 669.00 vs 669.00
+21:14:23.283 >    Light: 10827 vs 10827
+21:14:23.283 >    EC: 1656.30 vs 1656.30
+21:14:23.288 >    Voltage: 0.00 vs 0.00
+21:14:23.288 >    Flow1: 0.00 vs 0.00

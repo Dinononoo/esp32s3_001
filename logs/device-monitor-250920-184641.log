@@ -1,0 +1,881 @@
+18:46:41.398 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+18:46:41.398 > 📤 === Publishing to MQTT ===
+18:46:41.403 > Water_Level=100 CO2=556 Light=10978 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:41.408 > ===============================
+18:46:41.428 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+18:46:41.429 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+18:46:41.434 >    - Next EC cycle will start in 180 seconds from last cycle start
+18:46:41.439 >    - Time Cycle is independent of pump completion
+18:46:41.445 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+18:46:41.450 > ✅ Mega accepted relay command
+18:46:41.464 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":556,"airTemp":26.6,"airHumidity":38.1,"light":10978,"ec":1683.4,"ph":4.1,"waterTemp":24.4}
+18:46:41.475 > ✅ JSON Parsed Successfully
+18:46:41.475 > 🔍 JSON Keys found:
+18:46:41.481 >    - msgType: SENSOR_DATA
+18:46:41.481 >    - co2: 556
+18:46:41.481 >    - airTemp: 26.6
+18:46:41.485 >    - airHumidity: 38.1
+18:46:41.485 >    - light: 10978
+18:46:41.485 >    - ec: 1683.4
+18:46:41.491 >    - ph: 4.1
+18:46:41.491 >    - waterTemp: 24.4
+18:46:41.491 > 🔍 Key Check:
+18:46:41.491 >    - has co2: YES
+18:46:41.497 >    - has acVoltage: NO
+18:46:41.497 >    - has flowSensor1_LPM: NO
+18:46:41.503 >    - has waterLevel: NO
+18:46:41.503 > 🔍 Processing sensor data from JSON...
+18:46:41.509 > 🔍 CO2 from JSON: 556
+18:46:41.509 > ❌ AC Voltage key not found in JSON
+18:46:41.514 > ❌ AC Power key not found in JSON
+18:46:41.514 > ❌ Flow1 key not found in JSON
+18:46:41.519 > 📥 === Data received from Mega ===
+18:46:41.519 > CO2=556 T=26.6C H=38.1% Light=10978 EC=1683.4 PH=4.1 WTemp=24.4C WLevel=100 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+18:46:41.531 > ===============================
+18:46:41.886 > 📤 === Publishing to MQTT ===
+18:46:41.886 > Water_Level=100 CO2=556 Light=10978 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:41.895 > ===============================
+18:46:42.037 > ⏰ Received timestamp: 1758368803
+18:46:42.038 > ⏰ Received time only hour: 18
+18:46:42.217 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+18:46:42.218 > 🔍 DEBUG: fanTimingSentTime = 0
+18:46:42.223 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+18:46:42.228 > Internal fan enabled - Status: Command Sent
+18:46:42.234 > 🕐 Time Conversion Debug:
+18:46:42.234 >    ON: 8.00 → 8h 0m → 480.0 min
+18:46:42.240 >    OFF: 17.00 → 17h 0m → 1020.0 min
+18:46:42.240 > 🕐 Time Check: Current=1126.7min, ON=480.0min, OFF=1020.0min
+18:46:42.246 > 💡 Light Control Enabled
+18:46:42.251 >    Light ON: 17.00h, OFF: 6.00h
+18:46:42.251 >    Light ON when < 10000 lux, OFF when > 15000 lux
+18:46:42.256 >    Current hour: 18, Current light: 10978 lux
+18:46:42.262 > 🕐 Light Time Check: Current=1126.7min, ON=1020.0min, OFF=360.0min
+18:46:42.268 >    Time condition: 1
+18:46:42.268 >    💡 Light: HOLD - Within hysteresis band, keeping state (10978)
+18:46:42.273 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+18:46:42.278 >    CO2 ON when <= 1500 ppm
+18:46:42.284 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+18:46:42.290 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+18:46:42.295 >    Current CO2: 556 ppm
+18:46:42.301 >    Light State: ON, External fan: OFF
+18:46:42.301 >    🔍 CO2 Conditions Check:
+18:46:42.306 >       Light ON: ✅
+18:46:42.306 >       External Fan OFF: ✅
+18:46:42.306 >       CO2 Low (<= 1500): ✅
+18:46:42.312 >       Can Run CO2: ✅ YES
+18:46:42.312 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+18:46:42.323 > 🔍 DEBUG: EC Control Using Current Settings:
+18:46:42.323 >    Target EC: 1600.00
+18:46:42.328 >    Current EC: 1683.40
+18:46:42.328 >    Kof EC: 0.25
+18:46:42.328 >    Time Cycle: 180s
+18:46:42.334 >    EC Enabled: YES
+18:46:42.334 > ⏰ EC START: Time Cycle
+18:46:42.334 > 📊 EC: 1600.00→1683.40 (err=-83.40)
+18:46:42.340 > ⚠️ EC Too High: 1683.40 > 1600.00
+18:46:42.345 > 🔄 EC Cycle: Sending STOP command to Mega2560
+18:46:42.345 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+18:46:42.350 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+18:46:42.360 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+18:46:42.395 > 📤 === Publishing to MQTT ===
+18:46:42.395 > Water_Level=100 CO2=556 Light=10978 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:42.404 > ===============================
+18:46:42.425 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+18:46:42.425 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+18:46:42.431 >    - Next EC cycle will start in 180 seconds from last cycle start
+18:46:42.436 >    - Time Cycle is independent of pump completion
+18:46:42.442 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+18:46:42.900 > 📤 === Publishing to MQTT ===
+18:46:42.900 > Water_Level=100 CO2=556 Light=10978 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:42.908 > ===============================
+18:46:43.066 > ⏰ Received timestamp: 1758368804
+18:46:43.067 > ⏰ Received time only hour: 18
+18:46:43.217 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+18:46:43.218 > 🔍 DEBUG: fanTimingSentTime = 0
+18:46:43.222 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+18:46:43.229 > Internal fan enabled - Status: Command Sent
+18:46:43.234 > 🕐 Time Conversion Debug:
+18:46:43.234 >    ON: 8.00 → 8h 0m → 480.0 min
+18:46:43.239 >    OFF: 17.00 → 17h 0m → 1020.0 min
+18:46:43.239 > 🕐 Time Check: Current=1126.7min, ON=480.0min, OFF=1020.0min
+18:46:43.246 > 💡 Light Control Enabled
+18:46:43.251 >    Light ON: 17.00h, OFF: 6.00h
+18:46:43.251 >    Light ON when < 10000 lux, OFF when > 15000 lux
+18:46:43.256 >    Current hour: 18, Current light: 10978 lux
+18:46:43.261 > 🕐 Light Time Check: Current=1126.7min, ON=1020.0min, OFF=360.0min
+18:46:43.267 >    Time condition: 1
+18:46:43.267 >    💡 Light: HOLD - Within hysteresis band, keeping state (10978)
+18:46:43.273 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+18:46:43.279 >    CO2 ON when <= 1500 ppm
+18:46:43.284 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+18:46:43.290 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+18:46:43.295 >    Current CO2: 556 ppm
+18:46:43.300 >    Light State: ON, External fan: OFF
+18:46:43.300 >    🔍 CO2 Conditions Check:
+18:46:43.306 >       Light ON: ✅
+18:46:43.306 >       External Fan OFF: ✅
+18:46:43.306 >       CO2 Low (<= 1500): ✅
+18:46:43.312 >       Can Run CO2: ✅ YES
+18:46:43.312 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+18:46:43.323 > 🔍 DEBUG: EC Control Using Current Settings:
+18:46:43.323 >    Target EC: 1600.00
+18:46:43.328 >    Current EC: 1683.40
+18:46:43.328 >    Kof EC: 0.25
+18:46:43.328 >    Time Cycle: 180s
+18:46:43.334 >    EC Enabled: YES
+18:46:43.334 > ⏰ EC START: Time Cycle
+18:46:43.334 > 📊 EC: 1600.00→1683.40 (err=-83.40)
+18:46:43.340 > ⚠️ EC Too High: 1683.40 > 1600.00
+18:46:43.345 > 🔄 EC Cycle: Sending STOP command to Mega2560
+18:46:43.345 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+18:46:43.350 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+18:46:43.356 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+18:46:43.402 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+18:46:43.402 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+18:46:43.408 >    - Next EC cycle will start in 180 seconds from last cycle start
+18:46:43.414 >    - Time Cycle is independent of pump completion
+18:46:43.419 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+18:46:43.424 > 📤 === Publishing to MQTT ===
+18:46:43.430 > Water_Level=100 CO2=556 Light=10978 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:43.436 > ===============================
+18:46:43.467 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":556,"airTemp":26.6,"airHumidity":38.1,"light":10968,"ec":1683.4,"ph":4.2,"waterTemp":24.4}
+18:46:43.478 > ✅ JSON Parsed Successfully
+18:46:43.478 > 🔍 JSON Keys found:
+18:46:43.482 >    - msgType: SENSOR_DATA
+18:46:43.482 >    - co2: 556
+18:46:43.482 >    - airTemp: 26.6
+18:46:43.489 >    - airHumidity: 38.1
+18:46:43.489 >    - light: 10968
+18:46:43.489 >    - ec: 1683.4
+18:46:43.495 >    - ph: 4.2
+18:46:43.495 >    - waterTemp: 24.4
+18:46:43.495 > 🔍 Key Check:
+18:46:43.495 >    - has co2: YES
+18:46:43.500 >    - has acVoltage: NO
+18:46:43.500 >    - has flowSensor1_LPM: NO
+18:46:43.506 >    - has waterLevel: NO
+18:46:43.506 > 🔍 Processing sensor data from JSON...
+18:46:43.511 > 🔍 CO2 from JSON: 556
+18:46:43.511 > ❌ AC Voltage key not found in JSON
+18:46:43.517 > ❌ AC Power key not found in JSON
+18:46:43.517 > ❌ Flow1 key not found in JSON
+18:46:43.522 > 📥 === Data received from Mega ===
+18:46:43.522 > CO2=556 T=26.6C H=38.1% Light=10968 EC=1683.4 PH=4.2 WTemp=24.4C WLevel=100 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+18:46:43.534 > ===============================
+18:46:43.986 > 📤 === Publishing to MQTT ===
+18:46:43.988 > Water_Level=100 CO2=556 Light=10968 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:43.995 > ===============================
+18:46:44.183 > ⏰ Received timestamp: 1758368805
+18:46:44.183 > ⏰ Received time only hour: 18
+18:46:44.218 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+18:46:44.218 > 🔍 DEBUG: fanTimingSentTime = 0
+18:46:44.224 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+18:46:44.229 > Internal fan enabled - Status: Command Sent
+18:46:44.235 > 🕐 Time Conversion Debug:
+18:46:44.235 >    ON: 8.00 → 8h 0m → 480.0 min
+18:46:44.241 >    OFF: 17.00 → 17h 0m → 1020.0 min
+18:46:44.241 > 🕐 Time Check: Current=1126.8min, ON=480.0min, OFF=1020.0min
+18:46:44.248 > 💡 Light Control Enabled
+18:46:44.251 >    Light ON: 17.00h, OFF: 6.00h
+18:46:44.251 >    Light ON when < 10000 lux, OFF when > 15000 lux
+18:46:44.258 >    Current hour: 18, Current light: 10968 lux
+18:46:44.263 > 🕐 Light Time Check: Current=1126.8min, ON=1020.0min, OFF=360.0min
+18:46:44.268 >    Time condition: 1
+18:46:44.268 >    💡 Light: HOLD - Within hysteresis band, keeping state (10968)
+18:46:44.274 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+18:46:44.279 >    CO2 ON when <= 1500 ppm
+18:46:44.285 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+18:46:44.290 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+18:46:44.296 >    Current CO2: 556 ppm
+18:46:44.302 >    Light State: ON, External fan: OFF
+18:46:44.302 >    🔍 CO2 Conditions Check:
+18:46:44.307 >       Light ON: ✅
+18:46:44.307 >       External Fan OFF: ✅
+18:46:44.307 >       CO2 Low (<= 1500): ✅
+18:46:44.312 >       Can Run CO2: ✅ YES
+18:46:44.312 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+18:46:44.324 > 🔍 DEBUG: EC Control Using Current Settings:
+18:46:44.324 >    Target EC: 1600.00
+18:46:44.329 >    Current EC: 1683.40
+18:46:44.329 >    Kof EC: 0.25
+18:46:44.329 >    Time Cycle: 180s
+18:46:44.335 >    EC Enabled: YES
+18:46:44.335 > ⏰ EC START: Time Cycle
+18:46:44.335 > 📊 EC: 1600.00→1683.40 (err=-83.40)
+18:46:44.340 > ⚠️ EC Too High: 1683.40 > 1600.00
+18:46:44.346 > 🔄 EC Cycle: Sending STOP command to Mega2560
+18:46:44.346 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+18:46:44.351 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+18:46:44.358 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+18:46:44.417 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+18:46:44.417 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+18:46:44.422 >    - Next EC cycle will start in 180 seconds from last cycle start
+18:46:44.428 >    - Time Cycle is independent of pump completion
+18:46:44.433 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+18:46:44.482 > 📤 === Publishing to MQTT ===
+18:46:44.484 > Water_Level=100 CO2=556 Light=10968 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:44.492 > ===============================
+18:46:44.509 > 📺 BeeNeXT: Optimized data sent - CO2:556.00, EC:1683.40, PH:4.20, Temp:26.6°C
+18:46:44.984 > 📤 === Publishing to MQTT ===
+18:46:44.984 > Water_Level=100 CO2=556 Light=10968 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:44.993 > ===============================
+18:46:45.217 > ⏰ Received timestamp: 1758368806
+18:46:45.218 > ⏰ Received time only hour: 18
+18:46:45.224 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+18:46:45.229 > 🔍 DEBUG: fanTimingSentTime = 0
+18:46:45.229 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+18:46:45.234 > Internal fan enabled - Status: Command Sent
+18:46:45.240 > 🕐 Time Conversion Debug:
+18:46:45.240 >    ON: 8.00 → 8h 0m → 480.0 min
+18:46:45.246 >    OFF: 17.00 → 17h 0m → 1020.0 min
+18:46:45.251 > 🕐 Time Check: Current=1126.8min, ON=480.0min, OFF=1020.0min
+18:46:45.257 > 💡 Light Control Enabled
+18:46:45.257 >    Light ON: 17.00h, OFF: 6.00h
+18:46:45.257 >    Light ON when < 10000 lux, OFF when > 15000 lux
+18:46:45.263 >    Current hour: 18, Current light: 10968 lux
+18:46:45.268 > 🕐 Light Time Check: Current=1126.8min, ON=1020.0min, OFF=360.0min
+18:46:45.274 >    Time condition: 1
+18:46:45.274 >    💡 Light: HOLD - Within hysteresis band, keeping state (10968)
+18:46:45.285 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+18:46:45.285 >    CO2 ON when <= 1500 ppm
+18:46:45.290 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+18:46:45.296 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+18:46:45.301 >    Current CO2: 556 ppm
+18:46:45.307 >    Light State: ON, External fan: OFF
+18:46:45.307 >    🔍 CO2 Conditions Check:
+18:46:45.313 >       Light ON: ✅
+18:46:45.313 >       External Fan OFF: ✅
+18:46:45.318 >       CO2 Low (<= 1500): ✅
+18:46:45.318 >       Can Run CO2: ✅ YES
+18:46:45.318 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+18:46:45.329 > 🧪 EC/PH Status: EC=STOP, PH=STOP, Next EC=0s, Next PH=68s
+18:46:45.334 > 🔍 DEBUG: EC Control Using Current Settings:
+18:46:45.334 >    Target EC: 1600.00
+18:46:45.340 >    Current EC: 1683.40
+18:46:45.340 >    Kof EC: 0.25
+18:46:45.340 >    Time Cycle: 180s
+18:46:45.346 >    EC Enabled: YES
+18:46:45.346 > ⏰ EC START: Time Cycle
+18:46:45.346 > 📊 EC: 1600.00→1683.40 (err=-83.40)
+18:46:45.352 > ⚠️ EC Too High: 1683.40 > 1600.00
+18:46:45.357 > 🔄 EC Cycle: Sending STOP command to Mega2560
+18:46:45.357 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+18:46:45.362 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+18:46:45.368 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+18:46:45.427 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+18:46:45.427 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+18:46:45.432 >    - Next EC cycle will start in 180 seconds from last cycle start
+18:46:45.438 >    - Time Cycle is independent of pump completion
+18:46:45.443 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+18:46:45.603 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":556,"airTemp":26.5,"airHumidity":38.4,"light":10965,"ec":1683.4,"ph":4.1,"waterTemp":24.4}
+18:46:45.615 > ✅ JSON Parsed Successfully
+18:46:45.615 > 🔍 JSON Keys found:
+18:46:45.620 >    - msgType: SENSOR_DATA
+18:46:45.620 >    - co2: 556
+18:46:45.620 >    - airTemp: 26.5
+18:46:45.626 >    - airHumidity: 38.4
+18:46:45.626 >    - light: 10965
+18:46:45.626 >    - ec: 1683.4
+18:46:45.631 >    - ph: 4.1
+18:46:45.631 >    - waterTemp: 24.4
+18:46:45.631 > 🔍 Key Check:
+18:46:45.631 >    - has co2: YES
+18:46:45.636 >    - has acVoltage: NO
+18:46:45.636 >    - has flowSensor1_LPM: NO
+18:46:45.642 >    - has waterLevel: NO
+18:46:45.642 > 🔍 Processing sensor data from JSON...
+18:46:45.648 > 🔍 CO2 from JSON: 556
+18:46:45.648 > ❌ AC Voltage key not found in JSON
+18:46:45.652 > ❌ AC Power key not found in JSON
+18:46:45.652 > ❌ Flow1 key not found in JSON
+18:46:45.659 > 📥 === Data received from Mega ===
+18:46:45.659 > CO2=556 T=26.5C H=38.4% Light=10965 EC=1683.4 PH=4.1 WTemp=24.4C WLevel=100 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+18:46:45.670 > ===============================
+18:46:45.680 > 📤 === Publishing to MQTT ===
+18:46:45.681 > Water_Level=100 CO2=556 Light=10965 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:45.690 > ===============================
+18:46:46.048 > ⏰ Received timestamp: 1758368807
+18:46:46.048 > ⏰ Received time only hour: 18
+18:46:46.231 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+18:46:46.231 > 🔍 DEBUG: fanTimingSentTime = 0
+18:46:46.236 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+18:46:46.242 > Internal fan enabled - Status: Command Sent
+18:46:46.247 > 🕐 Time Conversion Debug:
+18:46:46.247 >    ON: 8.00 → 8h 0m → 480.0 min
+18:46:46.252 >    OFF: 17.00 → 17h 0m → 1020.0 min
+18:46:46.252 > 🕐 Time Check: Current=1126.8min, ON=480.0min, OFF=1020.0min
+18:46:46.259 > 💡 Light Control Enabled
+18:46:46.265 >    Light ON: 17.00h, OFF: 6.00h
+18:46:46.265 >    Light ON when < 10000 lux, OFF when > 15000 lux
+18:46:46.270 >    Current hour: 18, Current light: 10965 lux
+18:46:46.275 > 🕐 Light Time Check: Current=1126.8min, ON=1020.0min, OFF=360.0min
+18:46:46.281 >    Time condition: 1
+18:46:46.281 >    💡 Light: HOLD - Within hysteresis band, keeping state (10965)
+18:46:46.287 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+18:46:46.292 >    CO2 ON when <= 1500 ppm
+18:46:46.297 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+18:46:46.302 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+18:46:46.309 >    Current CO2: 556 ppm
+18:46:46.314 >    Light State: ON, External fan: OFF
+18:46:46.314 >    🔍 CO2 Conditions Check:
+18:46:46.320 >       Light ON: ✅
+18:46:46.320 >       External Fan OFF: ✅
+18:46:46.320 >       CO2 Low (<= 1500): ✅
+18:46:46.326 >       Can Run CO2: ✅ YES
+18:46:46.326 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+18:46:46.336 > 🔍 DEBUG: EC Control Using Current Settings:
+18:46:46.336 >    Target EC: 1600.00
+18:46:46.342 >    Current EC: 1683.40
+18:46:46.342 >    Kof EC: 0.25
+18:46:46.342 >    Time Cycle: 180s
+18:46:46.348 >    EC Enabled: YES
+18:46:46.348 > ⏰ EC START: Time Cycle
+18:46:46.348 > 📊 EC: 1600.00→1683.40 (err=-83.40)
+18:46:46.353 > ⚠️ EC Too High: 1683.40 > 1600.00
+18:46:46.359 > 🔄 EC Cycle: Sending STOP command to Mega2560
+18:46:46.359 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+18:46:46.364 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+18:46:46.371 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+18:46:46.372 > 📤 === Publishing to MQTT ===
+18:46:46.378 > Water_Level=100 CO2=556 Light=10965 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:46.383 > ===============================
+18:46:46.441 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+18:46:46.441 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+18:46:46.446 >    - Next EC cycle will start in 180 seconds from last cycle start
+18:46:46.452 >    - Time Cycle is independent of pump completion
+18:46:46.457 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+18:46:46.879 > 📤 === Publishing to MQTT ===
+18:46:46.879 > Water_Level=100 CO2=556 Light=10965 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:46.888 > ===============================
+18:46:47.058 > ⏰ Received timestamp: 1758368808
+18:46:47.058 > ⏰ Received time only hour: 18
+18:46:47.360 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+18:46:47.360 > 🔍 DEBUG: fanTimingSentTime = 0
+18:46:47.365 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+18:46:47.371 > Internal fan enabled - Status: Command Sent
+18:46:47.377 > 🕐 Time Conversion Debug:
+18:46:47.377 >    ON: 8.00 → 8h 0m → 480.0 min
+18:46:47.382 >    OFF: 17.00 → 17h 0m → 1020.0 min
+18:46:47.382 > 🕐 Time Check: Current=1126.8min, ON=480.0min, OFF=1020.0min
+18:46:47.387 > 💡 Light Control Enabled
+18:46:47.393 >    Light ON: 17.00h, OFF: 6.00h
+18:46:47.393 >    Light ON when < 10000 lux, OFF when > 15000 lux
+18:46:47.399 >    Current hour: 18, Current light: 10965 lux
+18:46:47.404 > 🕐 Light Time Check: Current=1126.8min, ON=1020.0min, OFF=360.0min
+18:46:47.410 >    Time condition: 1
+18:46:47.410 >    💡 Light: HOLD - Within hysteresis band, keeping state (10965)
+18:46:47.415 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+18:46:47.421 >    CO2 ON when <= 1500 ppm
+18:46:47.426 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+18:46:47.432 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+18:46:47.437 >    Current CO2: 556 ppm
+18:46:47.443 >    Light State: ON, External fan: OFF
+18:46:47.443 >    🔍 CO2 Conditions Check:
+18:46:47.449 >       Light ON: ✅
+18:46:47.449 >       External Fan OFF: ✅
+18:46:47.449 >       CO2 Low (<= 1500): ✅
+18:46:47.454 >       Can Run CO2: ✅ YES
+18:46:47.454 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+18:46:47.465 > 🔍 DEBUG: EC Control Using Current Settings:
+18:46:47.465 >    Target EC: 1600.00
+18:46:47.470 >    Current EC: 1683.40
+18:46:47.470 >    Kof EC: 0.25
+18:46:47.470 >    Time Cycle: 180s
+18:46:47.477 >    EC Enabled: YES
+18:46:47.477 > ⏰ EC START: Time Cycle
+18:46:47.477 > 📊 EC: 1600.00→1683.40 (err=-83.40)
+18:46:47.482 > ⚠️ EC Too High: 1683.40 > 1600.00
+18:46:47.488 > 🔄 EC Cycle: Sending STOP command to Mega2560
+18:46:47.488 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+18:46:47.494 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+18:46:47.499 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+18:46:47.505 > 📤 === Publishing to MQTT ===
+18:46:47.505 > Water_Level=100 CO2=556 Light=10965 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:47.514 > ===============================
+18:46:47.533 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":556,"airTemp":26.5,"airHumidity":38.4,"light":10965,"ec":1683.4,"ph":4.2,"waterTemp":24.5}
+18:46:47.545 > ✅ JSON Parsed Successfully
+18:46:47.545 > 🔍 JSON Keys found:
+18:46:47.550 >    - msgType: SENSOR_DATA
+18:46:47.550 >    - co2: 556
+18:46:47.550 >    - airTemp: 26.5
+18:46:47.556 >    - airHumidity: 38.4
+18:46:47.556 >    - light: 10965
+18:46:47.556 >    - ec: 1683.4
+18:46:47.562 >    - ph: 4.2
+18:46:47.562 >    - waterTemp: 24.5
+18:46:47.562 > 🔍 Key Check:
+18:46:47.562 >    - has co2: YES
+18:46:47.567 >    - has acVoltage: NO
+18:46:47.567 >    - has flowSensor1_LPM: NO
+18:46:47.573 >    - has waterLevel: NO
+18:46:47.573 > 🔍 Processing sensor data from JSON...
+18:46:47.578 > 🔍 CO2 from JSON: 556
+18:46:47.578 > ❌ AC Voltage key not found in JSON
+18:46:47.584 > ❌ AC Power key not found in JSON
+18:46:47.584 > ❌ Flow1 key not found in JSON
+18:46:47.589 > 📥 === Data received from Mega ===
+18:46:47.589 > CO2=556 T=26.5C H=38.4% Light=10965 EC=1683.4 PH=4.2 WTemp=24.5C WLevel=100 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+18:46:47.600 > ===============================
+18:46:47.608 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+18:46:47.609 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+18:46:47.615 >    - Next EC cycle will start in 180 seconds from last cycle start
+18:46:47.620 >    - Time Cycle is independent of pump completion
+18:46:47.625 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+18:46:48.001 > 📤 === Publishing to MQTT ===
+18:46:48.001 > Water_Level=100 CO2=556 Light=10965 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:48.009 > ===============================
+18:46:48.191 > ⏰ Received timestamp: 1758368809
+18:46:48.191 > ⏰ Received time only hour: 18
+18:46:48.406 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+18:46:48.406 > 🔍 DEBUG: fanTimingSentTime = 0
+18:46:48.411 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+18:46:48.417 > Internal fan enabled - Status: Command Sent
+18:46:48.422 > 🕐 Time Conversion Debug:
+18:46:48.422 >    ON: 8.00 → 8h 0m → 480.0 min
+18:46:48.428 >    OFF: 17.00 → 17h 0m → 1020.0 min
+18:46:48.428 > 🕐 Time Check: Current=1126.8min, ON=480.0min, OFF=1020.0min
+18:46:48.434 > 💡 Light Control Enabled
+18:46:48.439 >    Light ON: 17.00h, OFF: 6.00h
+18:46:48.439 >    Light ON when < 10000 lux, OFF when > 15000 lux
+18:46:48.445 >    Current hour: 18, Current light: 10965 lux
+18:46:48.450 > 🕐 Light Time Check: Current=1126.8min, ON=1020.0min, OFF=360.0min
+18:46:48.456 >    Time condition: 1
+18:46:48.456 >    💡 Light: HOLD - Within hysteresis band, keeping state (10965)
+18:46:48.462 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+18:46:48.466 >    CO2 ON when <= 1500 ppm
+18:46:48.472 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+18:46:48.478 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+18:46:48.484 >    Current CO2: 556 ppm
+18:46:48.490 >    Light State: ON, External fan: OFF
+18:46:48.490 >    🔍 CO2 Conditions Check:
+18:46:48.495 >       Light ON: ✅
+18:46:48.495 >       External Fan OFF: ✅
+18:46:48.495 >       CO2 Low (<= 1500): ✅
+18:46:48.500 >       Can Run CO2: ✅ YES
+18:46:48.500 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+18:46:48.512 > 🔍 DEBUG: EC Control Using Current Settings:
+18:46:48.512 >    Target EC: 1600.00
+18:46:48.518 >    Current EC: 1683.40
+18:46:48.518 >    Kof EC: 0.25
+18:46:48.518 >    Time Cycle: 180s
+18:46:48.523 >    EC Enabled: YES
+18:46:48.523 > ⏰ EC START: Time Cycle
+18:46:48.523 > 📊 EC: 1600.00→1683.40 (err=-83.40)
+18:46:48.529 > ⚠️ EC Too High: 1683.40 > 1600.00
+18:46:48.534 > 🔄 EC Cycle: Sending STOP command to Mega2560
+18:46:48.534 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+18:46:48.539 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+18:46:48.544 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+18:46:48.550 > 📤 === Publishing to MQTT ===
+18:46:48.550 > Water_Level=100 CO2=556 Light=10965 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:48.560 > ===============================
+18:46:48.579 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+18:46:48.579 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+18:46:48.585 >    - Next EC cycle will start in 180 seconds from last cycle start
+18:46:48.591 >    - Time Cycle is independent of pump completion
+18:46:48.596 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+18:46:49.046 > 📤 === Publishing to MQTT ===
+18:46:49.046 > Water_Level=100 CO2=556 Light=10965 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:49.055 > ===============================
+18:46:49.233 > ⏰ Received timestamp: 1758368810
+18:46:49.233 > ⏰ Received time only hour: 18
+18:46:49.511 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+18:46:49.511 > 🔍 DEBUG: fanTimingSentTime = 0
+18:46:49.516 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+18:46:49.521 > Internal fan enabled - Status: Command Sent
+18:46:49.527 > 🕐 Time Conversion Debug:
+18:46:49.527 >    ON: 8.00 → 8h 0m → 480.0 min
+18:46:49.532 >    OFF: 17.00 → 17h 0m → 1020.0 min
+18:46:49.532 > 🕐 Time Check: Current=1126.8min, ON=480.0min, OFF=1020.0min
+18:46:49.539 > 💡 Light Control Enabled
+18:46:49.544 >    Light ON: 17.00h, OFF: 6.00h
+18:46:49.544 >    Light ON when < 10000 lux, OFF when > 15000 lux
+18:46:49.549 >    Current hour: 18, Current light: 10965 lux
+18:46:49.555 > 🕐 Light Time Check: Current=1126.8min, ON=1020.0min, OFF=360.0min
+18:46:49.560 >    Time condition: 1
+18:46:49.560 >    💡 Light: HOLD - Within hysteresis band, keeping state (10965)
+18:46:49.566 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+18:46:49.572 >    CO2 ON when <= 1500 ppm
+18:46:49.576 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+18:46:49.582 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+18:46:49.588 >    Current CO2: 556 ppm
+18:46:49.594 >    Light State: ON, External fan: OFF
+18:46:49.594 >    🔍 CO2 Conditions Check:
+18:46:49.600 >       Light ON: ✅
+18:46:49.600 >       External Fan OFF: ✅
+18:46:49.600 >       CO2 Low (<= 1500): ✅
+18:46:49.604 >       Can Run CO2: ✅ YES
+18:46:49.604 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+18:46:49.616 > 🔍 EC Ready: 605022ms/180000ms
+18:46:49.616 > 🔍 DEBUG: EC Control Using Current Settings:
+18:46:49.622 >    Target EC: 1600.00
+18:46:49.622 >    Current EC: 1683.40
+18:46:49.622 >    Kof EC: 0.25
+18:46:49.627 >    Time Cycle: 180s
+18:46:49.627 >    EC Enabled: YES
+18:46:49.627 > ⏰ EC START: Time Cycle
+18:46:49.632 > 📊 EC: 1600.00→1683.40 (err=-83.40)
+18:46:49.632 > ⚠️ EC Too High: 1683.40 > 1600.00
+18:46:49.638 > 🔄 EC Cycle: Sending STOP command to Mega2560
+18:46:49.644 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+18:46:49.644 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+18:46:49.649 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":555,"airTemp":26.4,"airHumidity":38.7,"light":10960,"ec":1683.4,"ph":4.2,"waterTemp":24.4}
+18:46:49.665 > ✅ JSON Parsed Successfully
+18:46:49.665 > 🔍 JSON Keys found:
+18:46:49.671 >    - msgType: SENSOR_DATA
+18:46:49.671 >    - co2: 555
+18:46:49.671 >    - airTemp: 26.4
+18:46:49.671 >    - airHumidity: 38.7
+18:46:49.677 >    - light: 10960
+18:46:49.677 >    - ec: 1683.4
+18:46:49.677 >    - ph: 4.2
+18:46:49.683 >    - waterTemp: 24.4
+18:46:49.683 > 🔍 Key Check:
+18:46:49.683 >    - has co2: YES
+18:46:49.688 >    - has acVoltage: NO
+18:46:49.688 >    - has flowSensor1_LPM: NO
+18:46:49.688 >    - has waterLevel: NO
+18:46:49.694 > 🔍 Processing sensor data from JSON...
+18:46:49.694 > 🔍 CO2 from JSON: 555
+18:46:49.699 > ❌ AC Voltage key not found in JSON
+18:46:49.699 > ❌ AC Power key not found in JSON
+18:46:49.705 > ❌ Flow1 key not found in JSON
+18:46:49.710 > 📥 === Data received from Mega ===
+18:46:49.711 > CO2=555 T=26.4C H=38.7% Light=10960 EC=1683.4 PH=4.2 WTemp=24.4C WLevel=100 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+18:46:49.721 > ===============================
+18:46:49.729 > 📤 === Publishing to MQTT ===
+18:46:49.731 > Water_Level=100 CO2=555 Light=10960 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:49.739 > ===============================
+18:46:49.758 > 📺 BeeNeXT: Optimized data sent - CO2:555.00, EC:1683.40, PH:4.20, Temp:26.4°C
+18:46:49.772 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+18:46:49.772 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+18:46:49.777 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+18:46:49.783 >    - Next EC cycle will start in 180 seconds from last cycle start
+18:46:49.788 >    - Time Cycle is independent of pump completion
+18:46:49.794 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+18:46:50.224 > ⏰ Received timestamp: 1758368811
+18:46:50.225 > ⏰ Received time only hour: 18
+18:46:50.231 > 📤 === Publishing to MQTT ===
+18:46:50.231 > Water_Level=100 CO2=555 Light=10960 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:50.240 > ===============================
+18:46:50.512 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+18:46:50.512 > 🔍 DEBUG: fanTimingSentTime = 0
+18:46:50.518 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+18:46:50.522 > Internal fan enabled - Status: Command Sent
+18:46:50.529 > 🕐 Time Conversion Debug:
+18:46:50.529 >    ON: 8.00 → 8h 0m → 480.0 min
+18:46:50.535 >    OFF: 17.00 → 17h 0m → 1020.0 min
+18:46:50.535 > 🕐 Time Check: Current=1126.8min, ON=480.0min, OFF=1020.0min
+18:46:50.540 > 💡 Light Control Enabled
+18:46:50.546 >    Light ON: 17.00h, OFF: 6.00h
+18:46:50.546 >    Light ON when < 10000 lux, OFF when > 15000 lux
+18:46:50.551 >    Current hour: 18, Current light: 10960 lux
+18:46:50.557 > 🕐 Light Time Check: Current=1126.8min, ON=1020.0min, OFF=360.0min
+18:46:50.563 >    Time condition: 1
+18:46:50.563 >    💡 Light: HOLD - Within hysteresis band, keeping state (10960)
+18:46:50.568 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+18:46:50.574 >    CO2 ON when <= 1500 ppm
+18:46:50.579 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+18:46:50.585 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+18:46:50.590 >    Current CO2: 555 ppm
+18:46:50.596 >    Light State: ON, External fan: OFF
+18:46:50.596 >    🔍 CO2 Conditions Check:
+18:46:50.601 >       Light ON: ✅
+18:46:50.601 >       External Fan OFF: ✅
+18:46:50.601 >       CO2 Low (<= 1500): ✅
+18:46:50.606 >       Can Run CO2: ✅ YES
+18:46:50.606 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+18:46:50.618 > 🔍 DEBUG: EC Control Using Current Settings:
+18:46:50.618 >    Target EC: 1600.00
+18:46:50.623 >    Current EC: 1683.40
+18:46:50.623 >    Kof EC: 0.25
+18:46:50.623 >    Time Cycle: 180s
+18:46:50.629 >    EC Enabled: YES
+18:46:50.629 > ⏰ EC START: Time Cycle
+18:46:50.629 > 📊 EC: 1600.00→1683.40 (err=-83.40)
+18:46:50.635 > ⚠️ EC Too High: 1683.40 > 1600.00
+18:46:50.640 > 🔄 EC Cycle: Sending STOP command to Mega2560
+18:46:50.640 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+18:46:50.645 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+18:46:50.654 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+18:46:50.673 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+18:46:50.674 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+18:46:50.679 >    - Next EC cycle will start in 180 seconds from last cycle start
+18:46:50.685 >    - Time Cycle is independent of pump completion
+18:46:50.690 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+18:46:50.726 > 📤 === Publishing to MQTT ===
+18:46:50.726 > Water_Level=100 CO2=555 Light=10960 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:50.735 > ===============================
+18:46:51.146 > ⏰ Received timestamp: 1758368812
+18:46:51.146 > ⏰ Received time only hour: 18
+18:46:51.226 > 📤 === Publishing to MQTT ===
+18:46:51.226 > Water_Level=100 CO2=555 Light=10960 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:51.234 > ===============================
+18:46:51.385 > 🔍 Mega Connection Status: Connected
+18:46:51.385 >    Last communication: 0 seconds ago
+18:46:51.512 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+18:46:51.513 > 🔍 DEBUG: fanTimingSentTime = 0
+18:46:51.517 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+18:46:51.523 > Internal fan enabled - Status: Command Sent
+18:46:51.528 > 🕐 Time Conversion Debug:
+18:46:51.528 >    ON: 8.00 → 8h 0m → 480.0 min
+18:46:51.535 >    OFF: 17.00 → 17h 0m → 1020.0 min
+18:46:51.535 > 🕐 Time Check: Current=1126.9min, ON=480.0min, OFF=1020.0min
+18:46:51.540 > 💡 Light Control Enabled
+18:46:51.545 >    Light ON: 17.00h, OFF: 6.00h
+18:46:51.545 >    Light ON when < 10000 lux, OFF when > 15000 lux
+18:46:51.551 >    Current hour: 18, Current light: 10960 lux
+18:46:51.556 > 🕐 Light Time Check: Current=1126.9min, ON=1020.0min, OFF=360.0min
+18:46:51.562 >    Time condition: 1
+18:46:51.562 >    💡 Light: HOLD - Within hysteresis band, keeping state (10960)
+18:46:51.567 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+18:46:51.573 >    CO2 ON when <= 1500 ppm
+18:46:51.579 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+18:46:51.584 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+18:46:51.589 >    Current CO2: 555 ppm
+18:46:51.596 >    Light State: ON, External fan: OFF
+18:46:51.596 >    🔍 CO2 Conditions Check:
+18:46:51.601 >       Light ON: ✅
+18:46:51.601 >       External Fan OFF: ✅
+18:46:51.601 >       CO2 Low (<= 1500): ✅
+18:46:51.606 >       Can Run CO2: ✅ YES
+18:46:51.606 > 🌱 CO2 Cycle Debug:
+18:46:51.612 >    - Interval: 10s (10000ms)
+18:46:51.612 >    - Duration: 20s (20000ms)
+18:46:51.618 >    - Current Time: 1317347ms
+18:46:51.618 >    - Cycle Active: YES
+18:46:51.618 >    - Waiting for Next: NO
+18:46:51.623 >    - CO2 State: ON
+18:46:51.623 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+18:46:51.628 > 🔍 DEBUG: EC Control Using Current Settings:
+18:46:51.634 >    Target EC: 1600.00
+18:46:51.634 >    Current EC: 1683.40
+18:46:51.640 >    Kof EC: 0.25
+18:46:51.640 >    Time Cycle: 180s
+18:46:51.640 >    EC Enabled: YES
+18:46:51.645 > ⏰ EC START: Time Cycle
+18:46:51.645 > 📊 EC: 1600.00→1683.40 (err=-83.40)
+18:46:51.651 > ⚠️ EC Too High: 1683.40 > 1600.00
+18:46:51.651 > 🔄 EC Cycle: Sending STOP command to Mega2560
+18:46:51.656 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+18:46:51.662 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+18:46:51.668 > 🔌 Sent relay status command (10s interval): RELAY:10000001
+18:46:51.673 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=1 (CO2)
+18:46:51.688 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":555,"airTemp":26.4,"airHumidity":38.7,"light":10955,"ec":1683.4,"ph":4.1,"waterTemp":24.4}
+18:46:51.699 > ✅ JSON Parsed Successfully
+18:46:51.699 > 🔍 JSON Keys found:
+18:46:51.704 >    - msgType: SENSOR_DATA
+18:46:51.704 >    - co2: 555
+18:46:51.704 >    - airTemp: 26.4
+18:46:51.710 >    - airHumidity: 38.7
+18:46:51.710 >    - light: 10955
+18:46:51.710 >    - ec: 1683.4
+18:46:51.715 >    - ph: 4.1
+18:46:51.715 >    - waterTemp: 24.4
+18:46:51.715 > 🔍 Key Check:
+18:46:51.715 >    - has co2: YES
+18:46:51.721 >    - has acVoltage: NO
+18:46:51.721 >    - has flowSensor1_LPM: NO
+18:46:51.727 >    - has waterLevel: NO
+18:46:51.727 > 🔍 Processing sensor data from JSON...
+18:46:51.732 > 🔍 CO2 from JSON: 555
+18:46:51.732 > ❌ AC Voltage key not found in JSON
+18:46:51.738 > ❌ AC Power key not found in JSON
+18:46:51.738 > ❌ Flow1 key not found in JSON
+18:46:51.743 > 📥 === Data received from Mega ===
+18:46:51.743 > CO2=555 T=26.4C H=38.7% Light=10955 EC=1683.4 PH=4.1 WTemp=24.4C WLevel=100 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+18:46:51.754 > ===============================
+18:46:51.765 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+18:46:51.766 > 📤 === Publishing to MQTT ===
+18:46:51.771 > Water_Level=100 CO2=555 Light=10955 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:51.777 > ===============================
+18:46:51.800 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+18:46:51.800 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+18:46:51.805 >    - Next EC cycle will start in 180 seconds from last cycle start
+18:46:51.811 >    - Time Cycle is independent of pump completion
+18:46:51.816 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+18:46:51.822 > ✅ Mega accepted relay command
+18:46:52.170 > ⏰ Received timestamp: 1758368813
+18:46:52.170 > ⏰ Received time only hour: 18
+18:46:52.256 > 📤 === Publishing to MQTT ===
+18:46:52.256 > Water_Level=100 CO2=555 Light=10955 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:52.265 > ===============================
+18:46:52.512 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+18:46:52.512 > 🔍 DEBUG: fanTimingSentTime = 0
+18:46:52.519 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+18:46:52.524 > Internal fan enabled - Status: Command Sent
+18:46:52.530 > 🕐 Time Conversion Debug:
+18:46:52.530 >    ON: 8.00 → 8h 0m → 480.0 min
+18:46:52.536 >    OFF: 17.00 → 17h 0m → 1020.0 min
+18:46:52.536 > 🕐 Time Check: Current=1126.9min, ON=480.0min, OFF=1020.0min
+18:46:52.541 > 💡 Light Control Enabled
+18:46:52.546 >    Light ON: 17.00h, OFF: 6.00h
+18:46:52.546 >    Light ON when < 10000 lux, OFF when > 15000 lux
+18:46:52.553 >    Current hour: 18, Current light: 10955 lux
+18:46:52.558 > 🕐 Light Time Check: Current=1126.9min, ON=1020.0min, OFF=360.0min
+18:46:52.563 >    Time condition: 1
+18:46:52.563 >    💡 Light: HOLD - Within hysteresis band, keeping state (10955)
+18:46:52.568 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+18:46:52.574 >    CO2 ON when <= 1500 ppm
+18:46:52.580 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+18:46:52.585 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+18:46:52.591 >    Current CO2: 555 ppm
+18:46:52.596 >    Light State: ON, External fan: OFF
+18:46:52.596 >    🔍 CO2 Conditions Check:
+18:46:52.602 >       Light ON: ✅
+18:46:52.602 >       External Fan OFF: ✅
+18:46:52.602 >       CO2 Low (<= 1500): ✅
+18:46:52.608 >       Can Run CO2: ✅ YES
+18:46:52.608 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+18:46:52.618 > 🔍 DEBUG: EC Control Using Current Settings:
+18:46:52.619 >    Target EC: 1600.00
+18:46:52.624 >    Current EC: 1683.40
+18:46:52.624 >    Kof EC: 0.25
+18:46:52.624 >    Time Cycle: 180s
+18:46:52.630 >    EC Enabled: YES
+18:46:52.630 > ⏰ EC START: Time Cycle
+18:46:52.630 > 📊 EC: 1600.00→1683.40 (err=-83.40)
+18:46:52.635 > ⚠️ EC Too High: 1683.40 > 1600.00
+18:46:52.641 > 🔄 EC Cycle: Sending STOP command to Mega2560
+18:46:52.641 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+18:46:52.646 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+18:46:52.652 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+18:46:52.672 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+18:46:52.672 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+18:46:52.678 >    - Next EC cycle will start in 180 seconds from last cycle start
+18:46:52.684 >    - Time Cycle is independent of pump completion
+18:46:52.689 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+18:46:52.761 > 📤 === Publishing to MQTT ===
+18:46:52.762 > Water_Level=100 CO2=555 Light=10955 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:52.770 > ===============================
+18:46:53.194 > ⏰ Received timestamp: 1758368814
+18:46:53.194 > ⏰ Received time only hour: 18
+18:46:53.257 > 📤 === Publishing to MQTT ===
+18:46:53.258 > Water_Level=100 CO2=555 Light=10955 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:53.266 > ===============================
+18:46:53.513 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+18:46:53.513 > 🔍 DEBUG: fanTimingSentTime = 0
+18:46:53.518 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+18:46:53.524 > Internal fan enabled - Status: Command Sent
+18:46:53.529 > 🕐 Time Conversion Debug:
+18:46:53.529 >    ON: 8.00 → 8h 0m → 480.0 min
+18:46:53.536 >    OFF: 17.00 → 17h 0m → 1020.0 min
+18:46:53.536 > 🕐 Time Check: Current=1126.9min, ON=480.0min, OFF=1020.0min
+18:46:53.541 > 💡 Light Control Enabled
+18:46:53.546 >    Light ON: 17.00h, OFF: 6.00h
+18:46:53.546 >    Light ON when < 10000 lux, OFF when > 15000 lux
+18:46:53.553 >    Current hour: 18, Current light: 10955 lux
+18:46:53.558 > 🕐 Light Time Check: Current=1126.9min, ON=1020.0min, OFF=360.0min
+18:46:53.563 >    Time condition: 1
+18:46:53.563 >    💡 Light: HOLD - Within hysteresis band, keeping state (10955)
+18:46:53.569 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+18:46:53.574 >    CO2 ON when <= 1500 ppm
+18:46:53.580 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+18:46:53.585 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+18:46:53.591 >    Current CO2: 555 ppm
+18:46:53.596 >    Light State: ON, External fan: OFF
+18:46:53.596 >    🔍 CO2 Conditions Check:
+18:46:53.602 >       Light ON: ✅
+18:46:53.602 >       External Fan OFF: ✅
+18:46:53.602 >       CO2 Low (<= 1500): ✅
+18:46:53.608 >       Can Run CO2: ✅ YES
+18:46:53.608 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+18:46:53.618 > 🔍 DEBUG: EC Control Using Current Settings:
+18:46:53.619 >    Target EC: 1600.00
+18:46:53.624 >    Current EC: 1683.40
+18:46:53.624 >    Kof EC: 0.25
+18:46:53.624 >    Time Cycle: 180s
+18:46:53.629 >    EC Enabled: YES
+18:46:53.629 > ⏰ EC START: Time Cycle
+18:46:53.629 > 📊 EC: 1600.00→1683.40 (err=-83.40)
+18:46:53.636 > ⚠️ EC Too High: 1683.40 > 1600.00
+18:46:53.641 > 🔄 EC Cycle: Sending STOP command to Mega2560
+18:46:53.641 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+18:46:53.647 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+18:46:53.651 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+18:46:53.663 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":555,"airTemp":26.4,"airHumidity":38.7,"light":10955,"ec":1683.4,"ph":4.2,"waterTemp":24.4}
+18:46:53.674 > ✅ JSON Parsed Successfully
+18:46:53.674 > 🔍 JSON Keys found:
+18:46:53.680 >    - msgType: SENSOR_DATA
+18:46:53.680 >    - co2: 555
+18:46:53.680 >    - airTemp: 26.4
+18:46:53.686 >    - airHumidity: 38.7
+18:46:53.686 >    - light: 10955
+18:46:53.686 >    - ec: 1683.4
+18:46:53.691 >    - ph: 4.2
+18:46:53.691 >    - waterTemp: 24.4
+18:46:53.691 > 🔍 Key Check:
+18:46:53.691 >    - has co2: YES
+18:46:53.697 >    - has acVoltage: NO
+18:46:53.697 >    - has flowSensor1_LPM: NO
+18:46:53.702 >    - has waterLevel: NO
+18:46:53.702 > 🔍 Processing sensor data from JSON...
+18:46:53.707 > 🔍 CO2 from JSON: 555
+18:46:53.707 > ❌ AC Voltage key not found in JSON
+18:46:53.714 > ❌ AC Power key not found in JSON
+18:46:53.714 > ❌ Flow1 key not found in JSON
+18:46:53.719 > 📥 === Data received from Mega ===
+18:46:53.719 > CO2=555 T=26.4C H=38.7% Light=10955 EC=1683.4 PH=4.2 WTemp=24.4C WLevel=100 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+18:46:53.731 > ===============================
+18:46:53.743 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+18:46:53.743 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+18:46:53.748 >    - Next EC cycle will start in 180 seconds from last cycle start
+18:46:53.754 >    - Time Cycle is independent of pump completion
+18:46:53.759 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+18:46:53.770 > 📤 === Publishing to MQTT ===
+18:46:53.771 > Water_Level=100 CO2=555 Light=10955 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:53.779 > ===============================
+18:46:54.219 > ⏰ Received timestamp: 1758368815
+18:46:54.219 > ⏰ Received time only hour: 18
+18:46:54.264 > 📤 === Publishing to MQTT ===
+18:46:54.265 > Water_Level=100 CO2=555 Light=10955 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:54.274 > ===============================
+18:46:54.515 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+18:46:54.515 > 🔍 DEBUG: fanTimingSentTime = 0
+18:46:54.520 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+18:46:54.525 > Internal fan enabled - Status: Command Sent
+18:46:54.530 > 🕐 Time Conversion Debug:
+18:46:54.530 >    ON: 8.00 → 8h 0m → 480.0 min
+18:46:54.537 >    OFF: 17.00 → 17h 0m → 1020.0 min
+18:46:54.537 > 🕐 Time Check: Current=1126.9min, ON=480.0min, OFF=1020.0min
+18:46:54.542 > 💡 Light Control Enabled
+18:46:54.547 >    Light ON: 17.00h, OFF: 6.00h
+18:46:54.547 >    Light ON when < 10000 lux, OFF when > 15000 lux
+18:46:54.553 >    Current hour: 18, Current light: 10955 lux
+18:46:54.558 > 🕐 Light Time Check: Current=1126.9min, ON=1020.0min, OFF=360.0min
+18:46:54.564 >    Time condition: 1
+18:46:54.564 >    💡 Light: HOLD - Within hysteresis band, keeping state (10955)
+18:46:54.570 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+18:46:54.575 >    CO2 ON when <= 1500 ppm
+18:46:54.581 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+18:46:54.587 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+18:46:54.591 >    Current CO2: 555 ppm
+18:46:54.597 >    Light State: ON, External fan: OFF
+18:46:54.597 >    🔍 CO2 Conditions Check:
+18:46:54.603 >       Light ON: ✅
+18:46:54.603 >       External Fan OFF: ✅
+18:46:54.603 >       CO2 Low (<= 1500): ✅
+18:46:54.609 >       Can Run CO2: ✅ YES
+18:46:54.609 > ⏰ TIME CYCLE: Normal EC time cycle completed - starting new EC cycle
+18:46:54.620 > 🔍 DEBUG: EC Control Using Current Settings:
+18:46:54.620 >    Target EC: 1600.00
+18:46:54.625 >    Current EC: 1683.40
+18:46:54.625 >    Kof EC: 0.25
+18:46:54.625 >    Time Cycle: 180s
+18:46:54.631 >    EC Enabled: YES
+18:46:54.631 > ⏰ EC START: Time Cycle
+18:46:54.631 > 📊 EC: 1600.00→1683.40 (err=-83.40)
+18:46:54.636 > ⚠️ EC Too High: 1683.40 > 1600.00
+18:46:54.642 > 🔄 EC Cycle: Sending STOP command to Mega2560
+18:46:54.642 > 🧪 EC Pump STOP: PUMP_TIMING:EC,0
+18:46:54.647 > ⏰ EC Cycle: No command sent - cycle continues as scheduled
+18:46:54.655 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+18:46:54.655 > 📺 BeeNeXT: Optimized data sent - CO2:555.00, EC:1683.40, PH:4.20, Temp:26.4°C
+18:46:54.673 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+18:46:54.674 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+18:46:54.679 >    - Next EC cycle will start in 180 seconds from last cycle start
+18:46:54.685 >    - Time Cycle is independent of pump completion
+18:46:54.690 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+18:46:54.766 > 📤 === Publishing to MQTT ===
+18:46:54.766 > Water_Level=100 CO2=555 Light=10955 EC=1683.4 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+18:46:54.774 > ===============================

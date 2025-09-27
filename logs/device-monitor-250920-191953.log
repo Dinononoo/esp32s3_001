@@ -1,0 +1,2036 @@
+19:19:53.834 > ESP-ROM:esp32s3-20210327
+19:19:53.842 > Build:Mar 27 2021
+19:19:53.842 > rst:0x1 (POWERON),boot:0x2b (SPI_FAST_FLASH_BOOT)
+19:19:53.849 > SPIWP:0xee
+19:19:53.849 > mode:DIO, clock div:1
+19:19:53.849 > load:0x3fce3808,len:0x44c
+19:19:53.854 > load:0x403c9700,len:0xbe4
+19:19:53.854 > load:0x403cc700,len:0x2a68
+19:19:53.854 > entry 0x403c98d4
+19:19:55.120 > 
+19:19:55.121 > 
+19:19:55.121 > =================================
+19:19:55.121 > ESP32-S3-DevKitC-1 Hydroponics System
+19:19:55.127 > with BeeNeXT Display Integration
+19:19:55.127 > =================================
+19:19:55.130 > [LCD] inited.
+19:19:55.380 > [WiFi] connected.IP : 10.1.72.75
+19:19:55.480 > [MQTT] connecting... (1)
+19:19:55.903 > [MQTT] connected
+19:19:55.904 > [MQTT] subscribe...
+19:19:55.904 > .
+19:19:55.904 > ✅ WiFi Connected!
+19:19:55.904 > IP Address: 10.1.72.75
+19:20:01.908 > Connecting to MQTT...
+19:20:02.350 > ✅ Connected to MQTT!
+19:20:02.350 > 📡 Subscribed to control topic: cabinets/cab_tok_001/control
+19:20:02.355 > 📡 Subscribed to: timesync2
+19:20:02.355 > 📺 Subscribed to BeeNeXT data topic: cabinets/cab_tok_001/data
+19:20:02.361 > 📺 BeeNeXT: Ready to send data after MQTT connection
+19:20:02.366 > 
+19:20:02.366 > 🚀 System Ready - Monitoring MQTT Control Commands
+19:20:02.378 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":572,"airTemp":25,"airHumidity":43.5,"light":10875,"ec":1678.6,"ph":4.1,"waterTemp":24.2}
+19:20:02.389 > ✅ JSON Parsed Successfully
+19:20:02.389 > 🔍 JSON Keys found:
+19:20:02.394 >    - msgType: SENSOR_DATA
+19:20:02.394 >    - co2: 572
+19:20:02.394 >    - airTemp: 25
+19:20:02.400 >    - airHumidity: 43.50
+19:20:02.400 >    - light: 10875
+19:20:02.400 >    - ec: 1678.60
+19:20:02.406 >    - ph: 4.10
+19:20:02.406 >    - waterTemp: 24.20
+19:20:02.406 > 🔍 Full JSON received: {"msgType":"SENSOR_DATA","co2":572,"airTemp":25,"airHumidity":43.5,"light":10875,"ec":1678.6,"ph":4.1,"waterTemp":24.2}
+19:20:02.417 > 🔍 Key Check:
+19:20:02.422 >    - has co2: YES
+19:20:02.422 >    - has acVoltage: NO
+19:20:02.422 >    - has acPower: NO
+19:20:02.428 >    - has flowSensor1_LPM: NO
+19:20:02.428 >    - has waterLevel: NO
+19:20:02.434 >    - has airTemp: YES
+19:20:02.434 >    - has light: YES
+19:20:02.434 >    - has ec: YES
+19:20:02.438 >    - has ph: YES
+19:20:02.438 > 🔍 Processing sensor data from JSON...
+19:20:02.438 > 🔍 CO2 from JSON: 572
+19:20:02.445 > ❌ AC Voltage key not found in JSON - using default 0.0
+19:20:02.450 > ❌ AC Power key not found in JSON - using default 0.0
+19:20:02.456 > ❌ Flow1 key not found in JSON - using default 0.0
+19:20:02.456 > 📥 === Data received from Mega ===
+19:20:02.461 > CO2=572 T=25.0C H=43.5% Light=10875 EC=1678.6 PH=4.1 WTemp=24.2C WLevel=0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+19:20:02.472 > ===============================
+19:20:02.478 > 🔄 === POWER RECOVERY SYSTEM ===
+19:20:02.478 > 📊 Sensor data received - executing Power Recovery...
+19:20:02.484 > 🔍 DEBUG: Power Recovery - Loading settings from NVS...
+19:20:02.489 > 📂 Loading control settings from NVS...
+19:20:02.493 > 🧹 NVS cleanup completed
+19:20:02.507 > 📂 NVS Loaded Values:
+19:20:02.507 >    EC/PH Enabled: 1
+19:20:02.507 >    Time Cycle: 180s
+19:20:02.513 >    Target EC: 1600.00
+19:20:02.513 >    Target PH: 7.00
+19:20:02.513 >    Kof EC: 0.25
+19:20:02.513 >    Kof PH: 100.00
+19:20:02.518 >    PH Pump Type: ACID
+19:20:02.518 >    Last EC/PH Cycle: 0
+19:20:02.524 > 🔍 DEBUG: All Loaded Control Settings:
+19:20:02.524 >    Internal Fan: ON
+19:20:02.530 >    External Fan: OFF
+19:20:02.530 >    Light: ON
+19:20:02.530 >    CO2: ON
+19:20:02.530 >    Cooling: OFF
+19:20:02.535 >    Circulation: OFF
+19:20:02.535 >    Water Level Check: OFF
+19:20:02.535 > [  8695][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: cooling_off_temp NOT_FOUND
+19:20:02.546 > ✅ Control settings loaded from NVS successfully
+19:20:02.551 >    Last saved: 623169 ms ago
+19:20:02.551 > 
+19:20:02.551 > 🔄 === POWER RECOVERY - ENABLING ALL PREVIOUSLY ACTIVE CONTROLS ===
+19:20:02.558 > ✅ Internal Fan: ENABLED (ON: 8.00h, OFF: 17.00h)
+19:20:02.563 > ✅ Light: ENABLED (ON: 17.00h, OFF: 6.00h)
+19:20:02.569 > ✅ CO2: ENABLED (ON: 17.00h, OFF: 6.00h)
+19:20:02.569 > ✅ EC/PH: ENABLED (Target EC: 1600.00, Target PH: 7.00)
+19:20:02.574 > 🚀 All recovered controls will work immediately in executeControlLogic()
+19:20:02.585 > ===============================================
+19:20:02.585 > 
+19:20:02.585 > ⚡ IMMEDIATE EXECUTION: Sending commands to Mega immediately after recovery...
+19:20:02.596 > 🔄 Power Recovery: fanTimingSent reset to false
+19:20:02.596 > 🔍 DEBUG: fanTimingSent = false
+19:20:02.602 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:02.608 > 📊 Internal Fan Settings Loaded:
+19:20:02.608 >    Enabled: YES
+19:20:02.608 >    Time: 8.00h - 17.00h
+19:20:02.613 >    Delays: ON=30s, OFF=90s
+19:20:02.613 > 🌀 Internal Fan: Power Recovery - Fan is enabled
+19:20:02.619 >    ⏱️ Settings: ON=30s, OFF=90s
+19:20:02.624 >    ⏰ Time: 8.00h - 17.00h
+19:20:02.624 > ⏳ Waiting for Mega2560 to be ready...
+19:20:05.622 > 🌀 Internal Fan: Ultra-Precise Timing sent to Mega2560 (Attempt 1/3)
+19:20:05.625 >    Command: FAN_TIMING:K5,30,90
+19:20:06.664 > ✅ Internal Fan: Mega confirmed command received successfully!
+19:20:06.670 > ✅ Internal Fan: Command sent successfully to Mega
+19:20:06.670 >    🎯 Internal Fan should start cycling automatically
+19:20:06.676 > 🧪 EC/PH: Executing immediately after recovery...
+19:20:06.682 > 🧪 EC Pump STOP: Ultra-Precise Timing sent to Mega2560
+19:20:06.687 >    Command: PUMP_TIMING:EC,0
+19:20:06.687 > 🧪 PH Acid STOP: Ultra-Precise Timing sent to Mega2560
+19:20:06.693 >    Command: PUMP_TIMING:PH_ACID,0
+19:20:06.698 > ✅ All recovered commands sent to Mega immediately!
+19:20:06.703 > 🔍 DEBUG: Power Recovery - Settings loaded successfully!
+19:20:06.710 > 🔍 Mega Connection Status: Connected
+19:20:06.710 >    Last communication: 4 seconds ago
+19:20:06.715 > ✅ Mega EC Pump completed: EC_PUMP_STOPPED:0,0,100.0,0
+19:20:06.720 > ⏰ EC Pump Stopped - Time Cycle continues as scheduled
+19:20:06.726 >    - Next EC cycle will start in 180 seconds from last cycle start
+19:20:06.732 >    - Time Cycle is independent of pump completion
+19:20:06.737 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+19:20:06.743 > ✅ Mega PH Pump completed: PH_PUMP_STOPPED:0,0,100.0,0
+19:20:06.748 > ⏰ PH Time Cycle Started - Pump completed, next cycle in 180 seconds
+19:20:06.754 >    - ESP32 will count 180 seconds before sending next PH command
+19:20:06.759 >    - Mega will handle pump timing when command received
+19:20:06.764 > 🔄 All pumps stopped - EC/PH Cycle reset, waiting for next cycle
+19:20:06.771 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:06.771 > ⏰ Received timestamp: 1758370804
+19:20:06.776 > ⏰ Received time only hour: 19
+19:20:06.782 > 📤 === Publishing to MQTT ===
+19:20:06.782 > Water_Level=0 CO2=572 Light=10875 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:06.786 > ===============================
+19:20:06.793 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370804}
+19:20:06.804 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":572,"timestamp":1758370804}
+19:20:06.810 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370804}
+19:20:06.820 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.5,"temperature":25},"timestamp":1758370804}
+19:20:06.832 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370804}
+19:20:06.861 > 📺 BeeNeXT: Optimized data sent - CO2:572.00, EC:1678.60, PH:4.10, Temp:25.0°C
+19:20:06.871 > ⏰ Received timestamp: 1758370805
+19:20:06.872 > ⏰ Received time only hour: 19
+19:20:06.877 > ⏰ Received timestamp: 1758370806
+19:20:06.877 > ⏰ Received time only hour: 19
+19:20:06.883 > ⏰ Received timestamp: 1758370807
+19:20:06.883 > ⏰ Received time only hour: 19
+19:20:07.278 > 📤 === Publishing to MQTT ===
+19:20:07.278 > Water_Level=0 CO2=572 Light=10875 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:07.282 > ===============================
+19:20:07.288 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370807}
+19:20:07.300 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":572,"timestamp":1758370807}
+19:20:07.306 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370807}
+19:20:07.318 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.5,"temperature":25},"timestamp":1758370807}
+19:20:07.329 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370807}
+19:20:07.479 > ⏰ Received timestamp: 1758370808
+19:20:07.479 > ⏰ Received time only hour: 19
+19:20:07.776 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = false
+19:20:07.776 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:07.782 > 🌀 Internal Fan: Ultra-Precise Timing sent to Mega2560 (Power Recovery)
+19:20:07.787 >    Command: FAN_TIMING:K5,30,90
+19:20:07.793 >    ⏱️ Delay ON: 30s, Delay OFF: 90s
+19:20:07.793 > Internal fan enabled - Status: Command Sent
+19:20:07.798 > 🕐 Time Conversion Debug:
+19:20:07.798 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:07.804 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:07.810 > 🕐 Time Check: Current=1160.1min, ON=480.0min, OFF=1020.0min
+19:20:07.815 > 💡 Light Control Enabled
+19:20:07.815 >    Light ON: 17.00h, OFF: 6.00h
+19:20:07.821 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:07.821 >    Current hour: 19, Current light: 10875 lux
+19:20:07.827 > 🕐 Light Time Check: Current=1160.1min, ON=1020.0min, OFF=360.0min
+19:20:07.832 >    Time condition: 1
+19:20:07.837 >    💡 Light: HOLD - Within hysteresis band, keeping state (10875)
+19:20:07.842 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:07.848 >    CO2 ON when <= 1500 ppm
+19:20:07.848 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:07.854 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:07.859 >    Current CO2: 572 ppm
+19:20:07.865 >    Light State: ON, External fan: OFF
+19:20:07.865 >    🔍 CO2 Conditions Check:
+19:20:07.870 >       Light ON: ✅
+19:20:07.870 >       External Fan OFF: ✅
+19:20:07.877 >       CO2 Low (<= 1500): ✅
+19:20:07.877 >       Can Run CO2: ✅ YES
+19:20:07.882 > 🔄 RESET: CO2 cycle state reset for new command
+19:20:07.882 > 🌱 CO2 Cycle Debug:
+19:20:07.887 >    - Interval: 10s (10000ms)
+19:20:07.887 >    - Duration: 20s (20000ms)
+19:20:07.893 >    - Current Time: 14044ms
+19:20:07.893 >    - Cycle Active: NO
+19:20:07.893 >    - Waiting for Next: NO
+19:20:07.898 >    - CO2 State: ON
+19:20:07.898 > 🌱 CO2 Cycle Started - will run for 20 seconds
+19:20:07.903 > 🔌 Sent relay status command (10s interval): RELAY:10000001
+19:20:07.910 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=1 (CO2)
+19:20:07.915 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":572,"airTemp":25,"airHumidity":43.5,"light":10880,"ec":1681.8,"ph":4.2,"waterTemp":24.3}
+19:20:07.932 > ✅ JSON Parsed Successfully
+19:20:07.932 > 🔍 JSON Keys found:
+19:20:07.937 >    - msgType: SENSOR_DATA
+19:20:07.937 >    - co2: 572
+19:20:07.937 >    - airTemp: 25
+19:20:07.937 >    - airHumidity: 43.50
+19:20:07.943 >    - light: 10880
+19:20:07.943 >    - ec: 1681.80
+19:20:07.943 >    - ph: 4.20
+19:20:07.948 >    - waterTemp: 24.30
+19:20:07.948 > 🔍 Full JSON received: {"msgType":"SENSOR_DATA","co2":572,"airTemp":25,"airHumidity":43.5,"light":10880,"ec":1681.8,"ph":4.2,"waterTemp":24.3}
+19:20:07.959 > 🔍 Key Check:
+19:20:07.964 >    - has co2: YES
+19:20:07.964 >    - has acVoltage: NO
+19:20:07.964 >    - has acPower: NO
+19:20:07.970 >    - has flowSensor1_LPM: NO
+19:20:07.970 >    - has waterLevel: NO
+19:20:07.970 >    - has airTemp: YES
+19:20:07.975 >    - has light: YES
+19:20:07.975 >    - has ec: YES
+19:20:07.975 >    - has ph: YES
+19:20:07.982 > 🔍 Processing sensor data from JSON...
+19:20:07.982 > 🔍 CO2 from JSON: 572
+19:20:07.987 > ❌ AC Voltage key not found in JSON - using default 0.0
+19:20:07.993 > ❌ AC Power key not found in JSON - using default 0.0
+19:20:07.998 > ❌ Flow1 key not found in JSON - using default 0.0
+19:20:07.998 > 📥 === Data received from Mega ===
+19:20:08.004 > CO2=572 T=25.0C H=43.5% Light=10880 EC=1681.8 PH=4.2 WTemp=24.3C WLevel=0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+19:20:08.015 > ===============================
+19:20:08.015 > 📤 === Publishing to MQTT ===
+19:20:08.020 > Water_Level=0 CO2=572 Light=10880 EC=1681.8 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:08.026 > ===============================
+19:20:08.032 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370808}
+19:20:08.043 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":572,"timestamp":1758370808}
+19:20:08.049 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1681.800049,"timestamp":1758370808}
+19:20:08.059 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.5,"temperature":25},"timestamp":1758370808}
+19:20:08.074 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370808}
+19:20:08.110 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:08.110 > ✅ Mega Internal Fan timing started
+19:20:08.116 >    🎯 Internal Fan will now cycle ON/OFF automatically
+19:20:08.123 > ✅ Mega accepted relay command
+19:20:08.498 > ⏰ Received timestamp: 1758370809
+19:20:08.498 > ⏰ Received time only hour: 19
+19:20:08.504 > 📤 === Publishing to MQTT ===
+19:20:08.504 > Water_Level=0 CO2=572 Light=10880 EC=1681.8 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:08.514 > ===============================
+19:20:08.514 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370809}
+19:20:08.526 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":572,"timestamp":1758370809}
+19:20:08.531 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1681.800049,"timestamp":1758370809}
+19:20:08.542 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.5,"temperature":25},"timestamp":1758370809}
+19:20:08.554 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370809}
+19:20:08.777 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:08.777 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:08.783 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:08.788 > Internal fan enabled - Status: Command Sent
+19:20:08.793 > 🕐 Time Conversion Debug:
+19:20:08.793 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:08.799 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:08.799 > 🕐 Time Check: Current=1160.2min, ON=480.0min, OFF=1020.0min
+19:20:08.804 > 💡 Light Control Enabled
+19:20:08.810 >    Light ON: 17.00h, OFF: 6.00h
+19:20:08.810 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:08.816 >    Current hour: 19, Current light: 10880 lux
+19:20:08.821 > 🕐 Light Time Check: Current=1160.2min, ON=1020.0min, OFF=360.0min
+19:20:08.826 >    Time condition: 1
+19:20:08.826 >    💡 Light: HOLD - Within hysteresis band, keeping state (10880)
+19:20:08.832 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:08.838 >    CO2 ON when <= 1500 ppm
+19:20:08.844 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:08.849 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:08.854 >    Current CO2: 572 ppm
+19:20:08.860 >    Light State: ON, External fan: OFF
+19:20:08.860 >    🔍 CO2 Conditions Check:
+19:20:08.866 >       Light ON: ✅
+19:20:08.866 >       External Fan OFF: ✅
+19:20:08.866 >       CO2 Low (<= 1500): ✅
+19:20:08.870 >       Can Run CO2: ✅ YES
+19:20:08.878 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:09.009 > 📤 === Publishing to MQTT ===
+19:20:09.009 > Water_Level=0 CO2=572 Light=10880 EC=1681.8 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:09.014 > ===============================
+19:20:09.021 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370809}
+19:20:09.032 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":572,"timestamp":1758370809}
+19:20:09.038 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1681.800049,"timestamp":1758370809}
+19:20:09.049 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.5,"temperature":25},"timestamp":1758370809}
+19:20:09.060 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370809}
+19:20:09.523 > ⏰ Received timestamp: 1758370810
+19:20:09.523 > ⏰ Received time only hour: 19
+19:20:09.527 > 📤 === Publishing to MQTT ===
+19:20:09.527 > Water_Level=0 CO2=572 Light=10880 EC=1681.8 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:09.539 > ===============================
+19:20:09.539 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370810}
+19:20:09.550 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":572,"timestamp":1758370810}
+19:20:09.556 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1681.800049,"timestamp":1758370810}
+19:20:09.567 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.5,"temperature":25},"timestamp":1758370810}
+19:20:09.578 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370810}
+19:20:09.702 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.6,"light":10872,"ec":1678.6,"ph":4.2,"waterTemp":24.2}
+19:20:09.713 > ✅ JSON Parsed Successfully
+19:20:09.713 > 🔍 JSON Keys found:
+19:20:09.719 >    - msgType: SENSOR_DATA
+19:20:09.719 >    - co2: 573
+19:20:09.719 >    - airTemp: 25
+19:20:09.724 >    - airHumidity: 43.60
+19:20:09.724 >    - light: 10872
+19:20:09.724 >    - ec: 1678.60
+19:20:09.730 >    - ph: 4.20
+19:20:09.730 >    - waterTemp: 24.20
+19:20:09.730 > 🔍 Full JSON received: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.6,"light":10872,"ec":1678.6,"ph":4.2,"waterTemp":24.2}
+19:20:09.741 > 🔍 Key Check:
+19:20:09.747 >    - has co2: YES
+19:20:09.747 >    - has acVoltage: NO
+19:20:09.747 >    - has acPower: NO
+19:20:09.752 >    - has flowSensor1_LPM: NO
+19:20:09.752 >    - has waterLevel: NO
+19:20:09.757 >    - has airTemp: YES
+19:20:09.757 >    - has light: YES
+19:20:09.757 >    - has ec: YES
+19:20:09.763 >    - has ph: YES
+19:20:09.764 > 🔍 Processing sensor data from JSON...
+19:20:09.764 > 🔍 CO2 from JSON: 573
+19:20:09.769 > ❌ AC Voltage key not found in JSON - using default 0.0
+19:20:09.774 > ❌ AC Power key not found in JSON - using default 0.0
+19:20:09.780 > ❌ Flow1 key not found in JSON - using default 0.0
+19:20:09.780 > 📥 === Data received from Mega ===
+19:20:09.786 > CO2=573 T=25.0C H=43.6% Light=10872 EC=1678.6 PH=4.2 WTemp=24.2C WLevel=0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+19:20:09.796 > ===============================
+19:20:09.802 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:09.802 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:09.808 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:09.813 > Internal fan enabled - Status: Command Sent
+19:20:09.819 > 🕐 Time Conversion Debug:
+19:20:09.819 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:09.825 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:09.830 > 🕐 Time Check: Current=1160.2min, ON=480.0min, OFF=1020.0min
+19:20:09.836 > 💡 Light Control Enabled
+19:20:09.836 >    Light ON: 17.00h, OFF: 6.00h
+19:20:09.836 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:09.841 >    Current hour: 19, Current light: 10872 lux
+19:20:09.847 > 🕐 Light Time Check: Current=1160.2min, ON=1020.0min, OFF=360.0min
+19:20:09.852 >    Time condition: 1
+19:20:09.852 >    💡 Light: HOLD - Within hysteresis band, keeping state (10872)
+19:20:09.863 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:09.863 >    CO2 ON when <= 1500 ppm
+19:20:09.869 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:09.874 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:09.880 >    Current CO2: 573 ppm
+19:20:09.885 >    Light State: ON, External fan: OFF
+19:20:09.885 >    🔍 CO2 Conditions Check:
+19:20:09.891 >       Light ON: ✅
+19:20:09.891 >       External Fan OFF: ✅
+19:20:09.891 >       CO2 Low (<= 1500): ✅
+19:20:09.897 >       Can Run CO2: ✅ YES
+19:20:09.926 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:10.031 > 📤 === Publishing to MQTT ===
+19:20:10.031 > Water_Level=0 CO2=573 Light=10872 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:10.036 > ===============================
+19:20:10.042 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370810}
+19:20:10.054 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370810}
+19:20:10.059 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370810}
+19:20:10.070 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370810}
+19:20:10.082 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370810}
+19:20:10.453 > ⏰ Received timestamp: 1758370811
+19:20:10.454 > ⏰ Received time only hour: 19
+19:20:10.530 > 📤 === Publishing to MQTT ===
+19:20:10.530 > Water_Level=0 CO2=573 Light=10872 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:10.535 > ===============================
+19:20:10.541 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370811}
+19:20:10.553 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370811}
+19:20:10.559 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370811}
+19:20:10.570 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370811}
+19:20:10.581 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370811}
+19:20:10.800 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:10.800 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:10.805 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:10.811 > Internal fan enabled - Status: Command Sent
+19:20:10.817 > 🕐 Time Conversion Debug:
+19:20:10.817 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:10.821 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:10.821 > 🕐 Time Check: Current=1160.2min, ON=480.0min, OFF=1020.0min
+19:20:10.828 > 💡 Light Control Enabled
+19:20:10.833 >    Light ON: 17.00h, OFF: 6.00h
+19:20:10.833 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:10.838 >    Current hour: 19, Current light: 10872 lux
+19:20:10.844 > 🕐 Light Time Check: Current=1160.2min, ON=1020.0min, OFF=360.0min
+19:20:10.850 >    Time condition: 1
+19:20:10.850 >    💡 Light: HOLD - Within hysteresis band, keeping state (10872)
+19:20:10.855 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:10.861 >    CO2 ON when <= 1500 ppm
+19:20:10.867 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:10.872 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:10.878 >    Current CO2: 573 ppm
+19:20:10.883 >    Light State: ON, External fan: OFF
+19:20:10.883 >    🔍 CO2 Conditions Check:
+19:20:10.888 >       Light ON: ✅
+19:20:10.888 >       External Fan OFF: ✅
+19:20:10.888 >       CO2 Low (<= 1500): ✅
+19:20:10.893 >       Can Run CO2: ✅ YES
+19:20:10.943 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:11.056 > 📤 === Publishing to MQTT ===
+19:20:11.057 > Water_Level=0 CO2=573 Light=10872 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:11.062 > ===============================
+19:20:11.068 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370811}
+19:20:11.080 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370811}
+19:20:11.084 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370811}
+19:20:11.095 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370811}
+19:20:11.107 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370811}
+19:20:11.568 > ⏰ Received timestamp: 1758370812
+19:20:11.568 > ⏰ Received time only hour: 19
+19:20:11.573 > 📤 === Publishing to MQTT ===
+19:20:11.573 > Water_Level=0 CO2=573 Light=10872 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:11.584 > ===============================
+19:20:11.584 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370812}
+19:20:11.595 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370812}
+19:20:11.601 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370812}
+19:20:11.612 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370812}
+19:20:11.623 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370812}
+19:20:11.712 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.6,"light":10880,"ec":1678.6,"ph":4.1,"waterTemp":24.3}
+19:20:11.722 > ✅ JSON Parsed Successfully
+19:20:11.722 > 🔍 JSON Keys found:
+19:20:11.728 >    - msgType: SENSOR_DATA
+19:20:11.728 >    - co2: 573
+19:20:11.728 >    - airTemp: 25
+19:20:11.733 >    - airHumidity: 43.60
+19:20:11.733 >    - light: 10880
+19:20:11.733 >    - ec: 1678.60
+19:20:11.739 >    - ph: 4.10
+19:20:11.739 >    - waterTemp: 24.30
+19:20:11.739 > 🔍 Full JSON received: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.6,"light":10880,"ec":1678.6,"ph":4.1,"waterTemp":24.3}
+19:20:11.750 > 🔍 Key Check:
+19:20:11.756 >    - has co2: YES
+19:20:11.756 >    - has acVoltage: NO
+19:20:11.756 >    - has acPower: NO
+19:20:11.761 >    - has flowSensor1_LPM: NO
+19:20:11.761 >    - has waterLevel: NO
+19:20:11.767 >    - has airTemp: YES
+19:20:11.767 >    - has light: YES
+19:20:11.767 >    - has ec: YES
+19:20:11.772 >    - has ph: YES
+19:20:11.772 > 🔍 Processing sensor data from JSON...
+19:20:11.772 > 🔍 CO2 from JSON: 573
+19:20:11.778 > ❌ AC Voltage key not found in JSON - using default 0.0
+19:20:11.784 > ❌ AC Power key not found in JSON - using default 0.0
+19:20:11.789 > ❌ Flow1 key not found in JSON - using default 0.0
+19:20:11.789 > 📥 === Data received from Mega ===
+19:20:11.794 > CO2=573 T=25.0C H=43.6% Light=10880 EC=1678.6 PH=4.1 WTemp=24.3C WLevel=0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+19:20:11.806 > ===============================
+19:20:11.811 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:11.811 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:11.816 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:11.822 > Internal fan enabled - Status: Command Sent
+19:20:11.827 > 🕐 Time Conversion Debug:
+19:20:11.827 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:11.833 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:11.839 > 🕐 Time Check: Current=1160.2min, ON=480.0min, OFF=1020.0min
+19:20:11.844 > 💡 Light Control Enabled
+19:20:11.844 >    Light ON: 17.00h, OFF: 6.00h
+19:20:11.844 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:11.849 >    Current hour: 19, Current light: 10880 lux
+19:20:11.856 > 🕐 Light Time Check: Current=1160.2min, ON=1020.0min, OFF=360.0min
+19:20:11.861 >    Time condition: 1
+19:20:11.861 >    💡 Light: HOLD - Within hysteresis band, keeping state (10880)
+19:20:11.872 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:11.873 >    CO2 ON when <= 1500 ppm
+19:20:11.878 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:11.883 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:11.889 >    Current CO2: 573 ppm
+19:20:11.895 >    Light State: ON, External fan: OFF
+19:20:11.895 >    🔍 CO2 Conditions Check:
+19:20:11.900 >       Light ON: ✅
+19:20:11.900 >       External Fan OFF: ✅
+19:20:11.900 >       CO2 Low (<= 1500): ✅
+19:20:11.905 >       Can Run CO2: ✅ YES
+19:20:11.918 > 📺 BeeNeXT: Optimized data sent - CO2:573.00, EC:1678.60, PH:4.10, Temp:25.0°C
+19:20:11.936 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:12.079 > 📤 === Publishing to MQTT ===
+19:20:12.079 > Water_Level=0 CO2=573 Light=10880 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:12.084 > ===============================
+19:20:12.090 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370812}
+19:20:12.102 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370812}
+19:20:12.107 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370812}
+19:20:12.118 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370812}
+19:20:12.129 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370812}
+19:20:12.387 > ⏰ Received timestamp: 1758370813
+19:20:12.388 > ⏰ Received time only hour: 19
+19:20:12.591 > 📤 === Publishing to MQTT ===
+19:20:12.591 > Water_Level=0 CO2=573 Light=10880 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:12.596 > ===============================
+19:20:12.601 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370813}
+19:20:12.613 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370813}
+19:20:12.618 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370813}
+19:20:12.629 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370813}
+19:20:12.641 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370813}
+19:20:12.807 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:12.807 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:12.813 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:12.819 > Internal fan enabled - Status: Command Sent
+19:20:12.825 > 🕐 Time Conversion Debug:
+19:20:12.825 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:12.830 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:12.830 > 🕐 Time Check: Current=1160.2min, ON=480.0min, OFF=1020.0min
+19:20:12.835 > 💡 Light Control Enabled
+19:20:12.841 >    Light ON: 17.00h, OFF: 6.00h
+19:20:12.841 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:12.847 >    Current hour: 19, Current light: 10880 lux
+19:20:12.852 > 🕐 Light Time Check: Current=1160.2min, ON=1020.0min, OFF=360.0min
+19:20:12.858 >    Time condition: 1
+19:20:12.858 >    💡 Light: HOLD - Within hysteresis band, keeping state (10880)
+19:20:12.863 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:12.869 >    CO2 ON when <= 1500 ppm
+19:20:12.875 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:12.880 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:12.885 >    Current CO2: 573 ppm
+19:20:12.891 >    Light State: ON, External fan: OFF
+19:20:12.891 >    🔍 CO2 Conditions Check:
+19:20:12.897 >       Light ON: ✅
+19:20:12.897 >       External Fan OFF: ✅
+19:20:12.897 >       CO2 Low (<= 1500): ✅
+19:20:12.902 >       Can Run CO2: ✅ YES
+19:20:12.949 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:13.105 > 📤 === Publishing to MQTT ===
+19:20:13.105 > Water_Level=0 CO2=573 Light=10880 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:13.111 > ===============================
+19:20:13.116 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370813}
+19:20:13.128 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370813}
+19:20:13.134 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370813}
+19:20:13.145 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370813}
+19:20:13.156 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370813}
+19:20:13.356 > ⏰ Received timestamp: 1758370814
+19:20:13.357 > ⏰ Received time only hour: 19
+19:20:13.602 > 📤 === Publishing to MQTT ===
+19:20:13.602 > Water_Level=0 CO2=573 Light=10880 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:13.608 > ===============================
+19:20:13.613 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370814}
+19:20:13.625 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370814}
+19:20:13.631 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370814}
+19:20:13.642 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370814}
+19:20:13.653 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370814}
+19:20:13.733 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.6,"light":10875,"ec":1678.6,"ph":4.2,"waterTemp":24.3}
+19:20:13.745 > ✅ JSON Parsed Successfully
+19:20:13.745 > 🔍 JSON Keys found:
+19:20:13.751 >    - msgType: SENSOR_DATA
+19:20:13.751 >    - co2: 573
+19:20:13.751 >    - airTemp: 25
+19:20:13.756 >    - airHumidity: 43.60
+19:20:13.756 >    - light: 10875
+19:20:13.756 >    - ec: 1678.60
+19:20:13.761 >    - ph: 4.20
+19:20:13.761 >    - waterTemp: 24.30
+19:20:13.761 > 🔍 Full JSON received: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.6,"light":10875,"ec":1678.6,"ph":4.2,"waterTemp":24.3}
+19:20:13.773 > 🔍 Key Check:
+19:20:13.778 >    - has co2: YES
+19:20:13.778 >    - has acVoltage: NO
+19:20:13.778 >    - has acPower: NO
+19:20:13.784 >    - has flowSensor1_LPM: NO
+19:20:13.784 >    - has waterLevel: NO
+19:20:13.789 >    - has airTemp: YES
+19:20:13.789 >    - has light: YES
+19:20:13.789 >    - has ec: YES
+19:20:13.794 >    - has ph: YES
+19:20:13.795 > 🔍 Processing sensor data from JSON...
+19:20:13.795 > 🔍 CO2 from JSON: 573
+19:20:13.799 > ❌ AC Voltage key not found in JSON - using default 0.0
+19:20:13.805 > ❌ AC Power key not found in JSON - using default 0.0
+19:20:13.811 > ❌ Flow1 key not found in JSON - using default 0.0
+19:20:13.811 > 📥 === Data received from Mega ===
+19:20:13.816 > CO2=573 T=25.0C H=43.6% Light=10875 EC=1678.6 PH=4.2 WTemp=24.3C WLevel=0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+19:20:13.828 > ===============================
+19:20:13.833 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:13.833 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:13.838 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:13.844 > Internal fan enabled - Status: Command Sent
+19:20:13.850 > 🕐 Time Conversion Debug:
+19:20:13.850 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:13.856 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:13.861 > 🕐 Time Check: Current=1160.2min, ON=480.0min, OFF=1020.0min
+19:20:13.867 > 💡 Light Control Enabled
+19:20:13.867 >    Light ON: 17.00h, OFF: 6.00h
+19:20:13.867 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:13.872 >    Current hour: 19, Current light: 10875 lux
+19:20:13.877 > 🕐 Light Time Check: Current=1160.2min, ON=1020.0min, OFF=360.0min
+19:20:13.884 >    Time condition: 1
+19:20:13.884 >    💡 Light: HOLD - Within hysteresis band, keeping state (10875)
+19:20:13.894 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:13.895 >    CO2 ON when <= 1500 ppm
+19:20:13.899 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:13.906 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:13.911 >    Current CO2: 573 ppm
+19:20:13.917 >    Light State: ON, External fan: OFF
+19:20:13.917 >    🔍 CO2 Conditions Check:
+19:20:13.922 >       Light ON: ✅
+19:20:13.922 >       External Fan OFF: ✅
+19:20:13.922 >       CO2 Low (<= 1500): ✅
+19:20:13.927 >       Can Run CO2: ✅ YES
+19:20:13.957 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:14.127 > 📤 === Publishing to MQTT ===
+19:20:14.127 > Water_Level=0 CO2=573 Light=10875 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:14.133 > ===============================
+19:20:14.139 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370814}
+19:20:14.151 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370814}
+19:20:14.156 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370814}
+19:20:14.167 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370814}
+19:20:14.178 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370814}
+19:20:14.380 > ⏰ Received timestamp: 1758370815
+19:20:14.381 > ⏰ Received time only hour: 19
+19:20:14.625 > 📤 === Publishing to MQTT ===
+19:20:14.625 > Water_Level=0 CO2=573 Light=10875 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:14.631 > ===============================
+19:20:14.636 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370815}
+19:20:14.647 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370815}
+19:20:14.654 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370815}
+19:20:14.664 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370815}
+19:20:14.676 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370815}
+19:20:14.829 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:14.829 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:14.836 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:14.841 > Internal fan enabled - Status: Command Sent
+19:20:14.846 > 🕐 Time Conversion Debug:
+19:20:14.846 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:14.852 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:14.852 > 🕐 Time Check: Current=1160.2min, ON=480.0min, OFF=1020.0min
+19:20:14.858 > 💡 Light Control Enabled
+19:20:14.863 >    Light ON: 17.00h, OFF: 6.00h
+19:20:14.863 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:14.869 >    Current hour: 19, Current light: 10875 lux
+19:20:14.874 > 🕐 Light Time Check: Current=1160.2min, ON=1020.0min, OFF=360.0min
+19:20:14.880 >    Time condition: 1
+19:20:14.880 >    💡 Light: HOLD - Within hysteresis band, keeping state (10875)
+19:20:14.885 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:14.891 >    CO2 ON when <= 1500 ppm
+19:20:14.896 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:14.902 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:14.907 >    Current CO2: 573 ppm
+19:20:14.913 >    Light State: ON, External fan: OFF
+19:20:14.913 >    🔍 CO2 Conditions Check:
+19:20:14.919 >       Light ON: ✅
+19:20:14.919 >       External Fan OFF: ✅
+19:20:14.919 >       CO2 Low (<= 1500): ✅
+19:20:14.923 >       Can Run CO2: ✅ YES
+19:20:14.974 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:15.149 > 📤 === Publishing to MQTT ===
+19:20:15.149 > Water_Level=0 CO2=573 Light=10875 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:15.155 > ===============================
+19:20:15.160 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370815}
+19:20:15.172 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370815}
+19:20:15.177 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370815}
+19:20:15.188 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370815}
+19:20:15.200 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370815}
+19:20:15.347 > ⏰ Received timestamp: 1758370816
+19:20:15.347 > ⏰ Received time only hour: 19
+19:20:15.664 > 📤 === Publishing to MQTT ===
+19:20:15.664 > Water_Level=0 CO2=573 Light=10875 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:15.669 > ===============================
+19:20:15.675 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370816}
+19:20:15.687 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370816}
+19:20:15.693 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370816}
+19:20:15.704 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370816}
+19:20:15.715 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370816}
+19:20:15.751 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":573,"airTemp":24.9,"airHumidity":43.6,"light":10877,"ec":1678.6,"ph":4.1,"waterTemp":24.2}
+19:20:15.764 > ✅ JSON Parsed Successfully
+19:20:15.764 > 🔍 JSON Keys found:
+19:20:15.769 >    - msgType: SENSOR_DATA
+19:20:15.769 >    - co2: 573
+19:20:15.769 >    - airTemp: 24.90
+19:20:15.774 >    - airHumidity: 43.60
+19:20:15.774 >    - light: 10877
+19:20:15.774 >    - ec: 1678.60
+19:20:15.779 >    - ph: 4.10
+19:20:15.779 >    - waterTemp: 24.20
+19:20:15.779 > 🔍 Full JSON received: {"msgType":"SENSOR_DATA","co2":573,"airTemp":24.9,"airHumidity":43.6,"light":10877,"ec":1678.6,"ph":4.1,"waterTemp":24.2}
+19:20:15.797 > 🔍 Key Check:
+19:20:15.797 >    - has co2: YES
+19:20:15.797 >    - has acVoltage: NO
+19:20:15.797 >    - has acPower: NO
+19:20:15.803 >    - has flowSensor1_LPM: NO
+19:20:15.803 >    - has waterLevel: NO
+19:20:15.808 >    - has airTemp: YES
+19:20:15.808 >    - has light: YES
+19:20:15.808 >    - has ec: YES
+19:20:15.813 >    - has ph: YES
+19:20:15.813 > 🔍 Processing sensor data from JSON...
+19:20:15.819 > 🔍 CO2 from JSON: 573
+19:20:15.819 > ❌ AC Voltage key not found in JSON - using default 0.0
+19:20:15.824 > ❌ AC Power key not found in JSON - using default 0.0
+19:20:15.829 > ❌ Flow1 key not found in JSON - using default 0.0
+19:20:15.835 > 📥 === Data received from Mega ===
+19:20:15.835 > CO2=573 T=24.9C H=43.6% Light=10877 EC=1678.6 PH=4.1 WTemp=24.2C WLevel=0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+19:20:15.846 > ===============================
+19:20:15.852 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:15.858 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:15.858 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:15.864 > Internal fan enabled - Status: Command Sent
+19:20:15.869 > 🕐 Time Conversion Debug:
+19:20:15.869 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:15.874 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:15.880 > 🕐 Time Check: Current=1160.3min, ON=480.0min, OFF=1020.0min
+19:20:15.885 > 💡 Light Control Enabled
+19:20:15.885 >    Light ON: 17.00h, OFF: 6.00h
+19:20:15.891 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:15.891 >    Current hour: 19, Current light: 10877 lux
+19:20:15.896 > 🕐 Light Time Check: Current=1160.3min, ON=1020.0min, OFF=360.0min
+19:20:15.901 >    Time condition: 1
+19:20:15.908 >    💡 Light: HOLD - Within hysteresis band, keeping state (10877)
+19:20:15.913 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:15.913 >    CO2 ON when <= 1500 ppm
+19:20:15.918 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:15.924 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:15.930 >    Current CO2: 573 ppm
+19:20:15.935 >    Light State: ON, External fan: OFF
+19:20:15.935 >    🔍 CO2 Conditions Check:
+19:20:15.941 >       Light ON: ✅
+19:20:15.941 >       External Fan OFF: ✅
+19:20:15.947 >       CO2 Low (<= 1500): ✅
+19:20:15.947 >       Can Run CO2: ✅ YES
+19:20:15.985 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:16.160 > 📤 === Publishing to MQTT ===
+19:20:16.160 > Water_Level=0 CO2=573 Light=10877 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:16.166 > ===============================
+19:20:16.172 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370816}
+19:20:16.184 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370816}
+19:20:16.189 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370816}
+19:20:16.200 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":24.89999962},"timestamp":1758370816}
+19:20:16.212 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370816}
+19:20:16.376 > ⏰ Received timestamp: 1758370817
+19:20:16.376 > ⏰ Received time only hour: 19
+19:20:16.661 > 📤 === Publishing to MQTT ===
+19:20:16.662 > Water_Level=0 CO2=573 Light=10877 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:16.668 > ===============================
+19:20:16.672 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370817}
+19:20:16.684 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370817}
+19:20:16.690 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370817}
+19:20:16.702 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":24.89999962},"timestamp":1758370817}
+19:20:16.712 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370817}
+19:20:16.734 > 🔍 Mega Connection Status: Connected
+19:20:16.734 >    Last communication: 0 seconds ago
+19:20:16.851 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:16.851 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:16.856 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:16.862 > Internal fan enabled - Status: Command Sent
+19:20:16.867 > 🕐 Time Conversion Debug:
+19:20:16.867 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:16.873 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:16.873 > 🕐 Time Check: Current=1160.3min, ON=480.0min, OFF=1020.0min
+19:20:16.879 > 💡 Light Control Enabled
+19:20:16.884 >    Light ON: 17.00h, OFF: 6.00h
+19:20:16.884 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:16.889 >    Current hour: 19, Current light: 10877 lux
+19:20:16.895 > 🕐 Light Time Check: Current=1160.3min, ON=1020.0min, OFF=360.0min
+19:20:16.901 >    Time condition: 1
+19:20:16.901 >    💡 Light: HOLD - Within hysteresis band, keeping state (10877)
+19:20:16.906 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:16.912 >    CO2 ON when <= 1500 ppm
+19:20:16.917 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:16.923 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:16.928 >    Current CO2: 573 ppm
+19:20:16.933 >    Light State: ON, External fan: OFF
+19:20:16.933 >    🔍 CO2 Conditions Check:
+19:20:16.939 >       Light ON: ✅
+19:20:16.939 >       External Fan OFF: ✅
+19:20:16.939 >       CO2 Low (<= 1500): ✅
+19:20:16.944 >       Can Run CO2: ✅ YES
+19:20:16.953 > 📺 BeeNeXT: Optimized data sent - CO2:573.00, EC:1678.60, PH:4.10, Temp:24.9°C
+19:20:16.979 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:17.161 > 📤 === Publishing to MQTT ===
+19:20:17.162 > Water_Level=0 CO2=573 Light=10877 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:17.168 > ===============================
+19:20:17.173 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370817}
+19:20:17.183 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370817}
+19:20:17.190 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370817}
+19:20:17.200 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":24.89999962},"timestamp":1758370817}
+19:20:17.212 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370817}
+19:20:17.419 > ⏰ Received timestamp: 1758370818
+19:20:17.419 > ⏰ Received time only hour: 19
+19:20:17.661 > 📤 === Publishing to MQTT ===
+19:20:17.661 > Water_Level=0 CO2=573 Light=10877 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:17.667 > ===============================
+19:20:17.673 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370818}
+19:20:17.685 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370818}
+19:20:17.689 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370818}
+19:20:17.701 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":24.89999962},"timestamp":1758370818}
+19:20:17.713 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370818}
+19:20:17.767 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":573,"airTemp":24.9,"airHumidity":43.6,"light":10880,"ec":1678.6,"ph":4.2,"waterTemp":24.3}
+19:20:17.778 > ✅ JSON Parsed Successfully
+19:20:17.778 > 🔍 JSON Keys found:
+19:20:17.783 >    - msgType: SENSOR_DATA
+19:20:17.783 >    - co2: 573
+19:20:17.783 >    - airTemp: 24.90
+19:20:17.789 >    - airHumidity: 43.60
+19:20:17.789 >    - light: 10880
+19:20:17.789 >    - ec: 1678.60
+19:20:17.795 >    - ph: 4.20
+19:20:17.795 >    - waterTemp: 24.30
+19:20:17.795 > 🔍 Full JSON received: {"msgType":"SENSOR_DATA","co2":573,"airTemp":24.9,"airHumidity":43.6,"light":10880,"ec":1678.6,"ph":4.2,"waterTemp":24.3}
+19:20:17.811 > 🔍 Key Check:
+19:20:17.812 >    - has co2: YES
+19:20:17.812 >    - has acVoltage: NO
+19:20:17.812 >    - has acPower: NO
+19:20:17.817 >    - has flowSensor1_LPM: NO
+19:20:17.817 >    - has waterLevel: NO
+19:20:17.823 >    - has airTemp: YES
+19:20:17.823 >    - has light: YES
+19:20:17.823 >    - has ec: YES
+19:20:17.828 >    - has ph: YES
+19:20:17.828 > 🔍 Processing sensor data from JSON...
+19:20:17.834 > 🔍 CO2 from JSON: 573
+19:20:17.834 > ❌ AC Voltage key not found in JSON - using default 0.0
+19:20:17.839 > ❌ AC Power key not found in JSON - using default 0.0
+19:20:17.845 > ❌ Flow1 key not found in JSON - using default 0.0
+19:20:17.851 > 📥 === Data received from Mega ===
+19:20:17.851 > CO2=573 T=24.9C H=43.6% Light=10880 EC=1678.6 PH=4.2 WTemp=24.3C WLevel=0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+19:20:17.861 > ===============================
+19:20:17.867 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:17.873 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:17.873 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:17.878 > Internal fan enabled - Status: Command Sent
+19:20:17.883 > 🕐 Time Conversion Debug:
+19:20:17.883 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:17.890 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:17.894 > 🕐 Time Check: Current=1160.3min, ON=480.0min, OFF=1020.0min
+19:20:17.900 > 💡 Light Control Enabled
+19:20:17.900 >    Light ON: 17.00h, OFF: 6.00h
+19:20:17.906 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:17.906 >    Current hour: 19, Current light: 10880 lux
+19:20:17.911 > 🕐 Light Time Check: Current=1160.3min, ON=1020.0min, OFF=360.0min
+19:20:17.917 >    Time condition: 1
+19:20:17.923 >    💡 Light: HOLD - Within hysteresis band, keeping state (10880)
+19:20:17.928 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:17.928 >    CO2 ON when <= 1500 ppm
+19:20:17.934 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:17.940 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:17.945 >    Current CO2: 573 ppm
+19:20:17.951 >    Light State: ON, External fan: OFF
+19:20:17.951 >    🔍 CO2 Conditions Check:
+19:20:17.956 >       Light ON: ✅
+19:20:17.956 >       External Fan OFF: ✅
+19:20:17.961 >       CO2 Low (<= 1500): ✅
+19:20:17.961 >       Can Run CO2: ✅ YES
+19:20:17.966 > 🌱 CO2 Cycle Debug:
+19:20:17.967 >    - Interval: 10s (10000ms)
+19:20:17.967 >    - Duration: 20s (20000ms)
+19:20:17.973 >    - Current Time: 24121ms
+19:20:17.973 >    - Cycle Active: YES
+19:20:17.978 >    - Waiting for Next: NO
+19:20:17.978 >    - CO2 State: ON
+19:20:17.978 > 🔌 Sent relay status command (10s interval): RELAY:10000001
+19:20:17.984 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=1 (CO2)
+19:20:18.008 > ✅ Mega accepted relay command
+19:20:18.037 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:18.161 > 📤 === Publishing to MQTT ===
+19:20:18.161 > Water_Level=0 CO2=573 Light=10880 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:18.167 > ===============================
+19:20:18.173 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370818}
+19:20:18.184 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370818}
+19:20:18.189 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370818}
+19:20:18.201 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":24.89999962},"timestamp":1758370818}
+19:20:18.211 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370818}
+19:20:18.431 > ⏰ Received timestamp: 1758370819
+19:20:18.432 > ⏰ Received time only hour: 19
+19:20:18.662 > 📤 === Publishing to MQTT ===
+19:20:18.662 > Water_Level=0 CO2=573 Light=10880 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:18.667 > ===============================
+19:20:18.673 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370819}
+19:20:18.685 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370819}
+19:20:18.690 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370819}
+19:20:18.701 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":24.89999962},"timestamp":1758370819}
+19:20:18.712 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370819}
+19:20:18.864 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:18.864 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:18.869 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:18.876 > Internal fan enabled - Status: Command Sent
+19:20:18.882 > 🕐 Time Conversion Debug:
+19:20:18.882 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:18.887 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:18.887 > 🕐 Time Check: Current=1160.3min, ON=480.0min, OFF=1020.0min
+19:20:18.892 > 💡 Light Control Enabled
+19:20:18.898 >    Light ON: 17.00h, OFF: 6.00h
+19:20:18.898 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:18.904 >    Current hour: 19, Current light: 10880 lux
+19:20:18.909 > 🕐 Light Time Check: Current=1160.3min, ON=1020.0min, OFF=360.0min
+19:20:18.915 >    Time condition: 1
+19:20:18.915 >    💡 Light: HOLD - Within hysteresis band, keeping state (10880)
+19:20:18.921 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:18.926 >    CO2 ON when <= 1500 ppm
+19:20:18.931 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:18.937 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:18.943 >    Current CO2: 573 ppm
+19:20:18.949 >    Light State: ON, External fan: OFF
+19:20:18.949 >    🔍 CO2 Conditions Check:
+19:20:18.953 >       Light ON: ✅
+19:20:18.953 >       External Fan OFF: ✅
+19:20:18.953 >       CO2 Low (<= 1500): ✅
+19:20:18.959 >       Can Run CO2: ✅ YES
+19:20:19.024 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:19.163 > 📤 === Publishing to MQTT ===
+19:20:19.163 > Water_Level=0 CO2=573 Light=10880 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:19.169 > ===============================
+19:20:19.173 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370819}
+19:20:19.185 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370819}
+19:20:19.191 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370819}
+19:20:19.201 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":24.89999962},"timestamp":1758370819}
+19:20:19.213 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370819}
+19:20:19.452 > ⏰ Received timestamp: 1758370820
+19:20:19.453 > ⏰ Received time only hour: 19
+19:20:19.753 > 📤 === Publishing to MQTT ===
+19:20:19.753 > Water_Level=0 CO2=573 Light=10880 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:19.759 > ===============================
+19:20:19.765 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370820}
+19:20:19.776 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370820}
+19:20:19.782 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370820}
+19:20:19.794 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":24.89999962},"timestamp":1758370820}
+19:20:19.805 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370820}
+19:20:19.845 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.6,"light":10875,"ec":1678.6,"ph":4.1,"waterTemp":24.2}
+19:20:19.857 > ✅ JSON Parsed Successfully
+19:20:19.857 > 🔍 JSON Keys found:
+19:20:19.862 >    - msgType: SENSOR_DATA
+19:20:19.862 >    - co2: 573
+19:20:19.862 >    - airTemp: 25
+19:20:19.867 >    - airHumidity: 43.60
+19:20:19.867 >    - light: 10875
+19:20:19.867 >    - ec: 1678.60
+19:20:19.873 >    - ph: 4.10
+19:20:19.873 >    - waterTemp: 24.20
+19:20:19.873 > 🔍 Full JSON received: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.6,"light":10875,"ec":1678.6,"ph":4.1,"waterTemp":24.2}
+19:20:19.884 > 🔍 Key Check:
+19:20:19.889 >    - has co2: YES
+19:20:19.889 >    - has acVoltage: NO
+19:20:19.889 >    - has acPower: NO
+19:20:19.895 >    - has flowSensor1_LPM: NO
+19:20:19.895 >    - has waterLevel: NO
+19:20:19.900 >    - has airTemp: YES
+19:20:19.900 >    - has light: YES
+19:20:19.900 >    - has ec: YES
+19:20:19.906 >    - has ph: YES
+19:20:19.907 > 🔍 Processing sensor data from JSON...
+19:20:19.907 > 🔍 CO2 from JSON: 573
+19:20:19.912 > ❌ AC Voltage key not found in JSON - using default 0.0
+19:20:19.918 > ❌ AC Power key not found in JSON - using default 0.0
+19:20:19.923 > ❌ Flow1 key not found in JSON - using default 0.0
+19:20:19.923 > 📥 === Data received from Mega ===
+19:20:19.928 > CO2=573 T=25.0C H=43.6% Light=10875 EC=1678.6 PH=4.1 WTemp=24.2C WLevel=0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+19:20:19.940 > ===============================
+19:20:19.946 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:19.946 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:19.951 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:19.957 > Internal fan enabled - Status: Command Sent
+19:20:19.962 > 🕐 Time Conversion Debug:
+19:20:19.962 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:19.967 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:19.973 > 🕐 Time Check: Current=1160.3min, ON=480.0min, OFF=1020.0min
+19:20:19.979 > 💡 Light Control Enabled
+19:20:19.979 >    Light ON: 17.00h, OFF: 6.00h
+19:20:19.979 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:19.984 >    Current hour: 19, Current light: 10875 lux
+19:20:19.989 > 🕐 Light Time Check: Current=1160.3min, ON=1020.0min, OFF=360.0min
+19:20:19.996 >    Time condition: 1
+19:20:19.996 >    💡 Light: HOLD - Within hysteresis band, keeping state (10875)
+19:20:20.006 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:20.006 >    CO2 ON when <= 1500 ppm
+19:20:20.012 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:20.017 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:20.023 >    Current CO2: 573 ppm
+19:20:20.029 >    Light State: ON, External fan: OFF
+19:20:20.029 >    🔍 CO2 Conditions Check:
+19:20:20.034 >       Light ON: ✅
+19:20:20.034 >       External Fan OFF: ✅
+19:20:20.034 >       CO2 Low (<= 1500): ✅
+19:20:20.039 >       Can Run CO2: ✅ YES
+19:20:20.077 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:20.251 > 📤 === Publishing to MQTT ===
+19:20:20.251 > Water_Level=0 CO2=573 Light=10875 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:20.256 > ===============================
+19:20:20.262 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370820}
+19:20:20.273 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370820}
+19:20:20.279 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370820}
+19:20:20.290 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370820}
+19:20:20.302 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370820}
+19:20:20.474 > ⏰ Received timestamp: 1758370821
+19:20:20.474 > ⏰ Received time only hour: 19
+19:20:20.777 > 📤 === Publishing to MQTT ===
+19:20:20.778 > Water_Level=0 CO2=573 Light=10875 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:20.783 > ===============================
+19:20:20.789 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370821}
+19:20:20.799 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370821}
+19:20:20.806 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370821}
+19:20:20.817 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370821}
+19:20:20.828 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370821}
+19:20:20.942 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:20.942 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:20.948 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:20.953 > Internal fan enabled - Status: Command Sent
+19:20:20.958 > 🕐 Time Conversion Debug:
+19:20:20.958 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:20.966 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:20.966 > 🕐 Time Check: Current=1160.3min, ON=480.0min, OFF=1020.0min
+19:20:20.970 > 💡 Light Control Enabled
+19:20:20.976 >    Light ON: 17.00h, OFF: 6.00h
+19:20:20.976 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:20.981 >    Current hour: 19, Current light: 10875 lux
+19:20:20.986 > 🕐 Light Time Check: Current=1160.3min, ON=1020.0min, OFF=360.0min
+19:20:20.993 >    Time condition: 1
+19:20:20.993 >    💡 Light: HOLD - Within hysteresis band, keeping state (10875)
+19:20:20.998 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:21.003 >    CO2 ON when <= 1500 ppm
+19:20:21.009 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:21.014 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:21.020 >    Current CO2: 573 ppm
+19:20:21.026 >    Light State: ON, External fan: OFF
+19:20:21.026 >    🔍 CO2 Conditions Check:
+19:20:21.032 >       Light ON: ✅
+19:20:21.032 >       External Fan OFF: ✅
+19:20:21.032 >       CO2 Low (<= 1500): ✅
+19:20:21.037 >       Can Run CO2: ✅ YES
+19:20:21.069 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:21.286 > 📤 === Publishing to MQTT ===
+19:20:21.286 > Water_Level=0 CO2=573 Light=10875 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:21.291 > ===============================
+19:20:21.297 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370821}
+19:20:21.308 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370821}
+19:20:21.314 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370821}
+19:20:21.326 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370821}
+19:20:21.336 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370821}
+19:20:21.493 > ⏰ Received timestamp: 1758370822
+19:20:21.493 > ⏰ Received time only hour: 19
+19:20:21.797 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.6,"light":10872,"ec":1677,"ph":4.2,"waterTemp":24.3}
+19:20:21.808 > ✅ JSON Parsed Successfully
+19:20:21.808 > 🔍 JSON Keys found:
+19:20:21.815 >    - msgType: SENSOR_DATA
+19:20:21.815 >    - co2: 573
+19:20:21.815 >    - airTemp: 25
+19:20:21.819 >    - airHumidity: 43.60
+19:20:21.819 >    - light: 10872
+19:20:21.819 >    - ec: 1677
+19:20:21.819 >    - ph: 4.20
+19:20:21.826 >    - waterTemp: 24.30
+19:20:21.826 > 🔍 Full JSON received: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.6,"light":10872,"ec":1677,"ph":4.2,"waterTemp":24.3}
+19:20:21.836 > 🔍 Key Check:
+19:20:21.843 >    - has co2: YES
+19:20:21.843 >    - has acVoltage: NO
+19:20:21.843 >    - has acPower: NO
+19:20:21.848 >    - has flowSensor1_LPM: NO
+19:20:21.848 >    - has waterLevel: NO
+19:20:21.848 >    - has airTemp: YES
+19:20:21.853 >    - has light: YES
+19:20:21.853 >    - has ec: YES
+19:20:21.853 >    - has ph: YES
+19:20:21.859 > 🔍 Processing sensor data from JSON...
+19:20:21.859 > 🔍 CO2 from JSON: 573
+19:20:21.864 > ❌ AC Voltage key not found in JSON - using default 0.0
+19:20:21.870 > ❌ AC Power key not found in JSON - using default 0.0
+19:20:21.875 > ❌ Flow1 key not found in JSON - using default 0.0
+19:20:21.875 > 📥 === Data received from Mega ===
+19:20:21.881 > CO2=573 T=25.0C H=43.6% Light=10872 EC=1677.0 PH=4.2 WTemp=24.3C WLevel=0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+19:20:21.892 > ===============================
+19:20:21.908 > 📤 === Publishing to MQTT ===
+19:20:21.909 > Water_Level=0 CO2=573 Light=10872 EC=1677.0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:21.914 > ===============================
+19:20:21.919 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370822}
+19:20:21.931 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370822}
+19:20:21.936 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1677,"timestamp":1758370822}
+19:20:21.947 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370822}
+19:20:21.959 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370822}
+19:20:21.985 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:21.985 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:21.991 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:21.997 > Internal fan enabled - Status: Command Sent
+19:20:22.002 > 🕐 Time Conversion Debug:
+19:20:22.002 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:22.007 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:22.007 > 🕐 Time Check: Current=1160.4min, ON=480.0min, OFF=1020.0min
+19:20:22.014 > 💡 Light Control Enabled
+19:20:22.020 >    Light ON: 17.00h, OFF: 6.00h
+19:20:22.020 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:22.024 >    Current hour: 19, Current light: 10872 lux
+19:20:22.029 > 🕐 Light Time Check: Current=1160.4min, ON=1020.0min, OFF=360.0min
+19:20:22.035 >    Time condition: 1
+19:20:22.035 >    💡 Light: HOLD - Within hysteresis band, keeping state (10872)
+19:20:22.041 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:22.047 >    CO2 ON when <= 1500 ppm
+19:20:22.052 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:22.057 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:22.063 >    Current CO2: 573 ppm
+19:20:22.068 >    Light State: ON, External fan: OFF
+19:20:22.068 >    🔍 CO2 Conditions Check:
+19:20:22.074 >       Light ON: ✅
+19:20:22.074 >       External Fan OFF: ✅
+19:20:22.074 >       CO2 Low (<= 1500): ✅
+19:20:22.079 >       Can Run CO2: ✅ YES
+19:20:22.079 > 📺 BeeNeXT: Optimized data sent - CO2:573.00, EC:1677.00, PH:4.20, Temp:25.0°C
+19:20:22.102 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:22.416 > ⏰ Received timestamp: 1758370823
+19:20:22.417 > ⏰ Received time only hour: 19
+19:20:22.422 > 📤 === Publishing to MQTT ===
+19:20:22.422 > Water_Level=0 CO2=573 Light=10872 EC=1677.0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:22.433 > ===============================
+19:20:22.433 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370823}
+19:20:22.444 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370823}
+19:20:22.450 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1677,"timestamp":1758370823}
+19:20:22.462 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370823}
+19:20:22.473 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370823}
+19:20:22.925 > 📤 === Publishing to MQTT ===
+19:20:22.926 > Water_Level=0 CO2=573 Light=10872 EC=1677.0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:22.931 > ===============================
+19:20:22.936 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370823}
+19:20:22.948 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370823}
+19:20:22.953 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1677,"timestamp":1758370823}
+19:20:22.964 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370823}
+19:20:22.976 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370823}
+19:20:23.002 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:23.002 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:23.008 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:23.014 > Internal fan enabled - Status: Command Sent
+19:20:23.019 > 🕐 Time Conversion Debug:
+19:20:23.019 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:23.025 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:23.025 > 🕐 Time Check: Current=1160.4min, ON=480.0min, OFF=1020.0min
+19:20:23.030 > 💡 Light Control Enabled
+19:20:23.036 >    Light ON: 17.00h, OFF: 6.00h
+19:20:23.036 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:23.041 >    Current hour: 19, Current light: 10872 lux
+19:20:23.046 > 🕐 Light Time Check: Current=1160.4min, ON=1020.0min, OFF=360.0min
+19:20:23.052 >    Time condition: 1
+19:20:23.052 >    💡 Light: HOLD - Within hysteresis band, keeping state (10872)
+19:20:23.057 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:23.063 >    CO2 ON when <= 1500 ppm
+19:20:23.069 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:23.075 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:23.080 >    Current CO2: 573 ppm
+19:20:23.086 >    Light State: ON, External fan: OFF
+19:20:23.086 >    🔍 CO2 Conditions Check:
+19:20:23.092 >       Light ON: ✅
+19:20:23.092 >       External Fan OFF: ✅
+19:20:23.092 >       CO2 Low (<= 1500): ✅
+19:20:23.096 >       Can Run CO2: ✅ YES
+19:20:23.119 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:23.440 > ⏰ Received timestamp: 1758370824
+19:20:23.440 > ⏰ Received time only hour: 19
+19:20:23.444 > 📤 === Publishing to MQTT ===
+19:20:23.444 > Water_Level=0 CO2=573 Light=10872 EC=1677.0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:23.456 > ===============================
+19:20:23.456 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370824}
+19:20:23.467 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370824}
+19:20:23.473 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1677,"timestamp":1758370824}
+19:20:23.484 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370824}
+19:20:23.495 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370824}
+19:20:23.950 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.6,"light":10875,"ec":1678.6,"ph":4.2,"waterTemp":24.2}
+19:20:23.961 > ✅ JSON Parsed Successfully
+19:20:23.961 > 🔍 JSON Keys found:
+19:20:23.967 >    - msgType: SENSOR_DATA
+19:20:23.967 >    - co2: 573
+19:20:23.967 >    - airTemp: 25
+19:20:23.973 >    - airHumidity: 43.60
+19:20:23.973 >    - light: 10875
+19:20:23.973 >    - ec: 1678.60
+19:20:23.978 >    - ph: 4.20
+19:20:23.978 >    - waterTemp: 24.20
+19:20:23.978 > 🔍 Full JSON received: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.6,"light":10875,"ec":1678.6,"ph":4.2,"waterTemp":24.2}
+19:20:23.989 > 🔍 Key Check:
+19:20:23.995 >    - has co2: YES
+19:20:23.995 >    - has acVoltage: NO
+19:20:23.995 >    - has acPower: NO
+19:20:24.001 >    - has flowSensor1_LPM: NO
+19:20:24.001 >    - has waterLevel: NO
+19:20:24.006 >    - has airTemp: YES
+19:20:24.006 >    - has light: YES
+19:20:24.006 >    - has ec: YES
+19:20:24.011 >    - has ph: YES
+19:20:24.012 > 🔍 Processing sensor data from JSON...
+19:20:24.012 > 🔍 CO2 from JSON: 573
+19:20:24.017 > ❌ AC Voltage key not found in JSON - using default 0.0
+19:20:24.022 > ❌ AC Power key not found in JSON - using default 0.0
+19:20:24.028 > ❌ Flow1 key not found in JSON - using default 0.0
+19:20:24.028 > 📥 === Data received from Mega ===
+19:20:24.033 > CO2=573 T=25.0C H=43.6% Light=10875 EC=1678.6 PH=4.2 WTemp=24.2C WLevel=0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+19:20:24.044 > ===============================
+19:20:24.050 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:24.050 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:24.056 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:24.061 > Internal fan enabled - Status: Command Sent
+19:20:24.067 > 🕐 Time Conversion Debug:
+19:20:24.067 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:24.073 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:24.078 > 🕐 Time Check: Current=1160.4min, ON=480.0min, OFF=1020.0min
+19:20:24.084 > 💡 Light Control Enabled
+19:20:24.084 >    Light ON: 17.00h, OFF: 6.00h
+19:20:24.084 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:24.090 >    Current hour: 19, Current light: 10875 lux
+19:20:24.095 > 🕐 Light Time Check: Current=1160.4min, ON=1020.0min, OFF=360.0min
+19:20:24.100 >    Time condition: 1
+19:20:24.100 >    💡 Light: HOLD - Within hysteresis band, keeping state (10875)
+19:20:24.111 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:24.112 >    CO2 ON when <= 1500 ppm
+19:20:24.117 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:24.122 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:24.128 >    Current CO2: 573 ppm
+19:20:24.133 >    Light State: ON, External fan: OFF
+19:20:24.133 >    🔍 CO2 Conditions Check:
+19:20:24.139 >       Light ON: ✅
+19:20:24.139 >       External Fan OFF: ✅
+19:20:24.139 >       CO2 Low (<= 1500): ✅
+19:20:24.145 >       Can Run CO2: ✅ YES
+19:20:24.145 > 🧪 EC/PH Status: EC=STOP, PH=STOP, Next EC=149s, Next PH=162s
+19:20:24.150 > 📤 === Publishing to MQTT ===
+19:20:24.156 > Water_Level=0 CO2=573 Light=10875 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:24.161 > ===============================
+19:20:24.167 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370824}
+19:20:24.178 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370824}
+19:20:24.187 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370824}
+19:20:24.193 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370824}
+19:20:24.210 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370824}
+19:20:24.404 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:24.447 > 📤 === Publishing to MQTT ===
+19:20:24.447 > Water_Level=0 CO2=573 Light=10875 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:24.453 > ===============================
+19:20:24.458 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370824}
+19:20:24.469 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370824}
+19:20:24.475 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370824}
+19:20:24.486 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370824}
+19:20:24.497 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370824}
+19:20:24.518 > ⏰ Received timestamp: 1758370825
+19:20:24.518 > ⏰ Received time only hour: 19
+19:20:24.947 > 📤 === Publishing to MQTT ===
+19:20:24.947 > Water_Level=0 CO2=573 Light=10875 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:24.953 > ===============================
+19:20:24.958 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370825}
+19:20:24.970 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370825}
+19:20:24.976 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370825}
+19:20:24.987 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370825}
+19:20:24.998 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370825}
+19:20:25.048 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:25.048 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:25.054 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:25.059 > Internal fan enabled - Status: Command Sent
+19:20:25.065 > 🕐 Time Conversion Debug:
+19:20:25.065 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:25.070 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:25.070 > 🕐 Time Check: Current=1160.4min, ON=480.0min, OFF=1020.0min
+19:20:25.076 > 💡 Light Control Enabled
+19:20:25.081 >    Light ON: 17.00h, OFF: 6.00h
+19:20:25.081 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:25.087 >    Current hour: 19, Current light: 10875 lux
+19:20:25.092 > 🕐 Light Time Check: Current=1160.4min, ON=1020.0min, OFF=360.0min
+19:20:25.098 >    Time condition: 1
+19:20:25.098 >    💡 Light: HOLD - Within hysteresis band, keeping state (10875)
+19:20:25.103 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:25.109 >    CO2 ON when <= 1500 ppm
+19:20:25.115 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:25.120 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:25.125 >    Current CO2: 573 ppm
+19:20:25.131 >    Light State: ON, External fan: OFF
+19:20:25.131 >    🔍 CO2 Conditions Check:
+19:20:25.137 >       Light ON: ✅
+19:20:25.137 >       External Fan OFF: ✅
+19:20:25.137 >       CO2 Low (<= 1500): ✅
+19:20:25.142 >       Can Run CO2: ✅ YES
+19:20:25.492 > ⏰ Received timestamp: 1758370826
+19:20:25.493 > ⏰ Received time only hour: 19
+19:20:25.498 > 📤 === Publishing to MQTT ===
+19:20:25.498 > Water_Level=0 CO2=573 Light=10875 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:25.509 > ===============================
+19:20:25.509 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370826}
+19:20:25.521 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370826}
+19:20:25.527 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370826}
+19:20:25.538 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370826}
+19:20:25.549 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370826}
+19:20:25.572 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:25.826 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.6,"light":10875,"ec":1677,"ph":4.1,"waterTemp":24.3}
+19:20:25.837 > ✅ JSON Parsed Successfully
+19:20:25.837 > 🔍 JSON Keys found:
+19:20:25.842 >    - msgType: SENSOR_DATA
+19:20:25.842 >    - co2: 573
+19:20:25.842 >    - airTemp: 25
+19:20:25.848 >    - airHumidity: 43.60
+19:20:25.848 >    - light: 10875
+19:20:25.848 >    - ec: 1677
+19:20:25.848 >    - ph: 4.10
+19:20:25.854 >    - waterTemp: 24.30
+19:20:25.854 > 🔍 Full JSON received: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.6,"light":10875,"ec":1677,"ph":4.1,"waterTemp":24.3}
+19:20:25.865 > 🔍 Key Check:
+19:20:25.871 >    - has co2: YES
+19:20:25.871 >    - has acVoltage: NO
+19:20:25.871 >    - has acPower: NO
+19:20:25.876 >    - has flowSensor1_LPM: NO
+19:20:25.876 >    - has waterLevel: NO
+19:20:25.876 >    - has airTemp: YES
+19:20:25.882 >    - has light: YES
+19:20:25.882 >    - has ec: YES
+19:20:25.882 >    - has ph: YES
+19:20:25.887 > 🔍 Processing sensor data from JSON...
+19:20:25.887 > 🔍 CO2 from JSON: 573
+19:20:25.893 > ❌ AC Voltage key not found in JSON - using default 0.0
+19:20:25.898 > ❌ AC Power key not found in JSON - using default 0.0
+19:20:25.904 > ❌ Flow1 key not found in JSON - using default 0.0
+19:20:25.904 > 📥 === Data received from Mega ===
+19:20:25.909 > CO2=573 T=25.0C H=43.6% Light=10875 EC=1677.0 PH=4.1 WTemp=24.3C WLevel=0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+19:20:25.920 > ===============================
+19:20:25.994 > 📤 === Publishing to MQTT ===
+19:20:25.994 > Water_Level=0 CO2=573 Light=10875 EC=1677.0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:26.000 > ===============================
+19:20:26.005 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370826}
+19:20:26.016 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370826}
+19:20:26.023 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1677,"timestamp":1758370826}
+19:20:26.034 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370826}
+19:20:26.045 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370826}
+19:20:26.061 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:26.067 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:26.067 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:26.073 > Internal fan enabled - Status: Command Sent
+19:20:26.078 > 🕐 Time Conversion Debug:
+19:20:26.078 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:26.084 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:26.090 > 🕐 Time Check: Current=1160.4min, ON=480.0min, OFF=1020.0min
+19:20:26.095 > 💡 Light Control Enabled
+19:20:26.095 >    Light ON: 17.00h, OFF: 6.00h
+19:20:26.100 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:26.100 >    Current hour: 19, Current light: 10875 lux
+19:20:26.106 > 🕐 Light Time Check: Current=1160.4min, ON=1020.0min, OFF=360.0min
+19:20:26.112 >    Time condition: 1
+19:20:26.118 >    💡 Light: HOLD - Within hysteresis band, keeping state (10875)
+19:20:26.123 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:26.129 >    CO2 ON when <= 1500 ppm
+19:20:26.129 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:26.134 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:26.140 >    Current CO2: 573 ppm
+19:20:26.145 >    Light State: ON, External fan: OFF
+19:20:26.145 >    🔍 CO2 Conditions Check:
+19:20:26.150 >       Light ON: ✅
+19:20:26.150 >       External Fan OFF: ✅
+19:20:26.156 >       CO2 Low (<= 1500): ✅
+19:20:26.156 >       Can Run CO2: ✅ YES
+19:20:26.411 > ⏰ Received timestamp: 1758370827
+19:20:26.411 > ⏰ Received time only hour: 19
+19:20:26.494 > 📤 === Publishing to MQTT ===
+19:20:26.494 > Water_Level=0 CO2=573 Light=10875 EC=1677.0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:26.499 > ===============================
+19:20:26.505 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370827}
+19:20:26.517 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370827}
+19:20:26.522 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1677,"timestamp":1758370827}
+19:20:26.534 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370827}
+19:20:26.544 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370827}
+19:20:26.562 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:26.730 > 🔍 Mega Connection Status: Connected
+19:20:26.731 >    Last communication: 0 seconds ago
+19:20:27.020 > 📤 === Publishing to MQTT ===
+19:20:27.020 > Water_Level=0 CO2=573 Light=10875 EC=1677.0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:27.026 > ===============================
+19:20:27.031 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370827}
+19:20:27.043 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370827}
+19:20:27.048 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1677,"timestamp":1758370827}
+19:20:27.059 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370827}
+19:20:27.070 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370827}
+19:20:27.087 > 📺 BeeNeXT: Optimized data sent - CO2:573.00, EC:1677.00, PH:4.10, Temp:25.0°C
+19:20:27.092 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:27.098 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:27.104 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:27.109 > Internal fan enabled - Status: Command Sent
+19:20:27.109 > 🕐 Time Conversion Debug:
+19:20:27.115 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:27.115 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:27.121 > 🕐 Time Check: Current=1160.4min, ON=480.0min, OFF=1020.0min
+19:20:27.127 > 💡 Light Control Enabled
+19:20:27.127 >    Light ON: 17.00h, OFF: 6.00h
+19:20:27.131 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:27.136 >    Current hour: 19, Current light: 10875 lux
+19:20:27.142 > 🕐 Light Time Check: Current=1160.4min, ON=1020.0min, OFF=360.0min
+19:20:27.148 >    Time condition: 1
+19:20:27.148 >    💡 Light: HOLD - Within hysteresis band, keeping state (10875)
+19:20:27.154 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:27.159 >    CO2 ON when <= 1500 ppm
+19:20:27.159 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:27.169 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:27.176 >    Current CO2: 573 ppm
+19:20:27.176 >    Light State: ON, External fan: OFF
+19:20:27.182 >    🔍 CO2 Conditions Check:
+19:20:27.182 >       Light ON: ✅
+19:20:27.187 >       External Fan OFF: ✅
+19:20:27.187 >       CO2 Low (<= 1500): ✅
+19:20:27.190 >       Can Run CO2: ✅ YES
+19:20:27.543 > 📤 === Publishing to MQTT ===
+19:20:27.543 > Water_Level=0 CO2=573 Light=10875 EC=1677.0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:27.549 > ===============================
+19:20:27.554 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370827}
+19:20:27.565 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370827}
+19:20:27.571 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1677,"timestamp":1758370827}
+19:20:27.582 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370827}
+19:20:27.593 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370827}
+19:20:27.613 > ⏰ Received timestamp: 1758370828
+19:20:27.614 > ⏰ Received time only hour: 19
+19:20:27.619 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:27.849 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.6,"light":10872,"ec":1678.6,"ph":4.2,"waterTemp":24.2}
+19:20:27.860 > ✅ JSON Parsed Successfully
+19:20:27.860 > 🔍 JSON Keys found:
+19:20:27.865 >    - msgType: SENSOR_DATA
+19:20:27.865 >    - co2: 573
+19:20:27.865 >    - airTemp: 25
+19:20:27.871 >    - airHumidity: 43.60
+19:20:27.871 >    - light: 10872
+19:20:27.871 >    - ec: 1678.60
+19:20:27.877 >    - ph: 4.20
+19:20:27.877 >    - waterTemp: 24.20
+19:20:27.877 > 🔍 Full JSON received: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.6,"light":10872,"ec":1678.6,"ph":4.2,"waterTemp":24.2}
+19:20:27.888 > 🔍 Key Check:
+19:20:27.893 >    - has co2: YES
+19:20:27.893 >    - has acVoltage: NO
+19:20:27.893 >    - has acPower: NO
+19:20:27.898 >    - has flowSensor1_LPM: NO
+19:20:27.898 >    - has waterLevel: NO
+19:20:27.904 >    - has airTemp: YES
+19:20:27.904 >    - has light: YES
+19:20:27.904 >    - has ec: YES
+19:20:27.909 >    - has ph: YES
+19:20:27.910 > 🔍 Processing sensor data from JSON...
+19:20:27.910 > 🔍 CO2 from JSON: 573
+19:20:27.915 > ❌ AC Voltage key not found in JSON - using default 0.0
+19:20:27.921 > ❌ AC Power key not found in JSON - using default 0.0
+19:20:27.927 > ❌ Flow1 key not found in JSON - using default 0.0
+19:20:27.927 > 📥 === Data received from Mega ===
+19:20:27.932 > CO2=573 T=25.0C H=43.6% Light=10872 EC=1678.6 PH=4.2 WTemp=24.2C WLevel=0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+19:20:27.943 > ===============================
+19:20:28.040 > 📤 === Publishing to MQTT ===
+19:20:28.040 > Water_Level=0 CO2=573 Light=10872 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:28.045 > ===============================
+19:20:28.051 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370828}
+19:20:28.062 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370828}
+19:20:28.068 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370828}
+19:20:28.079 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370828}
+19:20:28.090 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370828}
+19:20:28.107 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:28.113 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:28.113 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:28.118 > Internal fan enabled - Status: Command Sent
+19:20:28.123 > 🕐 Time Conversion Debug:
+19:20:28.129 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:28.129 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:28.134 > 🕐 Time Check: Current=1160.5min, ON=480.0min, OFF=1020.0min
+19:20:28.140 > 💡 Light Control Enabled
+19:20:28.140 >    Light ON: 17.00h, OFF: 6.00h
+19:20:28.146 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:28.152 >    Current hour: 19, Current light: 10872 lux
+19:20:28.152 > 🕐 Light Time Check: Current=1160.5min, ON=1020.0min, OFF=360.0min
+19:20:28.157 >    Time condition: 1
+19:20:28.163 >    💡 Light: HOLD - Within hysteresis band, keeping state (10872)
+19:20:28.168 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:28.174 >    CO2 ON when <= 1500 ppm
+19:20:28.174 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:28.179 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:28.191 >    Current CO2: 573 ppm
+19:20:28.191 >    Light State: ON, External fan: OFF
+19:20:28.196 >    🔍 CO2 Conditions Check:
+19:20:28.196 >       Light ON: ✅
+19:20:28.196 >       External Fan OFF: ✅
+19:20:28.201 >       CO2 Low (<= 1500): ✅
+19:20:28.201 >       Can Run CO2: ✅ YES
+19:20:28.207 > 🌱 CO2 Cycle Debug:
+19:20:28.207 >    - Interval: 10s (10000ms)
+19:20:28.213 >    - Duration: 20s (20000ms)
+19:20:28.213 >    - Current Time: 34364ms
+19:20:28.213 >    - Cycle Active: YES
+19:20:28.218 >    - Waiting for Next: NO
+19:20:28.218 >    - CO2 State: ON
+19:20:28.223 > 🌱 CO2 OFF (K8) - Cycle completed, starting interval countdown (10s)
+19:20:28.228 > 🔄 Sent continuous control command: RELAY:10000000
+19:20:28.234 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=0 (CO2)
+19:20:28.240 > 🔌 Sent relay status command (10s interval): RELAY:10000000
+19:20:28.245 > Relay states: K1=1 K2=0 K3=0 (Ext.Fan) K4=0 K5=0 (Int.Fan) K6=0 (PH) K7=0 (EC) K8=0 (CO2)
+19:20:28.256 > ✅ Mega accepted relay command
+19:20:28.549 > ✅ Mega accepted relay command
+19:20:28.557 > ⏰ Received timestamp: 1758370829
+19:20:28.557 > ⏰ Received time only hour: 19
+19:20:28.562 > 📤 === Publishing to MQTT ===
+19:20:28.562 > Water_Level=0 CO2=573 Light=10872 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:28.574 > ===============================
+19:20:28.574 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370829}
+19:20:28.585 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370829}
+19:20:28.590 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370829}
+19:20:28.601 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370829}
+19:20:28.612 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370829}
+19:20:28.633 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:29.053 > 📤 === Publishing to MQTT ===
+19:20:29.053 > Water_Level=0 CO2=573 Light=10872 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:29.059 > ===============================
+19:20:29.064 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370829}
+19:20:29.076 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370829}
+19:20:29.082 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370829}
+19:20:29.093 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370829}
+19:20:29.104 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370829}
+19:20:29.121 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:29.126 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:29.126 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:29.131 > Internal fan enabled - Status: Command Sent
+19:20:29.137 > 🕐 Time Conversion Debug:
+19:20:29.143 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:29.143 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:29.148 > 🕐 Time Check: Current=1160.5min, ON=480.0min, OFF=1020.0min
+19:20:29.154 > 💡 Light Control Enabled
+19:20:29.154 >    Light ON: 17.00h, OFF: 6.00h
+19:20:29.159 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:29.165 >    Current hour: 19, Current light: 10872 lux
+19:20:29.165 > 🕐 Light Time Check: Current=1160.5min, ON=1020.0min, OFF=360.0min
+19:20:29.170 >    Time condition: 1
+19:20:29.176 >    💡 Light: HOLD - Within hysteresis band, keeping state (10872)
+19:20:29.182 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:29.188 >    CO2 ON when <= 1500 ppm
+19:20:29.188 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:29.193 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:29.205 >    Current CO2: 573 ppm
+19:20:29.205 >    Light State: ON, External fan: OFF
+19:20:29.210 >    🔍 CO2 Conditions Check:
+19:20:29.210 >       Light ON: ✅
+19:20:29.210 >       External Fan OFF: ✅
+19:20:29.216 >       CO2 Low (<= 1500): ✅
+19:20:29.216 >       Can Run CO2: ✅ YES
+19:20:29.479 > ⏰ Received timestamp: 1758370830
+19:20:29.479 > ⏰ Received time only hour: 19
+19:20:29.553 > 📤 === Publishing to MQTT ===
+19:20:29.554 > Water_Level=0 CO2=573 Light=10872 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:29.559 > ===============================
+19:20:29.565 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370830}
+19:20:29.576 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370830}
+19:20:29.582 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370830}
+19:20:29.593 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370830}
+19:20:29.604 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370830}
+19:20:29.621 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:29.862 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.6,"light":10872,"ec":1677,"ph":4.1,"waterTemp":24.3}
+19:20:29.873 > ✅ JSON Parsed Successfully
+19:20:29.873 > 🔍 JSON Keys found:
+19:20:29.878 >    - msgType: SENSOR_DATA
+19:20:29.878 >    - co2: 573
+19:20:29.878 >    - airTemp: 25
+19:20:29.885 >    - airHumidity: 43.60
+19:20:29.885 >    - light: 10872
+19:20:29.885 >    - ec: 1677
+19:20:29.885 >    - ph: 4.10
+19:20:29.890 >    - waterTemp: 24.30
+19:20:29.890 > 🔍 Full JSON received: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.6,"light":10872,"ec":1677,"ph":4.1,"waterTemp":24.3}
+19:20:29.901 > 🔍 Key Check:
+19:20:29.906 >    - has co2: YES
+19:20:29.906 >    - has acVoltage: NO
+19:20:29.906 >    - has acPower: NO
+19:20:29.912 >    - has flowSensor1_LPM: NO
+19:20:29.912 >    - has waterLevel: NO
+19:20:29.912 >    - has airTemp: YES
+19:20:29.917 >    - has light: YES
+19:20:29.917 >    - has ec: YES
+19:20:29.917 >    - has ph: YES
+19:20:29.923 > 🔍 Processing sensor data from JSON...
+19:20:29.923 > 🔍 CO2 from JSON: 573
+19:20:29.928 > ❌ AC Voltage key not found in JSON - using default 0.0
+19:20:29.934 > ❌ AC Power key not found in JSON - using default 0.0
+19:20:29.939 > ❌ Flow1 key not found in JSON - using default 0.0
+19:20:29.940 > 📥 === Data received from Mega ===
+19:20:29.945 > CO2=573 T=25.0C H=43.6% Light=10872 EC=1677.0 PH=4.1 WTemp=24.3C WLevel=0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+19:20:29.956 > ===============================
+19:20:30.054 > 📤 === Publishing to MQTT ===
+19:20:30.054 > Water_Level=0 CO2=573 Light=10872 EC=1677.0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:30.061 > ===============================
+19:20:30.066 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370830}
+19:20:30.078 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370830}
+19:20:30.084 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1677,"timestamp":1758370830}
+19:20:30.095 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370830}
+19:20:30.106 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370830}
+19:20:30.122 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:30.128 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:30.128 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:30.134 > Internal fan enabled - Status: Command Sent
+19:20:30.139 > 🕐 Time Conversion Debug:
+19:20:30.139 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:30.144 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:30.150 > 🕐 Time Check: Current=1160.5min, ON=480.0min, OFF=1020.0min
+19:20:30.156 > 💡 Light Control Enabled
+19:20:30.156 >    Light ON: 17.00h, OFF: 6.00h
+19:20:30.161 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:30.161 >    Current hour: 19, Current light: 10872 lux
+19:20:30.166 > 🕐 Light Time Check: Current=1160.5min, ON=1020.0min, OFF=360.0min
+19:20:30.172 >    Time condition: 1
+19:20:30.178 >    💡 Light: HOLD - Within hysteresis band, keeping state (10872)
+19:20:30.184 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:30.190 >    CO2 ON when <= 1500 ppm
+19:20:30.190 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:30.195 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:30.200 >    Current CO2: 573 ppm
+19:20:30.205 >    Light State: ON, External fan: OFF
+19:20:30.205 >    🔍 CO2 Conditions Check:
+19:20:30.211 >       Light ON: ✅
+19:20:30.211 >       External Fan OFF: ✅
+19:20:30.217 >       CO2 Low (<= 1500): ✅
+19:20:30.217 >       Can Run CO2: ✅ YES
+19:20:30.501 > ⏰ Received timestamp: 1758370831
+19:20:30.501 > ⏰ Received time only hour: 19
+19:20:30.696 > 📤 === Publishing to MQTT ===
+19:20:30.697 > Water_Level=0 CO2=573 Light=10872 EC=1677.0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:30.703 > ===============================
+19:20:30.708 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370831}
+19:20:30.720 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370831}
+19:20:30.726 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1677,"timestamp":1758370831}
+19:20:30.737 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370831}
+19:20:30.748 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370831}
+19:20:30.765 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:31.118 > 📤 === Publishing to MQTT ===
+19:20:31.118 > Water_Level=0 CO2=573 Light=10872 EC=1677.0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:31.124 > ===============================
+19:20:31.129 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370831}
+19:20:31.140 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370831}
+19:20:31.145 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1677,"timestamp":1758370831}
+19:20:31.158 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370831}
+19:20:31.168 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370831}
+19:20:31.196 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:31.196 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:31.202 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:31.207 > Internal fan enabled - Status: Command Sent
+19:20:31.213 > 🕐 Time Conversion Debug:
+19:20:31.213 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:31.218 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:31.218 > 🕐 Time Check: Current=1160.5min, ON=480.0min, OFF=1020.0min
+19:20:31.224 > 💡 Light Control Enabled
+19:20:31.230 >    Light ON: 17.00h, OFF: 6.00h
+19:20:31.230 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:31.234 >    Current hour: 19, Current light: 10872 lux
+19:20:31.241 > 🕐 Light Time Check: Current=1160.5min, ON=1020.0min, OFF=360.0min
+19:20:31.246 >    Time condition: 1
+19:20:31.246 >    💡 Light: HOLD - Within hysteresis band, keeping state (10872)
+19:20:31.252 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:31.258 >    CO2 ON when <= 1500 ppm
+19:20:31.263 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:31.268 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:31.274 >    Current CO2: 573 ppm
+19:20:31.280 >    Light State: ON, External fan: OFF
+19:20:31.280 >    🔍 CO2 Conditions Check:
+19:20:31.286 >       Light ON: ✅
+19:20:31.286 >       External Fan OFF: ✅
+19:20:31.286 >       CO2 Low (<= 1500): ✅
+19:20:31.290 >       Can Run CO2: ✅ YES
+19:20:31.436 > ⏰ Received timestamp: 1758370832
+19:20:31.436 > ⏰ Received time only hour: 19
+19:20:31.624 > 📤 === Publishing to MQTT ===
+19:20:31.624 > Water_Level=0 CO2=573 Light=10872 EC=1677.0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:31.630 > ===============================
+19:20:31.636 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370832}
+19:20:31.647 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370832}
+19:20:31.652 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1677,"timestamp":1758370832}
+19:20:31.664 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370832}
+19:20:31.676 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370832}
+19:20:31.699 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:31.878 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.6,"light":10872,"ec":1678.6,"ph":4.2,"waterTemp":24.3}
+19:20:31.889 > ✅ JSON Parsed Successfully
+19:20:31.889 > 🔍 JSON Keys found:
+19:20:31.895 >    - msgType: SENSOR_DATA
+19:20:31.895 >    - co2: 573
+19:20:31.895 >    - airTemp: 25
+19:20:31.901 >    - airHumidity: 43.60
+19:20:31.901 >    - light: 10872
+19:20:31.901 >    - ec: 1678.60
+19:20:31.906 >    - ph: 4.20
+19:20:31.906 >    - waterTemp: 24.30
+19:20:31.906 > 🔍 Full JSON received: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.6,"light":10872,"ec":1678.6,"ph":4.2,"waterTemp":24.3}
+19:20:31.918 > 🔍 Key Check:
+19:20:31.923 >    - has co2: YES
+19:20:31.923 >    - has acVoltage: NO
+19:20:31.923 >    - has acPower: NO
+19:20:31.929 >    - has flowSensor1_LPM: NO
+19:20:31.929 >    - has waterLevel: NO
+19:20:31.934 >    - has airTemp: YES
+19:20:31.934 >    - has light: YES
+19:20:31.934 >    - has ec: YES
+19:20:31.939 >    - has ph: YES
+19:20:31.940 > 🔍 Processing sensor data from JSON...
+19:20:31.940 > 🔍 CO2 from JSON: 573
+19:20:31.946 > ❌ AC Voltage key not found in JSON - using default 0.0
+19:20:31.951 > ❌ AC Power key not found in JSON - using default 0.0
+19:20:31.956 > ❌ Flow1 key not found in JSON - using default 0.0
+19:20:31.956 > 📥 === Data received from Mega ===
+19:20:31.961 > CO2=573 T=25.0C H=43.6% Light=10872 EC=1678.6 PH=4.2 WTemp=24.3C WLevel=0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+19:20:31.973 > ===============================
+19:20:32.031 > 📺 BeeNeXT: Optimized data sent - CO2:573.00, EC:1678.60, PH:4.20, Temp:25.0°C
+19:20:32.138 > 📤 === Publishing to MQTT ===
+19:20:32.138 > Water_Level=0 CO2=573 Light=10872 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:32.144 > ===============================
+19:20:32.149 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370832}
+19:20:32.160 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370832}
+19:20:32.166 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370832}
+19:20:32.177 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370832}
+19:20:32.188 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370832}
+19:20:32.225 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:32.226 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:32.230 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:32.236 > Internal fan enabled - Status: Command Sent
+19:20:32.242 > 🕐 Time Conversion Debug:
+19:20:32.242 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:32.247 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:32.247 > 🕐 Time Check: Current=1160.5min, ON=480.0min, OFF=1020.0min
+19:20:32.253 > 💡 Light Control Enabled
+19:20:32.258 >    Light ON: 17.00h, OFF: 6.00h
+19:20:32.258 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:32.264 >    Current hour: 19, Current light: 10872 lux
+19:20:32.270 > 🕐 Light Time Check: Current=1160.5min, ON=1020.0min, OFF=360.0min
+19:20:32.275 >    Time condition: 1
+19:20:32.275 >    💡 Light: HOLD - Within hysteresis band, keeping state (10872)
+19:20:32.280 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:32.286 >    CO2 ON when <= 1500 ppm
+19:20:32.292 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:32.298 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:32.303 >    Current CO2: 573 ppm
+19:20:32.308 >    Light State: ON, External fan: OFF
+19:20:32.308 >    🔍 CO2 Conditions Check:
+19:20:32.314 >       Light ON: ✅
+19:20:32.314 >       External Fan OFF: ✅
+19:20:32.314 >       CO2 Low (<= 1500): ✅
+19:20:32.319 >       Can Run CO2: ✅ YES
+19:20:32.393 > ⏰ Received timestamp: 1758370833
+19:20:32.394 > ⏰ Received time only hour: 19
+19:20:32.636 > 📤 === Publishing to MQTT ===
+19:20:32.636 > Water_Level=0 CO2=573 Light=10872 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:32.642 > ===============================
+19:20:32.648 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370833}
+19:20:32.659 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370833}
+19:20:32.665 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370833}
+19:20:32.676 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370833}
+19:20:32.686 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370833}
+19:20:32.704 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:33.138 > 📤 === Publishing to MQTT ===
+19:20:33.138 > Water_Level=0 CO2=573 Light=10872 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:33.143 > ===============================
+19:20:33.149 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370833}
+19:20:33.161 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370833}
+19:20:33.167 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370833}
+19:20:33.178 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370833}
+19:20:33.189 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370833}
+19:20:33.226 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:33.226 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:33.232 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:33.237 > Internal fan enabled - Status: Command Sent
+19:20:33.242 > 🕐 Time Conversion Debug:
+19:20:33.242 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:33.248 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:33.248 > 🕐 Time Check: Current=1160.6min, ON=480.0min, OFF=1020.0min
+19:20:33.253 > 💡 Light Control Enabled
+19:20:33.259 >    Light ON: 17.00h, OFF: 6.00h
+19:20:33.259 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:33.265 >    Current hour: 19, Current light: 10872 lux
+19:20:33.270 > 🕐 Light Time Check: Current=1160.6min, ON=1020.0min, OFF=360.0min
+19:20:33.276 >    Time condition: 1
+19:20:33.276 >    💡 Light: HOLD - Within hysteresis band, keeping state (10872)
+19:20:33.282 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:33.287 >    CO2 ON when <= 1500 ppm
+19:20:33.293 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:33.298 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:33.304 >    Current CO2: 573 ppm
+19:20:33.310 >    Light State: ON, External fan: OFF
+19:20:33.310 >    🔍 CO2 Conditions Check:
+19:20:33.315 >       Light ON: ✅
+19:20:33.315 >       External Fan OFF: ✅
+19:20:33.315 >       CO2 Low (<= 1500): ✅
+19:20:33.320 >       Can Run CO2: ✅ YES
+19:20:33.385 > ⏰ Received timestamp: 1758370834
+19:20:33.385 > ⏰ Received time only hour: 19
+19:20:33.639 > 📤 === Publishing to MQTT ===
+19:20:33.639 > Water_Level=0 CO2=573 Light=10872 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:33.644 > ===============================
+19:20:33.650 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370834}
+19:20:33.662 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370834}
+19:20:33.669 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370834}
+19:20:33.679 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.59999847,"temperature":25},"timestamp":1758370834}
+19:20:33.690 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370834}
+19:20:33.707 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:33.897 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.5,"light":10870,"ec":1678.6,"ph":4.1,"waterTemp":24.2}
+19:20:33.908 > ✅ JSON Parsed Successfully
+19:20:33.908 > 🔍 JSON Keys found:
+19:20:33.913 >    - msgType: SENSOR_DATA
+19:20:33.913 >    - co2: 573
+19:20:33.913 >    - airTemp: 25
+19:20:33.918 >    - airHumidity: 43.50
+19:20:33.918 >    - light: 10870
+19:20:33.918 >    - ec: 1678.60
+19:20:33.925 >    - ph: 4.10
+19:20:33.925 >    - waterTemp: 24.20
+19:20:33.925 > 🔍 Full JSON received: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.5,"light":10870,"ec":1678.6,"ph":4.1,"waterTemp":24.2}
+19:20:33.936 > 🔍 Key Check:
+19:20:33.942 >    - has co2: YES
+19:20:33.942 >    - has acVoltage: NO
+19:20:33.942 >    - has acPower: NO
+19:20:33.947 >    - has flowSensor1_LPM: NO
+19:20:33.947 >    - has waterLevel: NO
+19:20:33.953 >    - has airTemp: YES
+19:20:33.953 >    - has light: YES
+19:20:33.953 >    - has ec: YES
+19:20:33.958 >    - has ph: YES
+19:20:33.958 > 🔍 Processing sensor data from JSON...
+19:20:33.958 > 🔍 CO2 from JSON: 573
+19:20:33.964 > ❌ AC Voltage key not found in JSON - using default 0.0
+19:20:33.970 > ❌ AC Power key not found in JSON - using default 0.0
+19:20:33.976 > ❌ Flow1 key not found in JSON - using default 0.0
+19:20:33.976 > 📥 === Data received from Mega ===
+19:20:33.981 > CO2=573 T=25.0C H=43.5% Light=10870 EC=1678.6 PH=4.1 WTemp=24.2C WLevel=0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+19:20:33.992 > ===============================
+19:20:34.138 > 📤 === Publishing to MQTT ===
+19:20:34.139 > Water_Level=0 CO2=573 Light=10870 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:34.144 > ===============================
+19:20:34.150 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370834}
+19:20:34.162 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370834}
+19:20:34.168 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370834}
+19:20:34.179 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.5,"temperature":25},"timestamp":1758370834}
+19:20:34.190 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370834}
+19:20:34.225 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:34.225 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:34.232 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:34.237 > Internal fan enabled - Status: Command Sent
+19:20:34.243 > 🕐 Time Conversion Debug:
+19:20:34.243 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:34.248 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:34.248 > 🕐 Time Check: Current=1160.6min, ON=480.0min, OFF=1020.0min
+19:20:34.253 > 💡 Light Control Enabled
+19:20:34.260 >    Light ON: 17.00h, OFF: 6.00h
+19:20:34.260 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:34.265 >    Current hour: 19, Current light: 10870 lux
+19:20:34.271 > 🕐 Light Time Check: Current=1160.6min, ON=1020.0min, OFF=360.0min
+19:20:34.276 >    Time condition: 1
+19:20:34.276 >    💡 Light: HOLD - Within hysteresis band, keeping state (10870)
+19:20:34.281 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:34.287 >    CO2 ON when <= 1500 ppm
+19:20:34.292 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:34.298 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:34.303 >    Current CO2: 573 ppm
+19:20:34.309 >    Light State: ON, External fan: OFF
+19:20:34.309 >    🔍 CO2 Conditions Check:
+19:20:34.315 >       Light ON: ✅
+19:20:34.315 >       External Fan OFF: ✅
+19:20:34.315 >       CO2 Low (<= 1500): ✅
+19:20:34.320 >       Can Run CO2: ✅ YES
+19:20:34.399 > ⏰ Received timestamp: 1758370835
+19:20:34.399 > ⏰ Received time only hour: 19
+19:20:34.635 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:34.644 > 📤 === Publishing to MQTT ===
+19:20:34.644 > Water_Level=0 CO2=573 Light=10870 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:34.650 > ===============================
+19:20:34.655 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370835}
+19:20:34.667 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370835}
+19:20:34.672 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370835}
+19:20:34.684 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.5,"temperature":25},"timestamp":1758370835}
+19:20:34.695 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370835}
+19:20:35.142 > 📤 === Publishing to MQTT ===
+19:20:35.142 > Water_Level=0 CO2=573 Light=10870 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:35.148 > ===============================
+19:20:35.153 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370835}
+19:20:35.166 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370835}
+19:20:35.172 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370835}
+19:20:35.183 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.5,"temperature":25},"timestamp":1758370835}
+19:20:35.194 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370835}
+19:20:35.225 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:35.226 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:35.231 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:35.237 > Internal fan enabled - Status: Command Sent
+19:20:35.242 > 🕐 Time Conversion Debug:
+19:20:35.242 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:35.248 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:35.248 > 🕐 Time Check: Current=1160.6min, ON=480.0min, OFF=1020.0min
+19:20:35.254 > 💡 Light Control Enabled
+19:20:35.259 >    Light ON: 17.00h, OFF: 6.00h
+19:20:35.259 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:35.265 >    Current hour: 19, Current light: 10870 lux
+19:20:35.270 > 🕐 Light Time Check: Current=1160.6min, ON=1020.0min, OFF=360.0min
+19:20:35.276 >    Time condition: 1
+19:20:35.276 >    💡 Light: HOLD - Within hysteresis band, keeping state (10870)
+19:20:35.282 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:35.287 >    CO2 ON when <= 1500 ppm
+19:20:35.292 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:35.298 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:35.303 >    Current CO2: 573 ppm
+19:20:35.309 >    Light State: ON, External fan: OFF
+19:20:35.309 >    🔍 CO2 Conditions Check:
+19:20:35.315 >       Light ON: ✅
+19:20:35.315 >       External Fan OFF: ✅
+19:20:35.315 >       CO2 Low (<= 1500): ✅
+19:20:35.320 >       Can Run CO2: ✅ YES
+19:20:35.386 > ⏰ Received timestamp: 1758370836
+19:20:35.387 > ⏰ Received time only hour: 19
+19:20:35.643 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:35.643 > 📤 === Publishing to MQTT ===
+19:20:35.649 > Water_Level=0 CO2=573 Light=10870 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:35.654 > ===============================
+19:20:35.659 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370836}
+19:20:35.665 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370836}
+19:20:35.677 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370836}
+19:20:35.688 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.5,"temperature":25},"timestamp":1758370836}
+19:20:35.699 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370836}
+19:20:35.909 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.5,"light":10870,"ec":1678.6,"ph":4.2,"waterTemp":24.3}
+19:20:35.920 > ✅ JSON Parsed Successfully
+19:20:35.920 > 🔍 JSON Keys found:
+19:20:35.926 >    - msgType: SENSOR_DATA
+19:20:35.926 >    - co2: 573
+19:20:35.926 >    - airTemp: 25
+19:20:35.931 >    - airHumidity: 43.50
+19:20:35.931 >    - light: 10870
+19:20:35.931 >    - ec: 1678.60
+19:20:35.938 >    - ph: 4.20
+19:20:35.938 >    - waterTemp: 24.30
+19:20:35.938 > 🔍 Full JSON received: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.5,"light":10870,"ec":1678.6,"ph":4.2,"waterTemp":24.3}
+19:20:35.948 > 🔍 Key Check:
+19:20:35.953 >    - has co2: YES
+19:20:35.953 >    - has acVoltage: NO
+19:20:35.953 >    - has acPower: NO
+19:20:35.959 >    - has flowSensor1_LPM: NO
+19:20:35.959 >    - has waterLevel: NO
+19:20:35.964 >    - has airTemp: YES
+19:20:35.964 >    - has light: YES
+19:20:35.964 >    - has ec: YES
+19:20:35.970 >    - has ph: YES
+19:20:35.970 > 🔍 Processing sensor data from JSON...
+19:20:35.970 > 🔍 CO2 from JSON: 573
+19:20:35.976 > ❌ AC Voltage key not found in JSON - using default 0.0
+19:20:35.981 > ❌ AC Power key not found in JSON - using default 0.0
+19:20:35.987 > ❌ Flow1 key not found in JSON - using default 0.0
+19:20:35.987 > 📥 === Data received from Mega ===
+19:20:35.993 > CO2=573 T=25.0C H=43.5% Light=10870 EC=1678.6 PH=4.2 WTemp=24.3C WLevel=0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+19:20:36.004 > ===============================
+19:20:36.144 > 📤 === Publishing to MQTT ===
+19:20:36.144 > Water_Level=0 CO2=573 Light=10870 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:36.149 > ===============================
+19:20:36.155 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370836}
+19:20:36.167 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370836}
+19:20:36.173 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370836}
+19:20:36.184 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.5,"temperature":25},"timestamp":1758370836}
+19:20:36.195 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370836}
+19:20:36.226 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:36.226 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:36.232 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:36.237 > Internal fan enabled - Status: Command Sent
+19:20:36.242 > 🕐 Time Conversion Debug:
+19:20:36.242 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:36.248 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:36.248 > 🕐 Time Check: Current=1160.6min, ON=480.0min, OFF=1020.0min
+19:20:36.253 > 💡 Light Control Enabled
+19:20:36.259 >    Light ON: 17.00h, OFF: 6.00h
+19:20:36.259 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:36.264 >    Current hour: 19, Current light: 10870 lux
+19:20:36.270 > 🕐 Light Time Check: Current=1160.6min, ON=1020.0min, OFF=360.0min
+19:20:36.275 >    Time condition: 1
+19:20:36.275 >    💡 Light: HOLD - Within hysteresis band, keeping state (10870)
+19:20:36.281 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:36.287 >    CO2 ON when <= 1500 ppm
+19:20:36.292 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:36.298 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:36.303 >    Current CO2: 573 ppm
+19:20:36.309 >    Light State: ON, External fan: OFF
+19:20:36.309 >    🔍 CO2 Conditions Check:
+19:20:36.315 >       Light ON: ✅
+19:20:36.315 >       External Fan OFF: ✅
+19:20:36.315 >       CO2 Low (<= 1500): ✅
+19:20:36.320 >       Can Run CO2: ✅ YES
+19:20:36.393 > ⏰ Received timestamp: 1758370837
+19:20:36.393 > ⏰ Received time only hour: 19
+19:20:36.645 > 📤 === Publishing to MQTT ===
+19:20:36.645 > Water_Level=0 CO2=573 Light=10870 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:36.650 > ===============================
+19:20:36.656 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370837}
+19:20:36.668 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370837}
+19:20:36.674 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370837}
+19:20:36.685 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.5,"temperature":25},"timestamp":1758370837}
+19:20:36.696 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370837}
+19:20:36.712 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:36.729 > 🔍 Mega Connection Status: Connected
+19:20:36.729 >    Last communication: 0 seconds ago
+19:20:37.057 > 📺 BeeNeXT: Optimized data sent - CO2:573.00, EC:1678.60, PH:4.20, Temp:25.0°C
+19:20:37.146 > 📤 === Publishing to MQTT ===
+19:20:37.146 > Water_Level=0 CO2=573 Light=10870 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:37.152 > ===============================
+19:20:37.157 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370837}
+19:20:37.168 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370837}
+19:20:37.174 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370837}
+19:20:37.185 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.5,"temperature":25},"timestamp":1758370837}
+19:20:37.196 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370837}
+19:20:37.229 > 🔍 DEBUG: Internal Fan enabled - fanTimingSent = true
+19:20:37.229 > 🔍 DEBUG: fanTimingSentTime = 0
+19:20:37.235 > 🌀 Internal Fan: Command already sent, waiting for Mega response...
+19:20:37.240 > Internal fan enabled - Status: Command Sent
+19:20:37.246 > 🕐 Time Conversion Debug:
+19:20:37.246 >    ON: 8.00 → 8h 0m → 480.0 min
+19:20:37.252 >    OFF: 17.00 → 17h 0m → 1020.0 min
+19:20:37.252 > 🕐 Time Check: Current=1160.6min, ON=480.0min, OFF=1020.0min
+19:20:37.257 > 💡 Light Control Enabled
+19:20:37.263 >    Light ON: 17.00h, OFF: 6.00h
+19:20:37.263 >    Light ON when < 10000 lux, OFF when > 15000 lux
+19:20:37.268 >    Current hour: 19, Current light: 10870 lux
+19:20:37.274 > 🕐 Light Time Check: Current=1160.6min, ON=1020.0min, OFF=360.0min
+19:20:37.280 >    Time condition: 1
+19:20:37.280 >    💡 Light: HOLD - Within hysteresis band, keeping state (10870)
+19:20:37.286 > 🌱 CO2 Control Enabled (Light-Linked Simple Timing)
+19:20:37.291 >    CO2 ON when <= 1500 ppm
+19:20:37.296 >    CO2 Interval: 10s (เปิด CO2 ทุกๆ 10 วินาที)
+19:20:37.302 >    CO2 Duration: 20s (เปิดครั้งละ 20 วินาที)
+19:20:37.307 >    Current CO2: 573 ppm
+19:20:37.312 >    Light State: ON, External fan: OFF
+19:20:37.312 >    🔍 CO2 Conditions Check:
+19:20:37.318 >       Light ON: ✅
+19:20:37.318 >       External Fan OFF: ✅
+19:20:37.318 >       CO2 Low (<= 1500): ✅
+19:20:37.323 >       Can Run CO2: ✅ YES
+19:20:37.403 > ⏰ Received timestamp: 1758370838
+19:20:37.404 > ⏰ Received time only hour: 19
+19:20:37.646 > 📤 === Publishing to MQTT ===
+19:20:37.646 > Water_Level=0 CO2=573 Light=10870 EC=1678.6 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0
+19:20:37.651 > ===============================
+19:20:37.657 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"Water_Level","value":0,"timestamp":1758370838}
+19:20:37.669 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"CO2","value":573,"timestamp":1758370838}
+19:20:37.675 > 📤 MQTT JSON: {"cabinet_id":"cab_tok_001","sensor":"EC","value":1678.599976,"timestamp":1758370838}
+19:20:37.686 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"Air_Humidity_Temperature","value":{"humidity":43.5,"temperature":25},"timestamp":1758370838}
+19:20:37.697 > 📤 MQTT JSON Object: {"cabinet_id":"cab_tok_001","sensor":"PowerMeter","value":{"voltage":0,"current":0,"power":0,"energy":0,"frequency":0,"pf":0},"timestamp":1758370838}
+19:20:37.714 > 🔍 Unknown message from Mega: 'UNKNOWN_COMMAND'
+19:20:37.927 > 🔍 Raw JSON from Mega: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.5,"light":10872,"ec":1678.6,"ph":4.1,"waterTemp":24.2}
+19:20:37.939 > ✅ JSON Parsed Successfully
+19:20:37.939 > 🔍 JSON Keys found:
+19:20:37.944 >    - msgType: SENSOR_DATA
+19:20:37.944 >    - co2: 573
+19:20:37.944 >    - airTemp: 25
+19:20:37.950 >    - airHumidity: 43.50
+19:20:37.950 >    - light: 10872
+19:20:37.950 >    - ec: 1678.60
+19:20:37.955 >    - ph: 4.10
+19:20:37.955 >    - waterTemp: 24.20
+19:20:37.955 > 🔍 Full JSON received: {"msgType":"SENSOR_DATA","co2":573,"airTemp":25,"airHumidity":43.5,"light":10872,"ec":1678.6,"ph":4.1,"waterTemp":24.2}
+19:20:37.966 > 🔍 Key Check:
+19:20:37.972 >    - has co2: YES
+19:20:37.972 >    - has acVoltage: NO
+19:20:37.972 >    - has acPower: NO
+19:20:37.977 >    - has flowSensor1_LPM: NO
+19:20:37.977 >    - has waterLevel: NO
+19:20:37.983 >    - has airTemp: YES
+19:20:37.983 >    - has light: YES
+19:20:37.983 >    - has ec: YES
+19:20:37.988 >    - has ph: YES
+19:20:37.988 > 🔍 Processing sensor data from JSON...
+19:20:37.988 > 🔍 CO2 from JSON: 573
+19:20:37.994 > ❌ AC Voltage key not found in JSON - using default 0.0
+19:20:37.999 > ❌ AC Power key not found in JSON - using default 0.0
+19:20:38.004 > ❌ Flow1 key not found in JSON - using default 0.0
+19:20:38.004 > 📥 === Data received from Mega ===
+19:20:38.010 > CO2=573 T=25.0C H=43.5% Light=10872 EC=1678.6 PH=4.1 WTemp=24.2C WLevel=0 ACV=0.0V ACP=0.0W Flow1=0.0 Flow2=0.0 Flow3=0.0L/min
+19:20:38.021 > ===============================
+19:20:38.147 > 📤 === Publishing to MQTT ===
+19:20:38.147 > Water_Level=0 CO2=573 Light=108

@@ -1,4 +1,4 @@
-#include <WiFi.h>
+ #include <WiFi.h>
 #include <PubSubClient.h>
 #include <ArduinoJson.h>
 #include <BeeNeXT.h>
@@ -90,6 +90,16 @@ float totalLiters1 = 0.0, totalLiters2 = 0.0, totalLiters3 = 0.0;
 // เพิ่มตัวแปรสำหรับตรวจสอบการสื่อสารกับ Mega
 unsigned long lastMegaComm = 0;
 bool megaConnected = false;
+
+// === MUTUAL RESET SYSTEM ===
+#define MEGA_RESET_PIN 4     // GPIO 4 → Mega2560 RESET (Pin 1)
+#define MEGA_STATUS_PIN 5    // GPIO 5 ← Mega2560 Digital 5 (ถ้าต้องการ)
+
+// === MUTUAL RESET VARIABLES ===
+unsigned long lastMegaHeartbeat = 0;
+unsigned long lastHeartbeatSent = 0;
+const unsigned long HEARTBEAT_INTERVAL = 10000;  // 10 วินาที
+const unsigned long HEARTBEAT_TIMEOUT = 15000;   // 15 วินาที timeout
 
 // ตัวแปรสำหรับกำหนดเวลาในการรับข้อมูลจาก Arduino Mega
 unsigned long lastMegaDataCheckTime = 0;
@@ -2478,6 +2488,22 @@ void receiveDataFromMega() {
             lastMegaComm = millis();
             megaConnected = true;
         }
+        // === MUTUAL RESET HEARTBEAT ===
+        else if (inputString == "HEARTBEAT_MEGA") {
+            lastMegaHeartbeat = millis();
+            lastMegaComm = millis();
+            megaConnected = true;
+            return;
+        }
+        
+        // === MUTUAL RESET COMMAND ===
+        else if (inputString == "RESET_ESP32") {
+            Serial.println("🔄 Received reset command from Mega2560");
+            // Software reset
+            ESP.restart();
+            return;
+        }
+        
         // ใช้ indexOf แทน == เพื่อตรวจสอบว่าข้อความมี "MEGA_TEST" อยู่หรือไม่
         else if (inputString.indexOf("MEGA_TEST") >= 0) {
             // ตอบกลับการทดสอบการเชื่อมต่อ
@@ -2489,6 +2515,41 @@ void receiveDataFromMega() {
             Serial.println("🔍 Unknown message from Mega: '" + inputString + "'");
             Serial2.println("INVALID_FORMAT");
         }
+    }
+}
+
+// === MUTUAL RESET FUNCTIONS ===
+
+/**
+ * ฟังก์ชันรีเซ็ต Mega2560
+ */
+void resetMega() {
+    // Hardware Reset: ส่งสัญญาณ LOW ไปที่ Mega2560 RESET pin
+    digitalWrite(MEGA_RESET_PIN, LOW);
+    delay(100);
+    digitalWrite(MEGA_RESET_PIN, HIGH);
+    
+    Serial.println("🔄 Mega2560 reset command sent");
+}
+
+/**
+ * ฟังก์ชันส่ง Heartbeat ไปยัง Mega2560
+ */
+void sendHeartbeat() {
+    if (millis() - lastHeartbeatSent >= HEARTBEAT_INTERVAL) {
+        Serial2.println("HEARTBEAT_ESP32");
+        lastHeartbeatSent = millis();
+    }
+}
+
+/**
+ * ฟังก์ชันตรวจสอบ Heartbeat จาก Mega2560
+ */
+void checkMegaHeartbeat() {
+    if (millis() - lastMegaHeartbeat >= HEARTBEAT_TIMEOUT) {
+        Serial.println("⚠️ Mega2560 timeout - Resetting...");
+        resetMega();
+        lastMegaHeartbeat = millis(); // รีเซ็ต timer
     }
 }
 
@@ -3093,6 +3154,11 @@ void setup() {
         Serial2.read();
     }
 
+    // === MUTUAL RESET PIN SETUP ===
+    pinMode(MEGA_RESET_PIN, OUTPUT);
+    pinMode(MEGA_STATUS_PIN, INPUT_PULLUP);
+    digitalWrite(MEGA_RESET_PIN, HIGH); // เริ่มต้นเป็น HIGH
+    
     // ตั้งค่า Pin สำหรับอุปกรณ์ (สำรองไว้ - ไม่ใช้ในระบบปัจจุบัน)
     // *** หมายเหตุ: ระบบใช้ relay ผ่าน Arduino Mega แทน ***
     pinMode(fan_internal_pin, OUTPUT);
@@ -3192,6 +3258,15 @@ void setup() {
         }
     }
     
+    // เริ่มต้นระบบ Mutual Reset
+    lastMegaHeartbeat = millis();
+    lastHeartbeatSent = millis();
+    
+    Serial.println("\n--- เริ่มต้นระบบ Mutual Reset ---");
+    Serial.println("ESP32 → Mega2560: GPIO 4 (Reset)");
+    Serial.println("Mega2560 → ESP32: Digital 5 (Reset)");
+    Serial.println("Heartbeat Interval: 10s, Timeout: 15s");
+    
     Serial.println("\n🚀 System Ready - Monitoring MQTT Control Commands");
 }
 
@@ -3242,6 +3317,10 @@ void loop() {
     
     // ตรวจสอบสถานะการเชื่อมต่อกับ Arduino Mega
     checkMegaConnection();
+
+    // === MUTUAL RESET SYSTEM ===
+    sendHeartbeat();
+    checkMegaHeartbeat();
 
     // ดำเนินการควบคุมอย่างต่อเนื่องตามการตั้งค่าจาก MQTT (ระบบใหม่)
     executeControlLogic();
